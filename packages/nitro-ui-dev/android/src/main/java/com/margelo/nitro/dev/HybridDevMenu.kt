@@ -8,7 +8,7 @@ class HybridDevMenu : HybridDevMenuSpec() {
   companion object : HybridDevMenuSpec.Companion {
     override fun setOnSwitchServer(onSwitchServer: Callback<() -> Unit>?) {
       DevMenu.onSwitchServer = onSwitchServer?.let { callback -> { callback.callAndForget() } }
-      if (onSwitchServer == null) DevMenu.hide()
+      if (onSwitchServer == null) DevMenu.hide() else PerformanceMonitor.restore()
     }
 
     override fun setConnected(isConnected: Boolean) {

@@ -32,6 +32,11 @@ final class DevMenu: NSObject, UISheetPresentationControllerDelegate {
         self.hide()
         self.onSwitchServer?()
       },
+      isPerformanceMonitorOn: PerformanceMonitor.shared.isEnabled,
+      onTogglePerformanceMonitor: { [weak self] in
+        self?.hide()
+        PerformanceMonitor.shared.toggle()
+      },
       onClose: { [weak self] in self?.hide() }
     )
     let sheet = UINavigationController(rootViewController: content)

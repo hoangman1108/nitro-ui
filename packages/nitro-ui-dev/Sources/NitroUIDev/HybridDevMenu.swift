@@ -8,6 +8,7 @@ final class HybridDevMenu: HybridDevMenuSpec {
       DevMenu.shared.onSwitchServer = onSwitchServer.map { callback in { callback.callAndForget(()) } }
       if onSwitchServer != nil {
         DevShortcuts.shared.install()
+        PerformanceMonitor.shared.restore()
       } else {
         DevMenu.shared.hide()
       }

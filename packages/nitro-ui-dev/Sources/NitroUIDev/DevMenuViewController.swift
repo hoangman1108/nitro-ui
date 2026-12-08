@@ -6,6 +6,8 @@ final class DevMenuViewController: UIViewController {
   private let fromCache: Bool
   private let onReload: () -> Void
   private let onSwitchServer: () -> Void
+  private let isPerformanceMonitorOn: Bool
+  private let onTogglePerformanceMonitor: () -> Void
   private let onClose: () -> Void
   private let connectionRow: DevMenuRowView
   var isConnected: Bool {
@@ -13,12 +15,15 @@ final class DevMenuViewController: UIViewController {
   }
 
   init(serverURL: String, fromCache: Bool, isConnected: Bool, onReload: @escaping () -> Void,
-       onSwitchServer: @escaping () -> Void, onClose: @escaping () -> Void) {
+       onSwitchServer: @escaping () -> Void, isPerformanceMonitorOn: Bool,
+       onTogglePerformanceMonitor: @escaping () -> Void, onClose: @escaping () -> Void) {
     self.serverURL = serverURL
     self.fromCache = fromCache
     self.isConnected = isConnected
     self.onReload = onReload
     self.onSwitchServer = onSwitchServer
+    self.isPerformanceMonitorOn = isPerformanceMonitorOn
+    self.onTogglePerformanceMonitor = onTogglePerformanceMonitor
     self.onClose = onClose
     connectionRow = DevMenuRowView(title: serverURL, symbol: "wifi")
     super.init(nibName: nil, bundle: nil)
@@ -38,6 +43,10 @@ final class DevMenuViewController: UIViewController {
     actions.spacing = 12
     actions.distribution = .fillEqually
 
+    let performance = DevMenuRowView(
+      title: isPerformanceMonitorOn ? "Hide performance monitor" : "Show performance monitor",
+      subtitle: "Frame rate and memory", symbol: "speedometer", onPress: onTogglePerformanceMonitor
+    )
     let copy = DevMenuRowView(title: "Copy server URL", symbol: "doc.on.doc", onPress: { [serverURL] in
       UIPasteboard.general.string = serverURL
     })
@@ -49,7 +58,7 @@ final class DevMenuViewController: UIViewController {
     footer.textAlignment = .center
     footer.numberOfLines = 0
 
-    let content = UIStackView(arrangedSubviews: [header, connectionRow, actions, copy, footer])
+    let content = UIStackView(arrangedSubviews: [header, connectionRow, actions, performance, copy, footer])
     content.axis = .vertical
     content.spacing = 12
     content.setCustomSpacing(24, after: header)

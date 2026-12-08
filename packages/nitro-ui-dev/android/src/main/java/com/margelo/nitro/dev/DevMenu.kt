@@ -64,6 +64,13 @@ internal object DevMenu : ActivityAttachment {
     val homeParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
     homeParams.marginStart = style.px(12f)
     actions.addView(home, homeParams)
+    val performanceTitle =
+      if (PerformanceMonitor.isEnabled(activity)) "Hide performance monitor" else "Show performance monitor"
+    val performance = DevMenuRow(activity, style, performanceTitle, DevIcon.SPEED) {
+      hide()
+      PerformanceMonitor.toggle()
+    }
+    performance.configure(performanceTitle, "Frame rate and memory", DevIcon.SPEED, style.secondaryLabel)
     val copy = DevMenuRow(activity, style, "Copy server URL", DevIcon.COPY) {
       val clipboard = activity.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
       clipboard.setPrimaryClip(ClipData.newPlainText("Server URL", serverURL))
@@ -76,7 +83,7 @@ internal object DevMenu : ActivityAttachment {
     val content = LinearLayout(activity)
     content.orientation = LinearLayout.VERTICAL
     content.setPadding(style.px(20f), style.px(24f), style.px(20f), style.px(24f))
-    val views = listOf(header to 0f, connection to 24f, actions to 12f, copy to 24f, footer to 12f)
+    val views = listOf(header to 0f, connection to 24f, actions to 12f, performance to 24f, copy to 12f, footer to 12f)
     for ((view, spacing) in views) {
       val params = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
       params.topMargin = style.px(spacing)

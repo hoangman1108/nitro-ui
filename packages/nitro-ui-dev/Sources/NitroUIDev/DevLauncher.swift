@@ -12,6 +12,7 @@ public enum DevLauncher {
   public static func unbind(from scene: UIWindowScene) {
     if DevTools.scene === scene {
       DevMenu.shared.hide()
+      PerformanceMonitor.shared.remove()
       DevTools.scene = nil
     }
   }
