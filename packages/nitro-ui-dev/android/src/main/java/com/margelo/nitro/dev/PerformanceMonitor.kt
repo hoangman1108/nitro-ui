@@ -96,7 +96,7 @@ internal object PerformanceMonitor : ActivityAttachment, Choreographer.FrameCall
       y = (y + dy).coerceIn(0, max(0, decor.height - card.height))
       popup.update(x, y, -1, -1)
     }
-    popup.showAtLocation(decor, Gravity.TOP or Gravity.END, x, y)
+    popup.showAtLocation(decor, Gravity.TOP or Gravity.RIGHT, x, y)
     this.popup = popup
     this.card = card
     observe(activity)
