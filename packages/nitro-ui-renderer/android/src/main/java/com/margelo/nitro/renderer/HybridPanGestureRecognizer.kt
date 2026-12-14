@@ -23,6 +23,8 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
   private var tracker: VelocityTracker? = null
   private var startX = 0f
   private var startY = 0f
+  private var focusX = 0f
+  private var focusY = 0f
   private var dx = 0.0
   private var dy = 0.0
   private var vx = 0.0
@@ -52,34 +54,39 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
     return Point(x / scaleX, y / scaleY)
   }
 
+  private val isActive
+    get() = state == GestureRecognizerState.BEGAN || state == GestureRecognizerState.CHANGED
+
   override fun onTouch(host: ViewState, event: MotionEvent) {
     if (!isEnabled) {
       cancel(host.owner)
       return
     }
-    numberOfTouches = event.pointerCount.toDouble()
+    val view = host.view
+    val density = view.resources.displayMetrics.density
+    val lifting = if (event.actionMasked == MotionEvent.ACTION_POINTER_UP) event.actionIndex else -1
+    numberOfTouches = (event.pointerCount - if (lifting >= 0) 1 else 0).toDouble()
     when (event.actionMasked) {
       MotionEvent.ACTION_DOWN -> {
         tracker?.recycle()
         tracker = VelocityTracker.obtain()
         tracker?.addMovement(event)
-        startX = event.rawX
-        startY = event.rawY
-        dx = 0.0
-        dy = 0.0
         state = GestureRecognizerState.POSSIBLE
+        rebase(event, lifting, density)
+      }
+      MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_POINTER_UP -> {
+        tracker?.addMovement(event)
+        rebase(event, lifting, density)
       }
       MotionEvent.ACTION_MOVE -> {
-        val view = host.view
-        val density = view.resources.displayMetrics.density
-        dx = (event.rawX - startX) / density.toDouble()
-        dy = (event.rawY - startY) / density.toDouble()
         tracker?.addMovement(event)
-        tracker?.computeCurrentVelocity(1000)
-        vx = (tracker?.xVelocity ?: 0f) / density.toDouble()
-        vy = (tracker?.yVelocity ?: 0f) / density.toDouble()
-        if (numberOfTouches < minimumNumberOfTouches || numberOfTouches > maximumNumberOfTouches) {
+        track(event, density)
+        if (numberOfTouches > maximumNumberOfTouches) {
           cancel(host.owner)
+          return
+        }
+        if (numberOfTouches < minimumNumberOfTouches) {
+          if (isActive) cancel(host.owner)
           return
         }
         val slop = ViewConfiguration.get(view.context).scaledTouchSlop / density
@@ -91,12 +98,10 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
           }
           view.parent?.requestDisallowInterceptTouchEvent(true)
           emit(GestureRecognizerState.BEGAN, host.owner)
-        } else if (state == GestureRecognizerState.BEGAN || state == GestureRecognizerState.CHANGED)
-          emit(GestureRecognizerState.CHANGED, host.owner)
+        } else if (isActive) emit(GestureRecognizerState.CHANGED, host.owner)
       }
       MotionEvent.ACTION_UP -> {
-        if (state == GestureRecognizerState.BEGAN || state == GestureRecognizerState.CHANGED)
-          emit(GestureRecognizerState.ENDED, host.owner)
+        if (isActive) emit(GestureRecognizerState.ENDED, host.owner)
         else state = GestureRecognizerState.FAILED
         tracker?.recycle()
         tracker = null
@@ -106,8 +111,57 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
     }
   }
 
+  /**
+   * Moves the start so the translation carries on from the new set of fingers. Before the pan begins it restarts from
+   * zero, so the slop counts from the moment enough fingers are down.
+   */
+  private fun rebase(event: MotionEvent, lifting: Int, density: Float) {
+    updateFocus(event, lifting)
+    if (!isActive) {
+      dx = 0.0
+      dy = 0.0
+    }
+    startX = focusX - (dx * density).toFloat()
+    startY = focusY - (dy * density).toFloat()
+  }
+
+  private fun track(event: MotionEvent, density: Float) {
+    updateFocus(event, -1)
+    dx = (focusX - startX) / density.toDouble()
+    dy = (focusY - startY) / density.toDouble()
+    val tracker = tracker ?: return
+    tracker.computeCurrentVelocity(1000)
+    var sumX = 0f
+    var sumY = 0f
+    for (index in 0 until event.pointerCount) {
+      val id = event.getPointerId(index)
+      sumX += tracker.getXVelocity(id)
+      sumY += tracker.getYVelocity(id)
+    }
+    vx = sumX / event.pointerCount / density.toDouble()
+    vy = sumY / event.pointerCount / density.toDouble()
+  }
+
+  /** Averages the screen position of every pointer except [skip], the one lifting. */
+  private fun updateFocus(event: MotionEvent, skip: Int) {
+    // getRawX(index) needs API 29; pointer 0's raw-to-local offset applies to every pointer of the event.
+    val offsetX = event.rawX - event.x
+    val offsetY = event.rawY - event.y
+    var sumX = 0f
+    var sumY = 0f
+    var count = 0
+    for (index in 0 until event.pointerCount) {
+      if (index == skip) continue
+      sumX += event.getX(index)
+      sumY += event.getY(index)
+      count++
+    }
+    focusX = sumX / count + offsetX
+    focusY = sumY / count + offsetY
+  }
+
   override fun cancel(view: HybridViewSpec) {
-    if (state == GestureRecognizerState.BEGAN || state == GestureRecognizerState.CHANGED)
+    if (isActive)
       emit(GestureRecognizerState.CANCELLED, view)
     else state = GestureRecognizerState.FAILED
     tracker?.recycle()
