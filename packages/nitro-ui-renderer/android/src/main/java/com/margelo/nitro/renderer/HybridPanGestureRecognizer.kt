@@ -1,5 +1,6 @@
 package com.margelo.nitro.renderer
 
+import android.graphics.Matrix
 import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
@@ -21,6 +22,11 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
     private set
 
   private var tracker: VelocityTracker? = null
+  private var downTime = 0L
+  private val toRoot = Matrix()
+  private val point = FloatArray(2)
+  private var offsetX = 0f
+  private var offsetY = 0f
   private var startX = 0f
   private var startY = 0f
   private var focusX = 0f
@@ -64,31 +70,38 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
     }
     val view = host.view
     val density = view.resources.displayMetrics.density
-    val lifting = if (event.actionMasked == MotionEvent.ACTION_POINTER_UP) event.actionIndex else -1
-    numberOfTouches = (event.pointerCount - if (lifting >= 0) 1 else 0).toDouble()
-    when (event.actionMasked) {
+    val action = event.actionMasked
+    val pointerChange = action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_POINTER_UP
+    val changing = if (pointerChange) event.actionIndex else -1
+    numberOfTouches = (event.pointerCount - if (action == MotionEvent.ACTION_POINTER_UP) 1 else 0).toDouble()
+    updateTransform(view, event)
+    when (action) {
       MotionEvent.ACTION_DOWN -> {
         tracker?.recycle()
         tracker = VelocityTracker.obtain()
-        tracker?.addMovement(event)
+        downTime = event.downTime
         state = GestureRecognizerState.POSSIBLE
-        rebase(event, lifting, density)
+        rebase(event, -1, density)
       }
-      MotionEvent.ACTION_POINTER_DOWN, MotionEvent.ACTION_POINTER_UP -> {
-        tracker?.addMovement(event)
-        rebase(event, lifting, density)
+      MotionEvent.ACTION_POINTER_DOWN -> {
+        if (isActive) track(event, changing, density)
+        rebase(event, -1, density)
+      }
+      MotionEvent.ACTION_POINTER_UP -> {
+        if (isActive) track(event, -1, density)
+        if (isActive && numberOfTouches < minimumNumberOfTouches) {
+          emit(GestureRecognizerState.ENDED, host.owner)
+          return
+        }
+        rebase(event, changing, density)
       }
       MotionEvent.ACTION_MOVE -> {
-        tracker?.addMovement(event)
-        track(event, density)
+        track(event, -1, density)
         if (numberOfTouches > maximumNumberOfTouches) {
           cancel(host.owner)
           return
         }
-        if (numberOfTouches < minimumNumberOfTouches) {
-          if (isActive) cancel(host.owner)
-          return
-        }
+        if (numberOfTouches < minimumNumberOfTouches) return
         val slop = ViewConfiguration.get(view.context).scaledTouchSlop / density
         if (state == GestureRecognizerState.POSSIBLE && hypot(dx, dy) > slop) {
           val accepted = shouldBegin(host.owner, gestureRecognizerShouldBegin)
@@ -102,7 +115,7 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
       }
       MotionEvent.ACTION_UP -> {
         if (isActive) emit(GestureRecognizerState.ENDED, host.owner)
-        else state = GestureRecognizerState.FAILED
+        else if (state == GestureRecognizerState.POSSIBLE) state = GestureRecognizerState.FAILED
         tracker?.recycle()
         tracker = null
         numberOfTouches = 0.0
@@ -115,49 +128,78 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
    * Moves the start so the translation carries on from the new set of fingers. Before the pan begins it restarts from
    * zero, so the slop counts from the moment enough fingers are down.
    */
-  private fun rebase(event: MotionEvent, lifting: Int, density: Float) {
-    updateFocus(event, lifting)
+  private fun rebase(event: MotionEvent, skip: Int, density: Float) {
+    updateFocus(event, skip, -1)
     if (!isActive) {
       dx = 0.0
       dy = 0.0
+      tracker?.clear()
     }
     startX = focusX - (dx * density).toFloat()
     startY = focusY - (dy * density).toFloat()
+    if (!isActive) addVelocitySample(MotionEvent.ACTION_DOWN, event.eventTime)
   }
 
-  private fun track(event: MotionEvent, density: Float) {
-    updateFocus(event, -1)
+  private fun track(event: MotionEvent, skip: Int, density: Float) {
+    for (sample in 0 until event.historySize) {
+      updateFocus(event, skip, sample)
+      addVelocitySample(MotionEvent.ACTION_MOVE, event.getHistoricalEventTime(sample))
+    }
+    updateFocus(event, skip, -1)
+    addVelocitySample(MotionEvent.ACTION_MOVE, event.eventTime)
     dx = (focusX - startX) / density.toDouble()
     dy = (focusY - startY) / density.toDouble()
     val tracker = tracker ?: return
     tracker.computeCurrentVelocity(1000)
-    var sumX = 0f
-    var sumY = 0f
-    for (index in 0 until event.pointerCount) {
-      val id = event.getPointerId(index)
-      sumX += tracker.getXVelocity(id)
-      sumY += tracker.getYVelocity(id)
-    }
-    vx = sumX / event.pointerCount / density.toDouble()
-    vy = sumY / event.pointerCount / density.toDouble()
+    vx = tracker.xVelocity / density.toDouble()
+    vy = tracker.yVelocity / density.toDouble()
   }
 
-  /** Averages the screen position of every pointer except [skip], the one lifting. */
-  private fun updateFocus(event: MotionEvent, skip: Int) {
-    // getRawX(index) needs API 29; pointer 0's raw-to-local offset applies to every pointer of the event.
-    val offsetX = event.rawX - event.x
-    val offsetY = event.rawY - event.y
+  /** Feeds the translation itself to the tracker, so a finger that just landed doesn't drag the velocity down. */
+  private fun addVelocitySample(action: Int, time: Long) {
+    val sample = MotionEvent.obtain(downTime, time, action, focusX - startX, focusY - startY, 0)
+    tracker?.addMovement(sample)
+    sample.recycle()
+  }
+
+  /**
+   * Finds how the host's coordinates map to the screen. getRawX(index) needs API 29, and pointer 0's raw-to-local
+   * offset alone is wrong for the other pointers once the host or an ancestor is scaled or rotated.
+   */
+  private fun updateTransform(view: View, event: MotionEvent) {
+    toRoot.reset()
+    var current = view
+    while (true) {
+      toRoot.postConcat(current.matrix)
+      toRoot.postTranslate(current.left.toFloat(), current.top.toFloat())
+      val parent = current.parent as? View ?: break
+      toRoot.postTranslate(-parent.scrollX.toFloat(), -parent.scrollY.toFloat())
+      current = parent
+    }
+    point[0] = event.x
+    point[1] = event.y
+    toRoot.mapPoints(point)
+    offsetX = event.rawX - point[0]
+    offsetY = event.rawY - point[1]
+  }
+
+  /** Averages the screen position of every pointer except [skip] at a history [sample], or now when it is -1. */
+  private fun updateFocus(event: MotionEvent, skip: Int, sample: Int) {
     var sumX = 0f
     var sumY = 0f
     var count = 0
     for (index in 0 until event.pointerCount) {
       if (index == skip) continue
-      sumX += event.getX(index)
-      sumY += event.getY(index)
+      sumX += if (sample < 0) event.getX(index) else event.getHistoricalX(index, sample)
+      sumY += if (sample < 0) event.getY(index) else event.getHistoricalY(index, sample)
       count++
     }
-    focusX = sumX / count + offsetX
-    focusY = sumY / count + offsetY
+    require(count > 0) { "A pan needs at least one pointer that stays down." }
+    point[0] = sumX / count
+    point[1] = sumY / count
+    toRoot.mapPoints(point)
+    focusX = point[0] + offsetX
+    focusY = point[1] + offsetY
   }
 
   override fun cancel(view: HybridViewSpec) {

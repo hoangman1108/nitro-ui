@@ -36,6 +36,7 @@ class PanGestureRecognizerTest {
   private var time = down
   private lateinit var view: HybridView
   private lateinit var pan: HybridPanGestureRecognizer
+  private lateinit var target: android.view.View
 
   @Before fun attachHost() {
     activity.setTheme(com.google.android.material.R.style.Theme_Material3_DayNight_NoActionBar)
@@ -52,6 +53,7 @@ class PanGestureRecognizerTest {
       translations += recognizer.translation(target)
     }
     view.setGestureRecognizers(arrayOf(pan))
+    target = view.nativeState.view
   }
 
   @After fun detachHost() {
@@ -88,7 +90,7 @@ class PanGestureRecognizerTest {
     time += 16
     val event =
       MotionEvent.obtain(down, time, pointerAction, ids.size, properties, coordinates, 0, 0, 1f, 1f, 0, 0, 0, 0)
-    view.nativeState.view.dispatchTouchEvent(event)
+    target.dispatchTouchEvent(event)
     event.recycle()
     shadowOf(Looper.getMainLooper()).idle()
   }
@@ -127,14 +129,14 @@ class PanGestureRecognizerTest {
 
   @Test fun theTranslationCarriesOnWhenTheFirstFingerLifts() {
     land(0, 100f, 100f)
-    land(1, 300f, 100f)
+    land(1, 300f, 200f)
     moveBy(0, 40)
     val beforeLift = translations.last()
     lift(0)
     moveBy(0, 20)
     lift(1)
     for ((previous, next) in translations.zipWithNext()) {
-      val steady = abs(next.x - previous.x) <= 1.0
+      val steady = abs(next.x - previous.x) <= 1.0 && abs(next.y - previous.y) <= 1.5
       assertTrue("Expected a steady translation, but it jumped from $previous to $next", steady)
     }
     assertEquals(beforeLift.y + 20, translations.last().y, 1.0)
@@ -157,5 +159,51 @@ class PanGestureRecognizerTest {
     lift(0)
     assertEquals(began.x + 10, translations.last().x, 1.0)
     assertEquals(began.y + 10, translations.last().y, 1.0)
+  }
+
+  @Test fun aTwoFingerPanEndsWhenAFingerLifts() {
+    pan.minimumNumberOfTouches = 2.0
+    land(0, 100f, 100f)
+    land(1, 200f, 100f)
+    moveBy(0, 40)
+    lift(1)
+    moveBy(0, 5)
+    lift(0)
+    assertEquals(GestureRecognizerState.ENDED, states.last())
+    assertTrue("Expected no cancel, but got $states", GestureRecognizerState.CANCELLED !in states)
+    assertEquals(1, states.count { it == GestureRecognizerState.ENDED })
+  }
+
+  @Test fun aLandingFingerKeepsTheVelocity() {
+    land(0, 100f, 100f)
+    moveBy(0, 40)
+    val before = pan.velocity(view).y
+    land(1, 300f, 100f)
+    moveBy(0, 1)
+    val after = pan.velocity(view).y
+    assertTrue("Expected the velocity to stay near $before, but it is $after", abs(after - before) < before * 0.2)
+  }
+
+  @Test fun theTranslationFollowsTheFingersOnAScaledView() {
+    view.nativeState.view.apply {
+      pivotX = 0f
+      pivotY = 0f
+      scaleX = 2f
+      scaleY = 2f
+    }
+    target = root
+    shadowOf(Looper.getMainLooper()).idle()
+    land(0, 100f, 100f)
+    land(1, 300f, 100f)
+    moveBy(0, 40)
+    val began = translations.last()
+    repeat(20) {
+      fingers.getValue(1).offset(1f, 0f)
+      send(MotionEvent.ACTION_MOVE)
+    }
+    lift(1)
+    lift(0)
+    // The center moves 10 points on screen, which is 5 points in the view scaled by 2.
+    assertEquals(began.x + 5, translations.last().x, 0.5)
   }
 }
