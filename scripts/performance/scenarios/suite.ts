@@ -34,14 +34,14 @@ export function registerSuite(nonce: string, linkScene: WindowScene | undefined,
     ['scroll-view-content-update', () => prepareScrollViewContentUpdate(async (contentHeight) => {
       await post('/verify-scroll-content', { nonce: nonce, height: contentHeight })
     })],
+    ['memoized-rerender', prepareMemoizedRerender],
+    ['ota-native-bridge', prepareOTANativeBridge],
+    ['linkingCanOpenURL', prepareLinkingCanOpenURL],
     ['haptics', () => prepareHaptics(async () => {
       await post('/haptics-history', { nonce: nonce })
     }, async (rounds) => {
       await post('/verify-haptics', { nonce: nonce, rounds: rounds })
     })],
-    ['memoized-rerender', prepareMemoizedRerender],
-    ['ota-native-bridge', prepareOTANativeBridge],
-    ['linkingCanOpenURL', prepareLinkingCanOpenURL],
   ] as const
   for (const [name, prepare] of measuredScenarios) {
     if (name === 'view-size' && !viewSize) continue
