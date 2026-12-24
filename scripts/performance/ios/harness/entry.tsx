@@ -10,7 +10,9 @@ import { BenchmarkInteraction, type InteractionReading } from 'app-benchmarkdriv
 import { prepareSelfSizingInput } from './interactions'
 import type { InteractionAction } from './interactionTypes'
 import { prepareListEquivalentUpdate } from './listEquivalentUpdate'
+import { prepareMemoizedRerender } from './memoizedRerender'
 import { prepareMount, prepareUpdate } from './render'
+import { prepareSymbolUpdate } from './symbols'
 import { prepareTextUpdate } from './text'
 
 async function send(report: unknown) {
@@ -32,6 +34,8 @@ async function run() {
     // The same text updates with each iOS renderer, so one launch shows what core-text saves.
     ['text-update-label', () => prepareTextUpdate('label')],
     ['text-update-core-text', () => prepareTextUpdate('core-text')],
+    ['memoized-rerender', prepareMemoizedRerender],
+    ['symbol-update', prepareSymbolUpdate],
   ] as const
   for (const [name, prepare] of workloads) {
     it(name, async () => {

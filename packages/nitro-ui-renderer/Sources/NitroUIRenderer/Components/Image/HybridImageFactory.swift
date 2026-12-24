@@ -72,14 +72,15 @@ final class HybridImageFactory: HybridImageFactorySpec {
     }
   }
   static func hasResource(name: String) throws -> Bool {
-    return BundledImage.load(named: name, traits: .current) != nil
+    return BundledImage.hasResource(named: name, traits: .current)
   }
 
   /**
    * Load Image from SF Symbol Name
    */
-  static func loadFromSymbol(symbolName: String) throws -> any HybridImageSpec {
-    guard let uiImage = UIImage(systemName: symbolName) else {
+  static func loadFromSymbol(symbolName: String, options: SymbolOptions?) throws -> any HybridImageSpec {
+    let configuration = options?.toSymbolConfiguration()
+    guard let uiImage = UIImage(systemName: symbolName, withConfiguration: configuration) else {
       throw RuntimeError("No Image with the symbol name \"\(symbolName)\" found!")
     }
     return try HybridImage(uiImage: uiImage)

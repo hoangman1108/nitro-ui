@@ -1,4 +1,5 @@
 #if DEBUG
+import NitroUIRuntime
 import UIKit
 
 /// Shows nearby dev servers and saved bundles.
@@ -15,7 +16,7 @@ final class Launcher: NSObject {
   static let testServerURL = launchArguments["NitroUITestRun"] as? String == "YES" ? launchServerURL : nil
 
   private var window: UIWindow?
-  private var onOpen: ((String, Bool) -> Void)?
+  private var onOpen: ((String) -> Void)?
   private var onClose: (() -> Void)?
   private var shouldRestoreLastServer = true
   private var attemptedURL: String?
@@ -29,26 +30,25 @@ final class Launcher: NSObject {
     )
   }
 
-  func show(onOpen: @escaping (String, Bool) -> Void, onClose: (() -> Void)?) {
+  func show(onOpen: @escaping (String) -> Void, onClose: (() -> Void)?) {
     let restoreLastServer = shouldRestoreLastServer
     shouldRestoreLastServer = false
     if let pendingServer = DevSession.shared.pendingServer {
       DevSession.shared.pendingServer = nil
-      attemptedURL = pendingServer.url
-      onOpen(pendingServer.url, pendingServer.useSavedBundle)
+      attemptedURL = pendingServer
+      onOpen(pendingServer)
       return
     }
     if restoreLastServer, let url = Self.launchServerURL {
       if Self.testServerURL == nil { remember(url, name: nil) }
       attemptedURL = url
-      onOpen(url, false)
+      onOpen(url)
       return
     }
-    let savedBundles = SavedBundles.list()
     if restoreLastServer,
-       let url = UserDefaults.standard.string(forKey: Self.lastServerURLKey) ?? savedBundles.first?.serverURL {
+       let url = UserDefaults.standard.string(forKey: Self.lastServerURLKey) ?? DevBundleLoader.storedBundles().first?.source {
       attemptedURL = url
-      onOpen(url, savedBundles.contains(where: { $0.serverURL == url }))
+      onOpen(url)
       return
     }
     self.onOpen = onOpen
@@ -75,10 +75,10 @@ final class Launcher: NSObject {
     onClose?()
   }
 
-  private func select(_ url: String, name: String?, useSavedBundle: Bool) {
+  private func select(_ url: String, name: String?) {
     attemptedURL = url
     remember(url, name: name)
-    onOpen?(url, useSavedBundle)
+    onOpen?(url)
   }
 
   private func remember(_ url: String, name: String?) {
@@ -87,7 +87,7 @@ final class Launcher: NSObject {
   }
 
   func markAppLoaded() {
-    DevSession.shared.session?.appLoaded = true
+    DevSession.shared.session?.isAppLoaded = true
     attemptedURL = nil
   }
 
@@ -100,8 +100,8 @@ final class Launcher: NSObject {
     let reconnect = attemptedURL.flatMap { url in
       UserDefaults.standard.string(forKey: Self.lastServerNameKey).map { (name: $0, url: url) }
     }
-    let list = LauncherViewController(bundles: SavedBundles.list(), reconnect: reconnect, onClose: close) { [weak self] url, name, useSavedBundle in
-      self?.select(url, name: name, useSavedBundle: useSavedBundle)
+    let list = LauncherViewController(bundles: DevBundleLoader.storedBundles(), reconnect: reconnect, onClose: close) { [weak self] url, name in
+      self?.select(url, name: name)
     }
     // A plain window has no ⌘R; above the normal level, DevTools.appWindow skips it.
     let window = UIWindow(windowScene: scene)

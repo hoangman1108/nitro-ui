@@ -18,6 +18,7 @@
 #include <NitroModules/JSIConverter+JOptional.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
+#include <NitroUIRenderer/private/JSymbolOptions.hpp>
 #include <NitroUIRenderer/private/JRawPixelData.hpp>
 #include <NitroModules/ArrayBuffer.hpp>
 #include <NitroModules/JNIConverter+ArrayBuffer.hpp>
@@ -69,9 +70,9 @@ namespace margelo::nitro::renderer {
     return __result;
   }
 
-  jni::local_ref<JHybridImageSpecJavaPart> JHybridImageFactorySpec::loadFromSymbol(const jni::local_ref<jni::JString>& symbolName) {
-    static const auto __method = JHybridImageFactorySpec::JavaPart::javaClassStatic()->getStaticMethod<jni::local_ref<JHybridImageSpecJavaPart>(jni::alias_ref<jni::JString> /* symbolName */)>("loadFromSymbol_cxx");
-    auto __result = __method(JHybridImageFactorySpec::JavaPart::javaClassStatic(), symbolName);
+  jni::local_ref<JHybridImageSpecJavaPart> JHybridImageFactorySpec::loadFromSymbol(const jni::local_ref<jni::JString>& symbolName, const jni::local_ref<JOptional<JSymbolOptions>>& options) {
+    static const auto __method = JHybridImageFactorySpec::JavaPart::javaClassStatic()->getStaticMethod<jni::local_ref<JHybridImageSpecJavaPart>(jni::alias_ref<jni::JString> /* symbolName */, jni::alias_ref<JOptional<JSymbolOptions>> /* options */)>("loadFromSymbol_cxx");
+    auto __result = __method(JHybridImageFactorySpec::JavaPart::javaClassStatic(), symbolName, options);
     return __result;
   }
 

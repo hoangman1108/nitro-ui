@@ -1,5 +1,7 @@
 internal import Foundation
 public import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 public import UIKit
 
 public final class HybridViewController: HybridViewControllerSpec {
@@ -30,19 +32,13 @@ public final class HybridViewController: HybridViewControllerSpec {
       do {
         try listener.callSync(inset)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
 
   public func addOnSizeChangedListener(listener: any Callback<Size, Void>) throws -> ListenerSubscription {
-    return controller.addOnSizeChangedListener { size in
-      do {
-        try listener.callSync(size)
-      } catch {
-        UIErrorHandler.report(error)
-      }
-    }
+    return controller.sizeListeners.add(listener)
   }
 
   public func addOnSafeAreaInsetsChangedListener(listener: any Callback<EdgeInsets, Void>) throws -> ListenerSubscription {
@@ -50,7 +46,7 @@ public final class HybridViewController: HybridViewControllerSpec {
       do {
         try listener.callSync(insets)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
@@ -61,7 +57,7 @@ public final class HybridViewController: HybridViewControllerSpec {
       do {
         try completion.callSync()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
@@ -71,7 +67,7 @@ public final class HybridViewController: HybridViewControllerSpec {
       do {
         try completion.callSync()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
@@ -82,7 +78,7 @@ public final class HybridViewController: HybridViewControllerSpec {
       do {
         try onPress.callSync()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }

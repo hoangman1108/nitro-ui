@@ -58,6 +58,14 @@ namespace margelo::nitro::navigation {
     // Properties
     double getSelectedIndex();
     void setSelectedIndex(double selectedIndex);
+    swift::Optional<double> getTabBarActiveTintColor();
+    void setTabBarActiveTintColor(const swift::Optional<double>& tabBarActiveTintColor);
+    swift::Optional<double> getTabBarInactiveTintColor();
+    void setTabBarInactiveTintColor(const swift::Optional<double>& tabBarInactiveTintColor);
+    swift::Optional<double> getTabBarBackgroundColor();
+    void setTabBarBackgroundColor(const swift::Optional<double>& tabBarBackgroundColor);
+    swift::Optional<double> getTabBarActiveIndicatorColor();
+    void setTabBarActiveIndicatorColor(const swift::Optional<double>& tabBarActiveIndicatorColor);
     // Methods
     void attachTo(const ::NitroUIRenderer::HybridViewControllerSpec_cxx& parent);
     void removeFromParent();

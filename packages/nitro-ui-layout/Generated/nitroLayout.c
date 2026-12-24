@@ -64,7 +64,7 @@ static SHLegacyValue _0_global(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -76,24 +76,30 @@ static SHLegacyValue _0_global(SHRuntime *shr) {
 L0:
   ;
   np0 = _sh_ljs_null();
-  locals.t1 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t1 = locals.t0;
   locals.t0 = _sh_ljs_create_closure(shr, NULL, _1_Array, &s_function_info_table[1], shUnit);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[67] /*prototype*/, &locals.t1, get_write_prop_cache(shUnit) + 0);
-  locals.t1 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t1 = locals.t0;
   locals.t0 = _sh_ljs_create_closure(shr, NULL, _2_Array_1_, &s_function_info_table[2], shUnit);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[67] /*prototype*/, &locals.t1, get_write_prop_cache(shUnit) + 1);
-  locals.t1 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t1 = locals.t0;
   locals.t0 = _sh_ljs_create_closure(shr, NULL, _3_Array_2_, &s_function_info_table[3], shUnit);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[67] /*prototype*/, &locals.t1, get_write_prop_cache(shUnit) + 2);
-  locals.t1 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t1 = locals.t0;
   locals.t0 = _sh_ljs_create_closure(shr, NULL, _4_Symbol, &s_function_info_table[4], shUnit);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[67] /*prototype*/, &locals.t1, get_write_prop_cache(shUnit) + 3);
-  locals.t1 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &np0, 1);
+  locals.t1 = locals.t0;
   locals.t0 = _sh_ljs_create_closure(shr, NULL, _5_Object, &s_function_info_table[5], shUnit);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[67] /*prototype*/, &locals.t1, get_write_prop_cache(shUnit) + 4);
   locals.t0 = _sh_ljs_get_global_object(shr);
   locals.t1 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[68] /*globalThis*/, get_read_prop_cache(shUnit) + 0);
-  locals.t0 = _sh_ljs_new_object_with_buffer(shr, shUnit, 2, 0);
+  np0 = _sh_ljs_undefined();
+  locals.t0 = _sh_new_typed_object_with_buffer(shr, shUnit, &np0, 2, 0);
   locals.t2 = _sh_ljs_create_closure(shr, NULL, _6_call_0, &s_function_info_table[6], shUnit);
   _sh_prstore_object(shr, &locals.t0, 0, &locals.t2);
   locals.t2 = _sh_ljs_create_closure(shr, NULL, _7_call_1, &s_function_info_table[7], shUnit);
@@ -165,7 +171,6 @@ L0:
   locals.t2 = _sh_ljs_create_closure(shr, NULL, _40_call_34, &s_function_info_table[40], shUnit);
   _sh_prstore_object(shr, &locals.t0, 34, &locals.t2);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[69] /*nitroLayout*/, &locals.t0, get_write_prop_cache(shUnit) + 5);
-  np0 = _sh_ljs_undefined();
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
@@ -174,7 +179,7 @@ static SHLegacyValue _1_Array(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -191,7 +196,7 @@ static SHLegacyValue _2_Array_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -208,7 +213,7 @@ static SHLegacyValue _3_Array_2_(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -228,7 +233,7 @@ static SHLegacyValue _4_Symbol(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -256,7 +261,7 @@ static SHLegacyValue _5_Object(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -273,7 +278,7 @@ static SHLegacyValue _6_call_0(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -290,7 +295,7 @@ static SHLegacyValue _7_call_1(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -308,7 +313,7 @@ static SHLegacyValue _8_call_2(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -326,7 +331,7 @@ static SHLegacyValue _9_call_3(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -344,7 +349,7 @@ static SHLegacyValue _10_call_4(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -362,7 +367,7 @@ static SHLegacyValue _11_call_5(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -380,7 +385,7 @@ static SHLegacyValue _12_call_6(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -402,7 +407,7 @@ static SHLegacyValue _13_call_7(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -426,7 +431,7 @@ static SHLegacyValue _14_call_8(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -448,7 +453,7 @@ static SHLegacyValue _15_call_9(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -472,7 +477,7 @@ static SHLegacyValue _16_call_10(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -492,7 +497,7 @@ static SHLegacyValue _17_call_11(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -516,7 +521,7 @@ static SHLegacyValue _18_call_12(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -540,7 +545,7 @@ static SHLegacyValue _19_call_13(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -562,7 +567,7 @@ static SHLegacyValue _20_call_14(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -584,7 +589,7 @@ static SHLegacyValue _21_call_15(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -606,7 +611,7 @@ static SHLegacyValue _22_call_16(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -628,7 +633,7 @@ static SHLegacyValue _23_call_17(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -650,7 +655,7 @@ static SHLegacyValue _24_call_18(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -674,7 +679,7 @@ static SHLegacyValue _25_call_19(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -698,7 +703,7 @@ static SHLegacyValue _26_call_20(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -720,7 +725,7 @@ static SHLegacyValue _27_call_21(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -742,7 +747,7 @@ static SHLegacyValue _28_call_22(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -764,7 +769,7 @@ static SHLegacyValue _29_call_23(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -786,7 +791,7 @@ static SHLegacyValue _30_call_24(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -808,7 +813,7 @@ static SHLegacyValue _31_call_25(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -834,7 +839,7 @@ static SHLegacyValue _32_call_26(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -860,7 +865,7 @@ static SHLegacyValue _33_call_27(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -886,7 +891,7 @@ static SHLegacyValue _34_call_28(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -910,7 +915,7 @@ static SHLegacyValue _35_call_29(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -943,7 +948,7 @@ static SHLegacyValue _36_call_30(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -967,7 +972,7 @@ static SHLegacyValue _37_call_31(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -991,7 +996,7 @@ static SHLegacyValue _38_call_32(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1015,7 +1020,7 @@ static SHLegacyValue _39_call_33(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1039,7 +1044,7 @@ static SHLegacyValue _40_call_34(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1056,7 +1061,7 @@ L0:
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-static unsigned char s_literal_val_buffer[266] = {240,66,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,4,0,0,0,5,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,4,0,0,0,5,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,};
+static unsigned char s_literal_val_buffer[128] = {128,35,240,31,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,4,0,0,0,5,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,4,0,0,0,5,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,3,0,0,0,};
 static unsigned char s_obj_key_buffer[134] = {208,66,0,0,1,0,2,0,3,0,4,0,5,0,6,0,7,0,8,0,9,0,10,0,11,0,12,0,13,0,14,0,15,0,16,0,17,0,18,0,19,0,20,0,21,0,22,0,23,0,24,0,25,0,26,0,27,0,28,0,29,0,30,0,31,0,32,0,33,0,34,0,35,0,36,0,37,0,38,0,39,0,40,0,41,0,42,0,43,0,44,0,45,0,46,0,47,0,48,0,49,0,50,0,51,0,52,0,53,0,54,0,55,0,56,0,57,0,58,0,59,0,60,0,61,0,62,0,63,0,64,0,65,0,};
 static const SHShapeTableEntry s_obj_shape_table[] = {
   { .key_buffer_offset = 0, .num_props = 0 },
@@ -1242,7 +1247,7 @@ struct UnitData {
 };
 SHUnit *CREATE_THIS_UNIT(void) {
   struct UnitData *unit_data = calloc(sizeof(struct UnitData), 1);
-  *unit_data = (struct UnitData){.unit = {.index = &unit_index,.num_symbols =111, .num_write_prop_cache_entries = 6, .num_read_prop_cache_entries = 3, .ascii_pool = s_ascii_pool, .u16_pool = s_u16_pool,.strings = s_strings, .symbols = unit_data->symbol_data,.write_prop_cache = unit_data->write_prop_cache_data,.read_prop_cache = unit_data->read_prop_cache_data, .private_name_cache = unit_data->private_name_cache_data, .obj_key_buffer = s_obj_key_buffer, .obj_key_buffer_size = 134, .literal_val_buffer = s_literal_val_buffer, .literal_val_buffer_size = 266, .obj_shape_table = s_obj_shape_table, .obj_shape_table_count = 4, .object_literal_class_cache = unit_data->object_literal_class_cache, .regexp_storage = s_regexp_storage, .regexp_table = s_regexp_table, .num_regexps = 0, .source_locations = s_source_locations, .source_locations_size = 1, .unit_main = _0_global, .unit_main_info = &s_function_info_table[0], .unit_name = "sh_compiled" }};
+  *unit_data = (struct UnitData){.unit = {.index = &unit_index,.num_symbols =111, .num_write_prop_cache_entries = 6, .num_read_prop_cache_entries = 3, .ascii_pool = s_ascii_pool, .u16_pool = s_u16_pool,.strings = s_strings, .symbols = unit_data->symbol_data,.write_prop_cache = unit_data->write_prop_cache_data,.read_prop_cache = unit_data->read_prop_cache_data, .private_name_cache = unit_data->private_name_cache_data, .obj_key_buffer = s_obj_key_buffer, .obj_key_buffer_size = 134, .literal_val_buffer = s_literal_val_buffer, .literal_val_buffer_size = 128, .obj_shape_table = s_obj_shape_table, .obj_shape_table_count = 4, .object_literal_class_cache = unit_data->object_literal_class_cache, .regexp_storage = s_regexp_storage, .regexp_table = s_regexp_table, .num_regexps = 0, .source_locations = s_source_locations, .source_locations_size = 1, .unit_main = _0_global, .unit_main_info = &s_function_info_table[0], .unit_name = "sh_compiled" }};
   return (SHUnit *)unit_data;
 }
 

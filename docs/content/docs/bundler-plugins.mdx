@@ -1,6 +1,6 @@
 ---
 title: Bundler plugins
-description: Add Rolldown plugins to your app's build, write one, and ship a NitroUI build of a library.
+description: Add Rolldown plugins to your app's build, write one, use platform-specific files, and ship a NitroUI build of a library.
 ---
 
 NitroUI bundles your app with [Rolldown](https://rolldown.rs). You can add Rolldown plugins to every build: Debug and Release, the dev server on each platform, and `nitro-ui test`.
@@ -44,6 +44,7 @@ export default markdownFiles
 | --- | --- |
 | `root` | The app folder. |
 | `platform` | `'ios'` or `'android'`. `undefined` for `nitro-ui bundle` without `--platform`. |
+| `target` | `'widget'` for widget extensions and `'app'` for app bundles. |
 | `mode` | `'development'` or `'production'`. |
 
 Use the hooks that Rollup and Vite also support, such as `resolveId`, `load` and `transform`. A `load` hook that turns another file type into JavaScript returns `moduleType: 'js'`.
@@ -60,6 +61,48 @@ declare module '*.md' {
 ## Update the app when a file changes
 
 The dev server updates the app only for files it watches. Call `this.addWatchFile` with each file your plugin reads. Otherwise the app keeps the file's old contents until you restart the dev server. To pick up new files, watch their folder.
+
+## Add Android resources
+
+A plugin can add drawables and fonts to the Android app's `res/` folder. Emit each one with `this.emitFile`, `type: 'asset'` and a `fileName` under `android/res/drawable-<qualifiers>/` or `android/res/font/`. Drawables need a qualifier, such as `drawable-anydpi`. Drawables can be `.xml` or an image, and fonts `.xml`, `.ttf`, `.ttc` or `.otf`. The resource name can have only lowercase letters, digits and underscores, starts with a letter, and can't be a Java keyword or start with `nitro_`.
+
+```ts title="bundler/spinner.ts"
+import type { BundlerPluginFactory } from 'nitro-ui-bundler'
+
+const spinnerXml = `<animated-vector xmlns:android="http://schemas.android.com/apk/res/android">...</animated-vector>`
+
+const spinner: BundlerPluginFactory = ({ platform }) => ({
+  name: 'spinner',
+  generateBundle() {
+    if (platform !== 'android') return
+    this.emitFile({ type: 'asset', fileName: 'android/res/drawable-anydpi/spinner.xml', source: spinnerXml })
+  },
+})
+
+export default spinner
+```
+
+Debug and Release app builds package these files with the app's images and fonts, and keep them when Release builds remove unused resources. Rebuild the app to pick up a changed resource. Gradle doesn't notice a change to an `.xml` file the plugin reads, so keep the resource in a `.ts` file or build with `--rerun-tasks`. Other builds leave them out, including iOS builds and the dev server.
+
+A Release bundle the app downloads at runtime can't add resources, so code that loads one needs a fallback for when it's missing.
+
+## Use platform-specific files
+
+To use different code on iOS and Android, add a `.ios` or `.android` file next to the shared one and import it without the suffix. iOS builds load `storage.ios.ts`, Android builds load `storage.android.ts`, and a platform without its own file loads `storage.ts`.
+
+```ts title="src/App.tsx"
+import { saveSession } from './storage'
+```
+
+Give the platform file the same extension as the shared file. A shared `storage.tsx` loads instead of `storage.ios.ts`.
+
+- Folders work the same way: `./storage` can load `storage/index.ios.ts`.
+- Packages in `node_modules` can include platform files the same way.
+- An import that names a file extension, such as `./storage.ts`, loads exactly that file.
+- `nitro-ui bundle` without `--platform` loads only the shared files.
+- Restart the dev server after you add a platform file next to a file the app already imports.
+
+When a module has only platform files, TypeScript reads its types from the `.ios` file, so keep the exports of both files the same.
 
 ## Ship a NitroUI build of a library
 

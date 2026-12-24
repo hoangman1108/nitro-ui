@@ -22,7 +22,7 @@ destination.mkdir()
 # Both arms of a paired run embed the benchmark of the revision that runs the comparison, like the Android suite.
 scenario_sources = harness.parent.parent / "scenarios"
 staged = []
-for name in ("render.tsx", "listEquivalentUpdate.tsx", "text.tsx", "interactions.tsx", "interactionTypes.ts"):
+for name in ("render.tsx", "listEquivalentUpdate.tsx", "text.tsx", "memoizedRerender.tsx", "symbols.tsx", "interactions.tsx", "interactionTypes.ts"):
     workload = destination / name
     shutil.copyfile(scenario_sources / name, workload)
     staged.append(workload)

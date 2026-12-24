@@ -48,7 +48,23 @@ final class HybridGreeter: HybridGreeterSpec {
 }
 ```
 
-During preparation, the CLI generates a Swift package named `NitroUIApp` that links the discovered modules. The starter’s `AppDelegate` imports it and calls `nitroUIRegisterAppModules()` inside `application(_:didFinishLaunchingWithOptions:)`, before calling `super.application`. This registers the native classes before the runtime loads your JavaScript. If a third-party SDK needs configuration at app launch, put that setup in the app’s delegate before the call to `super`. [Starter AppDelegate](https://github.com/margelo/nitro-ui/blob/main/packages/nitro-ui-cli/ios/NitroUI/AppDelegate.swift)
+During preparation, the CLI generates a Swift package named `NitroUIApp` that links the discovered modules. It has a list of them, `.installed`, which the starter’s `AppDelegate` adds to NitroUI’s own modules by overriding `runtimeModules` with `.app + .installed`. The runtime registers their native classes before it loads your JavaScript. If a third-party SDK needs configuration at app launch, put that setup in the app’s delegate before the call to `super`. [Starter AppDelegate](https://github.com/margelo/nitro-ui/blob/main/packages/nitro-ui-cli/ios/NitroUI/AppDelegate.swift)
+
+### Use a module on iOS without the UI
+
+JavaScript can also run without NitroUI’s views, for example to handle a push notification or refresh data in the background. Pass the runtime only the modules that code uses.
+
+For each module, the `NitroUIApp` package has a product that doesn't link the UI or the app's other modules. This matters for targets with their own binary, such as an app extension or an App Clip. In Xcode, add `GreeterRuntimeModule` to the target under **Frameworks and Libraries**, then pass the module to the runtime:
+
+```swift
+import GreeterRuntimeModule
+
+let runtime = JSRuntime(modules: [.greeter])
+```
+
+The product is named after `apple.moduleName` in the module's `nitro.json`, and the property is the same name starting in lowercase. `nitro-mmkv` is `NitroStorageRuntimeModule` and `.nitroStorage`. If that property is a reserved word or one of NitroUI’s own, `.networking` and `.ui`, it ends in `Module`: a module named `Networking` is `.networkingModule`. For `fetch`, also add `.nitro/native/nitro-ui-runtime` as a local package and link `NitroUIRuntimeNetworking`, which has `.networking`. See [the runtime README](https://github.com/margelo/nitro-ui/blob/main/packages/nitro-ui-runtime/README.md#modules) for the matching JavaScript imports.
+
+The CLI builds the app's JavaScript only. Bundle this script yourself and add it to the target's resources.
 
 ### Android implementation
 

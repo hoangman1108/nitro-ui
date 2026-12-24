@@ -11,8 +11,8 @@ export function optimizeNitroReexports(): Plugin {
     transform: {
       filter: { id: /\.nitro\.[jt]s$/, code: nitroImportPrefix, moduleType: ['js', 'ts'] },
       async handler(code, id, meta) {
-        const lang = meta.moduleType
-        if (lang !== 'js' && lang !== 'ts') return null
+        // The filter only lets these two through.
+        const lang = meta.moduleType === 'ts' ? 'ts' : 'js'
         let program: ESTree.Program
         try {
           program = this.parse(code, { lang: lang })

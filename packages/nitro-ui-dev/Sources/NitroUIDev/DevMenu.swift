@@ -22,7 +22,7 @@ final class DevMenu: NSObject, UISheetPresentationControllerDelegate {
           let scene = DevTools.scene, scene.activationState == .foregroundActive else { return }
 
     let content = DevMenuViewController(
-      serverURL: session.serverURL, fromCache: session.fromCache, isConnected: isConnected,
+      serverURL: session.serverURL, isOffline: session.isOffline, isConnected: isConnected,
       onReload: { [weak self] in
         self?.hide()
         ErrorSheet.shared.onReload?()

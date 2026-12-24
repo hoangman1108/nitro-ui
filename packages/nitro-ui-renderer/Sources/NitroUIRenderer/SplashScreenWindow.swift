@@ -1,3 +1,4 @@
+internal import Foundation
 internal import NitroModules
 internal import UIKit
 
@@ -8,6 +9,7 @@ final class SplashScreenWindow: UIWindow {
   static var userInterfaceStyle = UIUserInterfaceStyle.unspecified
 
   private var splashScreen: (resourceName: String, controller: UIViewController)?
+  private var closedListeners: [UUID: () -> Void] = [:]
 
   override init(windowScene: UIWindowScene) {
     super.init(windowScene: windowScene)
@@ -30,6 +32,23 @@ final class SplashScreenWindow: UIWindow {
     if #available(iOS 17.0, *) { return }
     guard traitCollection.userInterfaceStyle != previousTraitCollection?.userInterfaceStyle else { return }
     NotificationCenter.default.post(name: Self.colorSchemeDidChangeNotification, object: self)
+  }
+
+  func addOnClosedListener(_ listener: @escaping () -> Void) -> ListenerSubscription {
+    let id = UUID()
+    closedListeners[id] = listener
+    return ListenerSubscription(remove: .native { [weak self] in
+      self?.closedListeners.removeValue(forKey: id)
+    })
+  }
+
+  /// Tells JavaScript the window is gone for good, once its scene disconnected.
+  func close() {
+    let currentListeners = Array(closedListeners.values)
+    closedListeners.removeAll()
+    for listener in currentListeners {
+      listener()
+    }
   }
 
   func showSplashScreen(resourceName: String) throws {

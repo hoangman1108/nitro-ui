@@ -16,7 +16,7 @@ class HybridAnimationFrameScheduler : HybridAnimationFrameSchedulerSpec(), AutoC
     Choreographer.FrameCallback { nanos ->
       val ids = callbacks.keys.toList()
       val timestamp = nanos / 1_000_000.0 - origin
-      for (id in ids) callbacks.remove(id)?.callOnUI(timestamp)
+      for (id in ids) callbacks.remove(id)?.callOnUI(timestamp, source = ErrorSource.ANIMATION_FRAME)
       choreographer.removeFrameCallback(frameCallback)
       if (callbacks.isNotEmpty()) choreographer.postFrameCallback(frameCallback)
     }

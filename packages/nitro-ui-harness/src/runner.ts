@@ -53,8 +53,11 @@ export function startHarness(files: Record<string, TestFileLoader>): void {
   Application.registerRoot((scene) => {
     const controller = new ViewController()
     controller.view.setBackgroundColor(0xffffffff)
-    renderRoot(createElement(HarnessRoot), controller)
-    return new Window(scene, controller)
+    const element = createElement(HarnessRoot)
+    const unmount = renderRoot(element, controller, scene)
+    const window = new Window(scene, controller)
+    window.addOnClosedListener(unmount)
+    return window
   })
 
   // Copies console output to the host, which prints it with the file's results.
@@ -102,7 +105,7 @@ export function startHarness(files: Record<string, TestFileLoader>): void {
     }
     if (message.type === 'reload') {
       // The next runtime opens the same server without the launcher.
-      DevBundles.openAfterRestart(serverURL, false)
+      DevBundles.openAfterRestart(serverURL)
       socket.close()
       Application.reloadRuntime()
       return

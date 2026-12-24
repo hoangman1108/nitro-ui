@@ -1,0 +1,57 @@
+{
+  "name": "nitro-ota",
+  "version": "0.7.0",
+  "dependencies": {
+    "nitro-core": "catalog:",
+    "react-native-quick-crypto": "2.0.0-alpha.2",
+    "nitro-ui-renderer": "workspace:*",
+    "nitro-ui-runtime": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "@types/react": "19.3.0",
+    "nitro-hermes": "workspace:*",
+    "nitro-ui-bundler": "workspace:*",
+    "nitrogen": "catalog:",
+    "react": "19.3.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.test.json",
+    "specs": "bun run --bun nitrogen"
+  },
+  "publishConfig": {
+    "tag": "latest",
+    "access": "public"
+  },
+  "nitroUI": {
+    "android": {
+      "activityInitializer": "com.margelo.nitro.ota.OTAModule"
+    },
+    "ios": {
+      "appInitializer": "nitroOTAInstallHost"
+    }
+  },
+  "module": "src/index.ts",
+  "type": "module",
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/margelo/nitro-ui.git",
+    "directory": "packages/nitro-ota"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./package.json": "./package.json"
+  }
+}

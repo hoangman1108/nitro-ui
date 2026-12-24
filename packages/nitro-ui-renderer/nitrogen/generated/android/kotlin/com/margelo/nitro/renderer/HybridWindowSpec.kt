@@ -11,6 +11,7 @@ import androidx.annotation.Keep
 import com.facebook.jni.HybridData
 import com.facebook.proguard.annotations.DoNotStrip
 import dalvik.annotation.optimization.FastNative
+import com.margelo.nitro.core.Callback
 import com.margelo.nitro.renderer.HybridWindow
 import com.margelo.nitro.core.HybridObject
 
@@ -43,6 +44,10 @@ abstract class HybridWindowSpec: HybridObject() {
   @DoNotStrip
   @Keep
   abstract fun hideSplashScreen(): Unit
+
+  @DoNotStrip
+  @Keep
+  abstract fun addOnClosedListener(listener: Callback<() -> Unit>): ListenerSubscription
 
   // Default implementation of `HybridObject.toString()`
   override fun toString(): String {

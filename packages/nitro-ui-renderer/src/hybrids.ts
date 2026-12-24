@@ -1,4 +1,4 @@
-export { Application } from './specs/Application.nitro'
+export { Application } from './Application'
 export { Label } from './specs/Label.nitro'
 export { MaskedView } from './specs/MaskedView.nitro'
 export { TextInput } from './specs/TextInput/TextInput.nitro'

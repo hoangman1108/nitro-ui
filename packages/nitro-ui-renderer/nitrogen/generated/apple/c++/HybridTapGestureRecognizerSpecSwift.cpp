@@ -42,6 +42,30 @@ namespace margelo::nitro::renderer {
     return _swiftPart.setGestureRecognizerShouldBegin(gestureRecognizerShouldBegin);
   }
 
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridTapGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridTapGestureRecognizerSpecSwift::getShouldRecognizeSimultaneouslyWith() {
+    return _swiftPart.getShouldRecognizeSimultaneouslyWith();
+  }
+
+  void HybridTapGestureRecognizerSpecSwift::setShouldRecognizeSimultaneouslyWith(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridTapGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldRecognizeSimultaneouslyWith) {
+    return _swiftPart.setShouldRecognizeSimultaneouslyWith(shouldRecognizeSimultaneouslyWith);
+  }
+
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridTapGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridTapGestureRecognizerSpecSwift::getShouldRequireFailureOf() {
+    return _swiftPart.getShouldRequireFailureOf();
+  }
+
+  void HybridTapGestureRecognizerSpecSwift::setShouldRequireFailureOf(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridTapGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldRequireFailureOf) {
+    return _swiftPart.setShouldRequireFailureOf(shouldRequireFailureOf);
+  }
+
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridTapGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridTapGestureRecognizerSpecSwift::getShouldBeRequiredToFailBy() {
+    return _swiftPart.getShouldBeRequiredToFailBy();
+  }
+
+  void HybridTapGestureRecognizerSpecSwift::setShouldBeRequiredToFailBy(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridTapGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldBeRequiredToFailBy) {
+    return _swiftPart.setShouldBeRequiredToFailBy(shouldBeRequiredToFailBy);
+  }
+
   swift::Optional<Callback<void(const ::NitroUIRenderer::HybridTapGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridViewSpec_cxx&)>> HybridTapGestureRecognizerSpecSwift::getOnTap() {
     return _swiftPart.getOnTap();
   }
@@ -67,6 +91,9 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridProperty("numberOfTapsRequired", &HybridTapGestureRecognizerSpecSwift::getNumberOfTapsRequired, &HybridTapGestureRecognizerSpecSwift::setNumberOfTapsRequired);
       clazz.registerHybridProperty("numberOfTouchesRequired", &HybridTapGestureRecognizerSpecSwift::getNumberOfTouchesRequired, &HybridTapGestureRecognizerSpecSwift::setNumberOfTouchesRequired);
       clazz.registerHybridProperty("gestureRecognizerShouldBegin", &HybridTapGestureRecognizerSpecSwift::getGestureRecognizerShouldBegin, &HybridTapGestureRecognizerSpecSwift::setGestureRecognizerShouldBegin);
+      clazz.registerHybridProperty("shouldRecognizeSimultaneouslyWith", &HybridTapGestureRecognizerSpecSwift::getShouldRecognizeSimultaneouslyWith, &HybridTapGestureRecognizerSpecSwift::setShouldRecognizeSimultaneouslyWith);
+      clazz.registerHybridProperty("shouldRequireFailureOf", &HybridTapGestureRecognizerSpecSwift::getShouldRequireFailureOf, &HybridTapGestureRecognizerSpecSwift::setShouldRequireFailureOf);
+      clazz.registerHybridProperty("shouldBeRequiredToFailBy", &HybridTapGestureRecognizerSpecSwift::getShouldBeRequiredToFailBy, &HybridTapGestureRecognizerSpecSwift::setShouldBeRequiredToFailBy);
       clazz.registerHybridProperty("onTap", &HybridTapGestureRecognizerSpecSwift::getOnTap, &HybridTapGestureRecognizerSpecSwift::setOnTap);
       clazz.registerHybridConstructor(&HybridTapGestureRecognizerSpecSwift::constructor);
     });

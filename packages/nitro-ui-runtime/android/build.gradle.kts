@@ -155,6 +155,7 @@ dependencies {
   implementation("androidx.core:core-splashscreen:1.2.0")
   implementation("androidx.dynamicanimation:dynamicanimation:1.1.0")
   implementation("androidx.exifinterface:exifinterface:1.4.2")
+  implementation("androidx.lifecycle:lifecycle-process:2.6.1")
   implementation("androidx.recyclerview:recyclerview:1.4.0")
   implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.2.0")
   implementation("androidx.transition:transition:1.7.0")

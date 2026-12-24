@@ -1,4 +1,5 @@
 #include "LayoutNode.hpp"
+#include <NitroUICallbacks/CallbackBatch.hpp>
 #include <bit>
 #include <cstdint>
 #include <stdexcept>
@@ -27,7 +28,10 @@ void LayoutNode::markDirtyNative() {
   NLMarkDirty(_node);
 }
 void LayoutNode::layoutIfNeededNative() {
-  NLLayoutIfNeeded(_node);
+  // A size listener can schedule a React commit. Finish applying all frames before it runs.
+  nitroui::runCallbackBatch(_node, [](void* node) {
+    NLLayoutIfNeeded(static_cast<NLNodeRef>(node));
+  });
 }
 void LayoutNode::setScaleNative(float scale) {
   NLSetScale(_node, scale);

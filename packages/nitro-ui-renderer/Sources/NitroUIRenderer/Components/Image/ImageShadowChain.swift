@@ -17,12 +17,12 @@ final class ImageShadowChain {
             shadow.standardDeviation >= 0 else {
         throw RuntimeError("Drop shadows require finite offsets and a nonnegative standard deviation.")
       }
-      let color = try resolvedShadowColor(shadow.color)
+      let color = try UIColor(rgba: shadow.color)
       let stage = UIView(frame: bounds)
       stage.isUserInteractionEnabled = false
       stage.autoresizingMask = [.flexibleWidth, .flexibleHeight]
       stage.addSubview(root)
-      stage.layer.shadowColor = color
+      stage.layer.shadowColor = color.cgColor
       stage.layer.shadowOpacity = 1
       stage.layer.shadowRadius = shadow.standardDeviation
       stage.layer.shadowOffset = CGSize(width: shadow.offsetX, height: shadow.offsetY)

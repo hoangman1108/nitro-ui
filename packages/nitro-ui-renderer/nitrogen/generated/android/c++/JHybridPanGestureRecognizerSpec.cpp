@@ -15,6 +15,8 @@
 #include <NitroUIRenderer/private/JHybridViewSpec.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
+#include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_.hpp>
+#include <NitroUIRenderer/private/JHybridGestureRecognizerSpec.hpp>
 #include <NitroUIRenderer/private/JCallback_void_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
 #include <NitroUIRenderer/private/JPoint.hpp>
 #include <memory>
@@ -34,6 +36,9 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridProperty("maximumNumberOfTouches", &JHybridPanGestureRecognizerSpec::getMaximumNumberOfTouches, &JHybridPanGestureRecognizerSpec::setMaximumNumberOfTouches);
       clazz.registerHybridProperty("minimumNumberOfTouches", &JHybridPanGestureRecognizerSpec::getMinimumNumberOfTouches, &JHybridPanGestureRecognizerSpec::setMinimumNumberOfTouches);
       clazz.registerHybridProperty("gestureRecognizerShouldBegin", &JHybridPanGestureRecognizerSpec::getGestureRecognizerShouldBegin, &JHybridPanGestureRecognizerSpec::setGestureRecognizerShouldBegin);
+      clazz.registerHybridProperty("shouldRecognizeSimultaneouslyWith", &JHybridPanGestureRecognizerSpec::getShouldRecognizeSimultaneouslyWith, &JHybridPanGestureRecognizerSpec::setShouldRecognizeSimultaneouslyWith);
+      clazz.registerHybridProperty("shouldRequireFailureOf", &JHybridPanGestureRecognizerSpec::getShouldRequireFailureOf, &JHybridPanGestureRecognizerSpec::setShouldRequireFailureOf);
+      clazz.registerHybridProperty("shouldBeRequiredToFailBy", &JHybridPanGestureRecognizerSpec::getShouldBeRequiredToFailBy, &JHybridPanGestureRecognizerSpec::setShouldBeRequiredToFailBy);
       clazz.registerHybridProperty("onPan", &JHybridPanGestureRecognizerSpec::getOnPan, &JHybridPanGestureRecognizerSpec::setOnPan);
       clazz.registerHybridMethod("translation", &JHybridPanGestureRecognizerSpec::translation);
       clazz.registerHybridMethod("velocity", &JHybridPanGestureRecognizerSpec::velocity);
@@ -102,6 +107,33 @@ namespace margelo::nitro::renderer {
   void JHybridPanGestureRecognizerSpec::setGestureRecognizerShouldBegin(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>>& gestureRecognizerShouldBegin) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>> /* gestureRecognizerShouldBegin */)>("setGestureRecognizerShouldBegin");
     __method(_javaPart, CxxPart::getClass(), gestureRecognizerShouldBegin);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> JHybridPanGestureRecognizerSpec::getShouldRecognizeSimultaneouslyWith() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>()>("getShouldRecognizeSimultaneouslyWith");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridPanGestureRecognizerSpec::setShouldRecognizeSimultaneouslyWith(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>& shouldRecognizeSimultaneouslyWith) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> /* shouldRecognizeSimultaneouslyWith */)>("setShouldRecognizeSimultaneouslyWith");
+    __method(_javaPart, CxxPart::getClass(), shouldRecognizeSimultaneouslyWith);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> JHybridPanGestureRecognizerSpec::getShouldRequireFailureOf() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>()>("getShouldRequireFailureOf");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridPanGestureRecognizerSpec::setShouldRequireFailureOf(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>& shouldRequireFailureOf) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> /* shouldRequireFailureOf */)>("setShouldRequireFailureOf");
+    __method(_javaPart, CxxPart::getClass(), shouldRequireFailureOf);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> JHybridPanGestureRecognizerSpec::getShouldBeRequiredToFailBy() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>()>("getShouldBeRequiredToFailBy");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridPanGestureRecognizerSpec::setShouldBeRequiredToFailBy(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>& shouldBeRequiredToFailBy) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> /* shouldBeRequiredToFailBy */)>("setShouldBeRequiredToFailBy");
+    __method(_javaPart, CxxPart::getClass(), shouldBeRequiredToFailBy);
   }
   jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_void_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>> JHybridPanGestureRecognizerSpec::getOnPan() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_void_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>>()>("getOnPan");

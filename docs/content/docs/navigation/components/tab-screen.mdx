@@ -43,6 +43,10 @@ These fields go inside `options` or `screenOptions`.
 | Option | Type | Use |
 | --- | --- | --- |
 | `title` | `string` | Native tab label. Defaults to the route name. |
-| `tabBarIcon` | `TabBarIcon` | A native image or image loader, or an iOS symbol such as `{ sfSymbol: 'tray' }`. |
+| `tabBarIcon` | `TabBarIcon` | A native image or image loader, an iOS symbol such as `{ sfSymbol: 'tray' }`, or a Material Symbol such as `{ materialSymbol: 'inbox' }`. [Material Symbols](/docs/components/image#show-a-material-symbol) |
 | `tabBarBadge` | `number` or `string` | Badge displayed on the native tab icon. |
 | `lazy` | `boolean` | Mount the screen content when the tab first opens. Defaults to `true`. |
+| `tabBarActiveTintColor` | `ColorValue` | Selected icon and label color. [Tab bar colors](/docs/navigation/components/tab-navigator#tab-bar-colors) |
+| `tabBarInactiveTintColor` | `ColorValue` | Unselected icon and label color. On iOS 26 and later, icons keep the system color and labels may too. |
+| `tabBarBackgroundColor` | `ColorValue` | Native bar background color. Ignored on iOS 26 and later. |
+| `tabBarActiveIndicatorColor` | `ColorValue` | Selected item indicator color. Android only. |

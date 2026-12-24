@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "classes": {
+    "WidgetProvider": {
+      "apple": {
+        "implementation": {
+          "className": "HybridWidgetProvider"
+        },
+        "language": "swift"
+      }
+    },
+    "Widgets": {
+      "apple": {
+        "implementation": {
+          "className": "HybridWidgets"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

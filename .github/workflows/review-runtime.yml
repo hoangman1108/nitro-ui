@@ -200,7 +200,7 @@ jobs:
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
       - name: Run on a fresh Android cloud device
         if: matrix.os == 'android'
-        uses: margelo/adc@09956980c08fe6790198c721fc0a9da500778407
+        uses: margelo/adc@422653c134ae6a5d49452a4fcfd1889e1ba3d90d # v0.5.1 plus margelo/adc#4 and margelo/adc#5
         with:
           api-key: ${{ secrets.ADC_API_KEY }}
           name: NitroUI review ${{ inputs.number }} ${{ matrix.side }} ${{ github.run_id }}

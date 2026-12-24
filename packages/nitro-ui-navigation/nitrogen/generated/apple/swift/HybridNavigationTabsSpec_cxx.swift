@@ -144,6 +144,42 @@ public final class HybridNavigationTabsSpec_cxx: HybridViewSpec_cxx {
     __implementation.selectedIndex = selectedIndex
   }
 
+  public final func getTabBarActiveTintColor() -> Double? {
+    let value = __implementation.tabBarActiveTintColor
+    return value
+  }
+
+  public final func setTabBarActiveTintColor(tabBarActiveTintColor: Double?) -> Void {
+    __implementation.tabBarActiveTintColor = tabBarActiveTintColor
+  }
+
+  public final func getTabBarInactiveTintColor() -> Double? {
+    let value = __implementation.tabBarInactiveTintColor
+    return value
+  }
+
+  public final func setTabBarInactiveTintColor(tabBarInactiveTintColor: Double?) -> Void {
+    __implementation.tabBarInactiveTintColor = tabBarInactiveTintColor
+  }
+
+  public final func getTabBarBackgroundColor() -> Double? {
+    let value = __implementation.tabBarBackgroundColor
+    return value
+  }
+
+  public final func setTabBarBackgroundColor(tabBarBackgroundColor: Double?) -> Void {
+    __implementation.tabBarBackgroundColor = tabBarBackgroundColor
+  }
+
+  public final func getTabBarActiveIndicatorColor() -> Double? {
+    let value = __implementation.tabBarActiveIndicatorColor
+    return value
+  }
+
+  public final func setTabBarActiveIndicatorColor(tabBarActiveIndicatorColor: Double?) -> Void {
+    __implementation.tabBarActiveIndicatorColor = tabBarActiveIndicatorColor
+  }
+
   // Methods
 
   public final func attachTo(parent: HybridViewControllerSpec_cxx) -> bridge.Result_void {

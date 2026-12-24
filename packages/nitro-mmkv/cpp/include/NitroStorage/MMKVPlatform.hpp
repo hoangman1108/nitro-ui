@@ -27,6 +27,8 @@ std::vector<std::string> getMMKVPlatformKeys(MMKVStore& store);
 #endif
 
 void initializeMMKVPlatform();
+// The directory for stores in an App Group's shared container. Throws if the group isn't available.
+std::string appGroupMMKVDirectory(const std::string& appGroup);
 std::array<std::uint8_t, 32> digestMMKVId(std::string_view id);
 
 #if defined(__ANDROID__)

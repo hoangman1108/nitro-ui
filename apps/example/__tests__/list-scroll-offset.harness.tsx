@@ -1,4 +1,6 @@
+import { useLayoutEffect } from 'react'
 import { describe, expect, it, render, waitFor } from 'nitro-ui-harness'
+import { Platform } from 'nitro-ui-core'
 import { List, ListDataSource, View, type ListItem, type ListRenderers, type ScrollEvent } from 'nitro-ui-renderer'
 
 // RecyclerView does not know how far its content has scrolled, so the Android list works the
@@ -92,5 +94,63 @@ describe('List onScroll after a jump to an anchored row', () => {
     await expectOffset(scene.offsets, { x: farIndex * itemSize, y: 0 })
     await view.rerender(scene.element(endAnchor))
     await expectOffset(scene.offsets, { x: endOffset, y: 0 })
+  })
+})
+
+// UIKit renders the rows it scrolls to during its own layout pass. A row renders through a
+// synchronous JS call, and the runtime drains microtasks when that call returns, so a list
+// update the row queued could run in the middle of that pass. When the update removed the
+// row UIKit was placing, UIKit asked for an index path that no longer existed and the app
+// crashed. Android applies list updates from a posted message, so it never had this bug.
+
+const shrunkCount = 8
+const shrunkItems = items.slice(0, shrunkCount)
+const lastShrunkAnchor: Anchor = { type: 'row', key: `${shrunkCount - 1}`, alignment: 0 }
+
+function createShrinkingScene() {
+  const dataSource = new ListDataSource<RowTypes>()
+  dataSource.replaceData(items)
+  const offsets: Offset[] = []
+  const scene = { offsets: offsets, shrunk: false }
+  function Row({ index }: { index: number }) {
+    useLayoutEffect(() => {
+      if (index !== farIndex || scene.shrunk) return
+      scene.shrunk = true
+      dataSource.replaceData(shrunkItems)
+    }, [index])
+    return <View layout={{ height: itemSize }} />
+  }
+  const shrinkingRenderers: ListRenderers<RowTypes> = {
+    row: ({ item }) => <Row index={item.data.index} />,
+  }
+  const onScroll = (event: ScrollEvent) => {
+    offsets.push(event.contentOffset)
+  }
+  const element = (anchor: Anchor | undefined) => (
+    <List
+      dataSource={dataSource}
+      renderers={shrinkingRenderers}
+      anchorItem={anchor}
+      estimatedItemSize={itemSize}
+      onScroll={onScroll}
+      layout={{ flex: 0, height: viewportSize }}
+    />
+  )
+  return Object.assign(scene, { element: element })
+}
+
+const describeIOS = Platform.select({ ios: describe, android: describe.skip })
+
+describeIOS('List data that shrinks while the list lays out its rows', () => {
+  it('applies the smaller snapshot after the layout pass', async () => {
+    const scene = createShrinkingScene()
+    const view = await render(scene.element(undefined))
+    // The jump makes UIKit render the far row in its own layout pass, after the React commit.
+    await view.rerender(scene.element(farAnchor))
+    await waitFor(() => expect(scene.shrunk).toBe(true), { timeout: 3000 })
+    // Row 7 at the top of the viewport would sit at 448 in the full list. Only the smaller
+    // snapshot ends early enough to clamp the offset to the end of its content.
+    await view.rerender(scene.element(lastShrunkAnchor))
+    await expectOffset(scene.offsets, { x: 0, y: shrunkCount * itemSize - viewportSize })
   })
 })

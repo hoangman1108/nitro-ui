@@ -22,12 +22,15 @@
 #include <NitroUIRenderer/private/JHybridFontsSpec.hpp>
 #include <NitroUIRenderer/private/JHybridLongPressGestureRecognizerSpec.hpp>
 #include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
+#include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_.hpp>
 #include <NitroUIRenderer/private/JCallback_void_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
 #include <NitroUIRenderer/private/JHybridPanGestureRecognizerSpec.hpp>
 #include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
+#include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_.hpp>
 #include <NitroUIRenderer/private/JCallback_void_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
 #include <NitroUIRenderer/private/JHybridTapGestureRecognizerSpec.hpp>
 #include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridTapGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
+#include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridTapGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_.hpp>
 #include <NitroUIRenderer/private/JCallback_void_std__shared_ptr_HybridTapGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
 #include <NitroUIRenderer/private/JHybridHapticsSpec.hpp>
 #include <NitroUIRenderer/private/JHybridImageSpec.hpp>
@@ -51,6 +54,9 @@
 #include <NitroUIRenderer/private/JCallback_void_double.hpp>
 #include <NitroUIRenderer/private/JCallback_void_EdgeInsets.hpp>
 #include <NitroUIRenderer/private/JCallback_void_Size.hpp>
+#include <NitroUIRenderer/private/JHybridViewSizeObserverSpec.hpp>
+#include <NitroUIRenderer/private/JCallback_void_std__string.hpp>
+#include <NitroUIRenderer/private/JCallback_void_SceneActivationState.hpp>
 
 namespace margelo::nitro::renderer {
   void registerAllNatives() {
@@ -69,12 +75,15 @@ namespace margelo::nitro::renderer {
     margelo::nitro::renderer::JHybridFontsSpec::CxxPart::registerNatives();
     margelo::nitro::renderer::JHybridLongPressGestureRecognizerSpec::CxxPart::registerNatives();
     margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::registerNatives();
+    margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::registerNatives();
     margelo::nitro::renderer::JCallback_void_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::registerNatives();
     margelo::nitro::renderer::JHybridPanGestureRecognizerSpec::CxxPart::registerNatives();
     margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::registerNatives();
+    margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::registerNatives();
     margelo::nitro::renderer::JCallback_void_std__shared_ptr_HybridPanGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::registerNatives();
     margelo::nitro::renderer::JHybridTapGestureRecognizerSpec::CxxPart::registerNatives();
     margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridTapGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::registerNatives();
+    margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridTapGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::registerNatives();
     margelo::nitro::renderer::JCallback_void_std__shared_ptr_HybridTapGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::registerNatives();
     margelo::nitro::renderer::JHybridHapticsSpec::CxxPart::registerNatives();
     margelo::nitro::renderer::JHybridImageSpec::CxxPart::registerNatives();
@@ -98,6 +107,9 @@ namespace margelo::nitro::renderer {
     margelo::nitro::renderer::JCallback_void_double::registerNatives();
     margelo::nitro::renderer::JCallback_void_EdgeInsets::registerNatives();
     margelo::nitro::renderer::JCallback_void_Size::registerNatives();
+    margelo::nitro::renderer::JHybridViewSizeObserverSpec::CxxPart::registerNatives();
+    margelo::nitro::renderer::JCallback_void_std__string::registerNatives();
+    margelo::nitro::renderer::JCallback_void_SceneActivationState::registerNatives();
 
     HybridClassRegistry::registerHybridClass("renderer.Animator", JHybridAnimatorSpec::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.Appearance", JHybridAppearanceSpec::Class::get());
@@ -123,6 +135,7 @@ namespace margelo::nitro::renderer {
     HybridClassRegistry::registerHybridClass("renderer.TextInput", JHybridTextInputSpec::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.View", JHybridViewSpec::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.ViewController", JHybridViewControllerSpec::Class::get());
+    HybridClassRegistry::registerHybridClass("renderer.ViewSizeObserver", JHybridViewSizeObserverSpec::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.Window", JHybridWindowSpec::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.WindowScene", JHybridWindowSceneSpec::Class::get());
   }

@@ -45,6 +45,12 @@ The scroll view scrolls along every axis where the content is larger than the vi
 
 On Android a drag scrolls along one axis at a time.
 
+## Drag inside the viewport
+
+A pan in the content can take a drag along the scroll axis. To let vertical drags scroll a page with a horizontally draggable child, [check the direction when the pan begins](/docs/gestures#handle-drags-inside-scrolling-content).
+
+To track the drag while the viewport scrolls, [allow simultaneous recognition](/docs/gestures#relate-gestures-to-each-other) with the scroll view's `panGestureRecognizer`. Read it through the scroll view ref. Setting `panGestureRecognizer.isEnabled` to `false` disables scrolling by drag.
+
 ## Read the scroll offset
 
 Pass an optional `onScroll` callback to read the viewport position as it moves. Its `ScrollEvent` contains `contentOffset.x` and `contentOffset.y` in logical points. UIKit can report negative offsets during a bounce.

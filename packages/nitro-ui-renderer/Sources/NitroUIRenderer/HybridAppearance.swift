@@ -1,5 +1,7 @@
 internal import Foundation
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 final class HybridAppearance: HybridAppearanceSpec {
@@ -32,7 +34,7 @@ final class HybridAppearance: HybridAppearanceSpec {
       do {
         try listener.callSync(colorScheme)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
     return ListenerSubscription(remove: .native { [weak self] in

@@ -17,6 +17,7 @@ public protocol HybridScrollViewSpec_protocol: HybridScrollViewSpec_base, Hybrid
   var showsHorizontalScrollIndicator: Bool { get set }
   var contentInsetAdjustmentBehavior: ContentInsetAdjustmentBehavior { get set }
   var isNestedScrollingEnabled: Bool? { get set }
+  var panGestureRecognizer: (any HybridGestureRecognizerSpec) { get }
 
   // Methods
   func setOnScroll(callback: (any Callback<(/* event */ ScrollEvent), Void>)?) throws -> Void

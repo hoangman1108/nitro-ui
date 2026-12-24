@@ -97,6 +97,11 @@ def main():
     serial = os.environ["ANDROID_SERIAL"]
     lease = os.environ["ADC_LEASE_ID"]
     builds = {variant: getattr(args, variant) for variant in VARIANTS}
+    if args.suite and args.staged_fixture is None:
+        # Both APKs must run the same workload, including when the base predates useViewSize.
+        hook = Path("packages/nitro-ui-renderer/src/hooks/useViewSize.ts")
+        if all((root / hook).is_file() for root, _ in builds.values()):
+            os.environ["NITRO_BENCHMARK_VIEW_SIZE"] = "1"
     try:
         arms = describe_apks(builds, args.staged_fixture, suite=args.suite)
     except ValueError as error:

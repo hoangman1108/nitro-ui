@@ -5,6 +5,7 @@ import type { HybridObject } from 'nitro-core'
 import type { View as NativeView, CornerCurve } from '../src/specs/View.nitro'
 import type { Corner } from '../src/specs/Corner'
 import type { Frame } from '../src/specs/Frame'
+import type { Size } from '../src/specs/Size'
 import type { GestureRecognizer } from '../src/specs/Gestures/GestureRecognizer.nitro'
 import type { ListItemDescriptor, ListView as NativeListView } from '../src/specs/ListView.nitro'
 
@@ -35,6 +36,7 @@ class FakeView implements NativeView {
   clipsToBounds = false
   readonly layoutNodePtr = nextNode++
   frame: Frame = { x: 0, y: 0, width: 320, height: 60 }
+  readonly sizeListeners = new Set<(size: Size) => void>()
   parent?: FakeView
   children: FakeView[] = []
   text?: string
@@ -204,11 +206,21 @@ mock.module('../src/hybrids', () => ({
   Label: FakeLabel,
 }))
 mock.module('../src/specs/ListView.nitro', () => ({ ListView: FakeListView }))
+mock.module('../src/specs/ViewSizeObserver.nitro', () => ({
+  ViewSizeObserver: {
+    subscribe(view: NativeView, listener: (size: Size) => void) {
+      const { sizeListeners } = fakeView(view)
+      sizeListeners.add(listener)
+      return { remove: () => { sizeListeners.delete(listener) } }
+    },
+  },
+}))
 // The renderer reads Platform for the iOS-only Text renderer hint. Loading the real module needs native Nitro Modules.
 mock.module('nitro-ui-core', () => ({ Platform: { OS: 'android' } }))
 const { createNitroRenderer } = await import('../src/NitroRendererHostConfig')
 const { RootProviders } = await import('../src/testing')
 const { Text } = await import('../src/components/Text')
+const { View } = await import('../src/components/View')
 const { List } = await import('../src/components/List/List')
 const { ListDataSource } = await import('../src/components/List/ListDataSource')
 
@@ -261,4 +273,4 @@ function listView(): FakeListView {
 beforeEach(() => { created.length = 0 })
 
 
-export { FakeView, FakeListView, List, ListDataSource, Text, created, fakeView, listView, mount, texts }
+export { FakeView, FakeListView, List, ListDataSource, Text, View, created, fakeView, listView, mount, texts }

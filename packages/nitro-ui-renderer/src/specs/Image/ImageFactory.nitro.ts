@@ -18,6 +18,27 @@ export interface Color {
   a?: number
 }
 
+/** The stroke weight of a symbol, matching the system font weights. */
+export type SymbolWeight =
+  | 'ultraLight'
+  | 'thin'
+  | 'light'
+  | 'regular'
+  | 'medium'
+  | 'semibold'
+  | 'bold'
+  | 'heavy'
+  | 'black'
+
+/** The size of a symbol relative to the text it appears beside. */
+export type SymbolScale = 'small' | 'medium' | 'large'
+
+/** How to draw a symbol. Omitted fields use the system defaults. */
+export interface SymbolOptions {
+  weight?: SymbolWeight
+  scale?: SymbolScale
+}
+
 @Android({ language: 'kotlin', implementation: { className: 'HybridImageFactory' } })
 @iOS({
   language: 'swift',
@@ -92,10 +113,12 @@ export declare class ImageFactory extends HybridObject {
    * Synchronously loads an {@linkcode Image} from the given symbol name.
    * This is iOS only!
    * @param symbolName The symbol name of the image to load. On iOS, this is the SF Symbols Name.
+   * @param options The weight and scale to draw the symbol with.
    * @throws If no {@linkcode Image} symbol exists under the given {@linkcode symbolName}.
+   * @throws On Android, which has no SF Symbols.
    * @platform iOS 13
    */
-  static loadFromSymbol(symbolName: string): Image
+  static loadFromSymbol(symbolName: string, options?: SymbolOptions): Image
 
   /**
    * Synchronously loads an {@linkcode Image} from the given {@linkcode RawPixelData}'s {@linkcode ArrayBuffer}.

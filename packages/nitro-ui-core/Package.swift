@@ -21,13 +21,31 @@ let package = Package(
   name: name,
   platforms: [.iOS(.v16), .macOS(.v13)],
   products: [
-    .library(name: name, targets: ["\(name)Cxx", name, "\(name)SwiftBridge"])
+    .library(name: "NitroUICallbacks", targets: ["NitroUICallbacks"]),
+    .library(name: "NitroUIErrorReporting", targets: ["NitroUIErrorReporting"]),
+    .library(name: name, targets: ["NitroUIErrors", "\(name)Cxx", name, "\(name)SwiftBridge"])
   ],
   dependencies: [
     .package(path: "../nitro-core"),
     .package(url: "https://github.com/margelo/simdutf-swift.git", from: "1.1.0", traits: ["UTF8", "UTF16"])
   ],
   targets: [
+    .target(
+      name: "NitroUICallbacks",
+      dependencies: nitroDependencies,
+      cxxSettings: cxxSettings
+    ),
+    .target(
+      name: "NitroUIErrors",
+      dependencies: nitroDependencies,
+      cxxSettings: cxxSettings
+    ),
+    .target(
+      name: "NitroUIErrorReporting",
+      dependencies: ["NitroUIErrors"] + nitroDependencies,
+      cxxSettings: cxxSettings,
+      swiftSettings: [.interoperabilityMode(.Cxx)]
+    ),
     .target(
       name: "AdaURL",
       path: "third-party/ada",
@@ -56,7 +74,7 @@ let package = Package(
     ),
     .target(
       name: name,
-      dependencies: [.target(name: "\(name)AppleCxx")] + nitroDependencies,
+      dependencies: ["NitroUIErrorReporting", .target(name: "\(name)AppleCxx")] + nitroDependencies,
       path: ".",
       exclude: excludes(in: ".", keeping: swiftSources),
       sources: swiftSources,

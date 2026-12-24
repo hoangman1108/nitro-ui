@@ -3,6 +3,22 @@ title: Migrate a React Native app
 description: Port an existing React Native or Expo app to NitroUI. Keep your React and TypeScript code and replace the parts that depend on the React Native runtime.
 ---
 
+import { CopyPrompt } from '@/components/copy-prompt'
+import { Callout } from 'fumadocs-ui/components/callout'
+
+<Callout title="Use the migration skill">
+
+NitroUI ships a [migration skill](https://github.com/margelo/nitro-ui/blob/main/packages/nitro-ui-cli/skills/nitro-ui-migrate-react-native/SKILL.md) that guides a coding agent through porting a React Native or Expo app.
+
+- Teams often get a first working NitroUI build in a few hours.
+- The teams we’ve heard from tell us their apps feel better after the move, and often faster.
+
+Open the original app’s source in your coding agent’s workspace.
+
+<CopyPrompt prompt="Help me migrate this React Native or Expo app to NitroUI. Read and follow the migration skill at https://raw.githubusercontent.com/margelo/nitro-ui/main/packages/nitro-ui-cli/skills/nitro-ui-migrate-react-native/SKILL.md and its linked references. Use the original app as your reference. Start by porting one representative user flow and verifying it against the original app." />
+
+</Callout>
+
 Start with one screen and the flow that leads to it. Keep the existing app running so you can compare both builds on iOS and Android.
 
 ## What can you reuse?
@@ -10,8 +26,12 @@ Start with one screen and the flow that leads to it. Keep the existing app runni
 | Part of the app | What to do in NitroUI |
 | --- | --- |
 | React hooks, state, and TypeScript logic | Reuse code that has no React Native or Expo dependency. Check the imports of shared packages, since a package can use the native runtime indirectly. |
+| `.ios` and `.android` files | Keep them. NitroUI picks the file for each platform [like Metro](/docs/bundler-plugins#use-platform-specific-files). Rename `.native` files, which NitroUI doesn't load. |
 | Screen layout and controls | Port the JSX to [NitroUI components](/docs/components/view). Move layout properties from React Native's `style` to NitroUI's [`layout` prop](/docs/layout). |
+| Measuring a view with `onLayout` | [Read its width and height with `useViewSize()`](#migrate-the-onlayout-prop). |
+| Drawing with react-native-skia | Port it to [`nitro-ui-tgfx`](/docs/drawing#migrate-from-react-native-skia). Most Skia components and hooks keep their names. |
 | Navigation | Rebuild stacks and tabs with [NitroUI navigation](/docs/navigation). Keep the route parameters and verify the paths users take to reach each screen. |
+| Deep links | [Choose the initial screen synchronously and handle later links in the receiving scene](#route-incoming-links-per-scene). |
 | Native libraries and modules | Look for a compatible NitroUI package or expose the underlying Swift, Kotlin, or C++ code through [Nitro modules](/docs/native-modules). |
 
 ## Port your first screen
@@ -38,4 +58,90 @@ Exercise the same flow in both apps using the same data. Check that you can open
 
 Before replacing a released app, test an in-place update on a device with the existing build installed. Use matching app identifiers and compatible signing, then check session state, stored data, and incoming links.
 
-If you're migrating with a coding agent, give it the [React Native migration skill](https://github.com/margelo/nitro-ui/blob/main/packages/nitro-ui-cli/skills/nitro-ui-migrate-react-native/SKILL.md) and the original app's source.
+## Migrate the `onLayout` prop
+
+If you use React Native's [`onLayout`](https://reactnative.dev/docs/view#onlayout) to store a view's width or height in state, replace the handler and the state with [`useViewSize()`](/docs/components/view#read-the-size-a-parent-gives-a-view).
+
+For example, this React Native component shows a shorter label when the view is less than 320 points wide.
+
+```tsx title="React Native"
+import { useState } from 'react'
+import { Text, View } from 'react-native'
+
+export function SaveLabel() {
+  const [width, setWidth] = useState<number>()
+
+  return (
+    <View style={{ height: 44 }} onLayout={event => setWidth(event.nativeEvent.layout.width)}>
+      {width !== undefined && <Text>{width < 320 ? 'Save' : 'Save changes'}</Text>}
+    </View>
+  )
+}
+```
+
+In NitroUI, attach the hook's `ref` to the same view. Keep the view mounted on the first render, when `size` is `undefined`. After layout, the component renders again with `size.width` and `size.height` in points. Zero is a valid measurement.
+
+```tsx title="NitroUI"
+import { Text, View, useViewSize } from 'nitro-ui-renderer'
+
+export function SaveLabel() {
+  const { ref, size } = useViewSize()
+
+  return (
+    <View ref={ref} layout={{ height: 44 }}>
+      {size !== undefined && <Text>{size.width < 320 ? 'Save' : 'Save changes'}</Text>}
+    </View>
+  )
+}
+```
+
+If your handler also reads `x` or `y`, `useViewSize()` won't report moves that leave the size unchanged. For a one-time position check, call `getFrame()` on the native view to read its frame relative to its parent.
+
+## Route incoming links per scene
+
+In [React Native](https://reactnative.dev/docs/linking), you await `Linking.getInitialURL()` and listen for `'url'` events on `Linking`. In NitroUI, `useWindowScene()` gives you the scene that owns this React root. Read its `initialURLs` synchronously and subscribe to later links with `scene.addOnOpenURLListener`. The listener receives the URL string directly.
+
+For example, open `notes://note/42` straight into note 42. A lazy state initializer picks the note before the first render completes, so the list never flashes on screen. With a navigator, use the same initializer to build its initial navigation state.
+
+```tsx title="src/App.tsx"
+import { useLayoutEffect, useState } from 'react'
+import { Text, useWindowScene } from 'nitro-ui-renderer'
+
+function noteID(url: string) {
+  const match = /^notes:\/\/note\/(\d+)$/.exec(url)
+  return match?.[1]
+}
+
+export function App() {
+  const scene = useWindowScene()
+  const [id, setID] = useState(() => {
+    for (const url of scene.initialURLs) {
+      const initialID = noteID(url)
+      if (initialID !== undefined) return initialID
+    }
+    return undefined
+  })
+
+  useLayoutEffect(() => {
+    const subscription = scene.addOnOpenURLListener((url) => {
+      const nextID = noteID(url)
+      if (nextID !== undefined) setID(nextID)
+    })
+    return subscription.remove
+  }, [scene])
+
+  return <Text>{id === undefined ? 'All notes' : `Note ${id}`}</Text>
+}
+```
+
+`initialURLs` is a snapshot of the links received before the root was created. It can be empty. UIKit can deliver several URLs together in no defined order. This example opens one matching note. If you support opening several documents, handle every matching URL. Later links go only to active listeners and leave the snapshot unchanged.
+
+### Keep each window's navigation independent
+
+On iPad, set [`UIApplicationSupportsMultipleScenes`](https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationscenemanifest/uiapplicationsupportsmultiplescenes) to `true` under `UIApplicationSceneManifest` in `Info.plist`. With `registerApp(App)`, each new scene gets its own React root. Keep the selected note and navigation stack inside that root. You can still share a database across scenes.
+
+If one scene shows note 12 and iPadOS opens note 42 in a new scene, the new root reads 42 from its own `initialURLs` even though the app is already running. A later link delivered to that scene changes only its selection. The first scene stays on note 12. Multiple windows in the same scene share its links.
+
+On Android, the scene belongs to the retained `NitroActivity` session. Rotating the device doesn't replay the launch link as a new event. NitroUI currently hosts one attached Activity at a time.
+
+[Register incoming links](/docs/linking#register-incoming-links) on each platform. If you use `Application.registerRoot` directly, pass the scene to `renderRoot(element, controller, scene)` and register the returned unmount function with `window.addOnClosedListener(unmount)`. To observe links that arrive before React mounts, subscribe in the root callback. For [outgoing URLs and app settings](/docs/linking#open-another-app), import `Linking` from `nitro-links`.

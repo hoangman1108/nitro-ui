@@ -1,7 +1,7 @@
 #include <NitroStorage/MMKVPlatform.hpp>
 
 #import <CommonCrypto/CommonDigest.h>
-#import <MMKV/MMKV.h>
+#import <MMKVAppExtension/MMKV.h>
 #include <MMKVCore/MMKV.h>
 
 #include <limits>
@@ -19,6 +19,22 @@ void initializeMMKVPlatform() {
       [MMKV initializeMMKV:nil];
     }
   });
+}
+
+std::string appGroupMMKVDirectory(const std::string& appGroup) {
+  @autoreleasepool {
+    NSString* identifier = [NSString stringWithUTF8String:appGroup.c_str()];
+    NSURL* container = identifier == nil ? nil : [NSFileManager.defaultManager containerURLForSecurityApplicationGroupIdentifier:identifier];
+    if (container == nil) {
+      throw std::invalid_argument("The App Group " + appGroup + " is not available. Add it to the App Groups capability of the app and each extension that opens the store.");
+    }
+    NSURL* directory = [container URLByAppendingPathComponent:@"mmkv" isDirectory:YES];
+    const char* path = directory.path.UTF8String;
+    if (path == nullptr) {
+      throw std::runtime_error("Could not read the App Group MMKV directory path as UTF-8.");
+    }
+    return std::string(path);
+  }
 }
 
 std::array<std::uint8_t, 32> digestMMKVId(std::string_view id) {

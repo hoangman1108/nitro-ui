@@ -6,9 +6,16 @@ export * from '#nitro/MMKV'
 export interface Configuration {
   /** A nonempty ID. Reopening this ID reads the same data. Defaults to `mmkv.default`. */
   id?: string
+  /**
+   * An iOS App Group, such as `group.com.example.app`, to store the data in the group's shared container.
+   * The app and its extensions, such as widgets, then read and write the same store. Use `Widgets.appGroup`
+   * from nitro-ui-widgets for the group app.json configures. Android ignores it: widgets there run in the
+   * app's process and read its stores directly.
+   */
+  appGroup?: string
 }
 
-/** A synchronous MMKV store in the app's private data directory. */
+/** A synchronous MMKV store in the app's private data directory, or in an App Group shared with extensions. */
 @Android({
   language: 'c++',
   implementation: {

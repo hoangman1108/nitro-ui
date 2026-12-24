@@ -1,5 +1,5 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import type { ImageScale } from './ImageAsset'
 import type { NativeAsset } from './NativeAsset'
 
@@ -28,6 +28,22 @@ export async function writeAndroidAssets(directory: string, assets: Iterable<Nat
         await writeFile(path, variant.data)
       }
     }
+  }
+}
+
+/** A file an app plugin adds to the Android app's `res/` folder. */
+export interface AndroidResource {
+  /** The path in `res/`, such as `drawable-anydpi/loader.xml`. */
+  path: string
+  source: string | Uint8Array
+}
+
+/** Adds app plugins' resources to the folder {@linkcode writeAndroidAssets} wrote. */
+export async function writeAndroidResources(directory: string, resources: Iterable<AndroidResource>): Promise<void> {
+  for (const resource of resources) {
+    const path = join(directory, resource.path)
+    await mkdir(dirname(path), { recursive: true })
+    await writeFile(path, resource.source)
   }
 }
 

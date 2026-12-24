@@ -3,7 +3,7 @@ import UIKit
 
 final class DevMenuViewController: UIViewController {
   private let serverURL: String
-  private let fromCache: Bool
+  private let isOffline: Bool
   private let onReload: () -> Void
   private let onSwitchServer: () -> Void
   private let onClose: () -> Void
@@ -12,10 +12,10 @@ final class DevMenuViewController: UIViewController {
     didSet { updateConnection() }
   }
 
-  init(serverURL: String, fromCache: Bool, isConnected: Bool, onReload: @escaping () -> Void,
+  init(serverURL: String, isOffline: Bool, isConnected: Bool, onReload: @escaping () -> Void,
        onSwitchServer: @escaping () -> Void, onClose: @escaping () -> Void) {
     self.serverURL = serverURL
-    self.fromCache = fromCache
+    self.isOffline = isOffline
     self.isConnected = isConnected
     self.onReload = onReload
     self.onSwitchServer = onSwitchServer
@@ -78,7 +78,7 @@ final class DevMenuViewController: UIViewController {
   private func updateConnection() {
     connectionRow.configure(
       title: serverURL,
-      subtitle: isConnected ? "Connected" : fromCache ? "Cached bundle · Offline" : "Bundler disconnected",
+      subtitle: isConnected ? "Connected" : isOffline ? "Cached bundle · Offline" : "Bundler disconnected",
       symbol: isConnected ? "wifi" : "wifi.slash",
       iconColor: isConnected ? .systemGreen : DevMenuStyle.iconColor
     )

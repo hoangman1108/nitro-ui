@@ -323,7 +323,7 @@ static SHLegacyValue _0_global(SHRuntime *shr) {
     SHLegacyValue t11;
     SHLegacyValue t12;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =13;
   SHUnit *shUnit = shr->units[unit_index];
@@ -521,14 +521,14 @@ L0:
   locals.t3 = _sh_ljs_create_closure(shr, &locals.t1, _170__16_, &s_function_info_table[170], shUnit);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[269] /*promiseResolveCoreNo...*/, &locals.t3, get_write_prop_cache(shUnit) + 8);
   locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 15);
-  np5 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t4, &np4));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 257));
   if(_sh_ljs_get_bool(np5)) goto L3;
   goto L1;
 
 L1:
   ;
   locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[270] /*setPromiseRejectionT...*/, get_read_prop_cache(shUnit) + 16);
-  np5 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t3, &np4));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 257));
   if(_sh_ljs_get_bool(np5)) goto L3;
   goto L2;
 
@@ -658,7 +658,7 @@ L3:
   locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[289] /*apply*/, get_read_prop_cache(shUnit) + 64);
   _sh_ljs_store_to_env(shr, locals.t5,locals.t7, 13);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 65);
-  locals.t4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 510));
+  locals.t4 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 1));
   if(_sh_ljs_get_bool(locals.t4)) goto L4;
   goto L5;
 
@@ -758,7 +758,7 @@ L15:
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[161] /*keys*/, get_read_prop_cache(shUnit) + 81);
   _sh_ljs_store_to_env(shr, locals.t5,locals.t4, 19);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 82);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 510));
+  locals.t6 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 1));
   if(_sh_ljs_get_bool(locals.t6)) goto L16;
   goto L17;
 
@@ -1280,7 +1280,7 @@ L52:
   ;
   // PhiInst
   locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 107);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 510));
+  np3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 1));
   if(_sh_ljs_get_bool(np3)) goto L53;
   goto L56;
 
@@ -1347,7 +1347,7 @@ L58:
   locals.t1 = _sh_ljs_call(shr, frame, 1);
   _sh_ljs_store_to_env(shr, locals.t5,locals.t1, 97);
   locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 114);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L60;
   goto L59;
 
@@ -1662,7 +1662,7 @@ static SHLegacyValue _1_hasPropertyDescriptors(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1682,7 +1682,7 @@ static SHLegacyValue _2_hasArrayLengthDefineBug(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1703,7 +1703,7 @@ static SHLegacyValue _3_callBindBasic(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1725,7 +1725,7 @@ L0:
 L1:
   ;
   locals.t0 = _sh_ljs_get_by_index_rjs(shr,&locals.t3, 0);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L2;
 
@@ -1760,7 +1760,7 @@ static SHLegacyValue _4_hasSymbols(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1781,7 +1781,7 @@ static SHLegacyValue _5__2_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1825,7 +1825,7 @@ L2:
 
 L3:
   ;
-  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 253));
+  locals.t2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 258));
   if(_sh_ljs_get_bool(locals.t2)) goto L17;
   goto L4;
 
@@ -1886,13 +1886,13 @@ L10:
 L11:
   ;
   locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 168);
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(locals.t1)) goto L15;
   goto L12;
 
 L12:
   ;
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   locals.t1 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(locals.t6)) goto L13;
   goto L14;
@@ -1948,7 +1948,7 @@ static SHLegacyValue _6_getProto(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1975,7 +1975,7 @@ static SHLegacyValue _7_getProto_1_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -1992,13 +1992,13 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
@@ -2033,7 +2033,7 @@ static SHLegacyValue _8_getProto_2_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -2058,7 +2058,7 @@ static SHLegacyValue _9_functionsHaveNames(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -2069,7 +2069,7 @@ L0:
   ;
   locals.t0 = _sh_ljs_create_closure(shr, NULL, _172_f, &s_function_info_table[172], shUnit);
   locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[325] /*name*/, get_read_prop_cache(shUnit) + 172);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 4));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 4));
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
@@ -2081,7 +2081,7 @@ static SHLegacyValue _10_functionsHaveConfigurableNames(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -2094,7 +2094,7 @@ static SHLegacyValue _10_functionsHaveConfigurableNames(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t1 = _sh_ljs_load_from_env(locals.t0, 24);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -2107,7 +2107,7 @@ L2:
   ;
   locals.t1 = _sh_ljs_create_closure(shr, NULL, _172_f, &s_function_info_table[172], shUnit);
   locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[325] /*name*/, get_read_prop_cache(shUnit) + 173);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 4));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 4));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L4;
 
@@ -2156,7 +2156,7 @@ static SHLegacyValue _11_boundFunctionsHaveNames(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 9);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -2168,7 +2168,7 @@ static SHLegacyValue _11_boundFunctionsHaveNames(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t1 = _sh_ljs_load_from_env(locals.t0, 24);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -2181,14 +2181,14 @@ L2:
   ;
   locals.t1 = _sh_ljs_create_closure(shr, NULL, _172_f, &s_function_info_table[172], shUnit);
   locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[325] /*name*/, get_read_prop_cache(shUnit) + 175);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 4));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 4));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L4;
 
 L3:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 25);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   goto L4;
 L4:
   ;
@@ -2230,7 +2230,7 @@ static SHLegacyValue _12_defineDataProperty(SHRuntime *shr) {
     SHLegacyValue t9;
     SHLegacyValue t10;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =11;
   SHUnit *shUnit = shr->units[unit_index];
@@ -2264,26 +2264,26 @@ L0:
 
 L1:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 253));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(np1)) goto L2;
   goto L3;
 
 L2:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 383));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np1)) goto L52;
   goto L3;
 
 L3:
   ;
   locals.t2 = _sh_ljs_param(frame, 2);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 507));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 4));
   if(_sh_ljs_get_bool(np1)) goto L4;
   goto L5;
 
 L4:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 503));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 8));
   if(_sh_ljs_get_bool(np1)) goto L51;
   goto L5;
 
@@ -2299,7 +2299,7 @@ L5:
 L6:
   ;
   locals.t0 = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &np5, &locals.t1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 495));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L7;
   goto L8;
 
@@ -2323,7 +2323,7 @@ L8:
 L9:
   ;
   locals.t0 = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &np4, &locals.t1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 495));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L10;
   goto L11;
 
@@ -2347,7 +2347,7 @@ L11:
 L12:
   ;
   locals.t0 = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &np3, &locals.t1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 495));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L13;
   goto L14;
 
@@ -2371,7 +2371,7 @@ L14:
 L15:
   ;
   locals.t0 = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &np2, &locals.t1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 495));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L47;
   goto L16;
 
@@ -2669,7 +2669,7 @@ static SHLegacyValue _13_defineProperties(SHRuntime *shr) {
     SHLegacyValue t10;
     SHLegacyValue t11;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =12;
   SHUnit *shUnit = shr->units[unit_index];
@@ -2707,7 +2707,7 @@ L0:
   locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 199);
   locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[30] /*concat*/, get_read_prop_cache(shUnit) + 200);
   locals.t2 = _sh_ljs_load_from_env(locals.t6, 11);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L2;
   goto L1;
 
@@ -2746,7 +2746,7 @@ L5:
   frame[4] = locals.t2;
   locals.t7 = _sh_ljs_call(shr, frame, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t6, 18);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L7;
   goto L6;
 
@@ -2817,7 +2817,7 @@ L12:
 
 L13:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 128));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L18;
 
@@ -2918,7 +2918,7 @@ static SHLegacyValue _14_setFunctionName(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 14);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -2936,7 +2936,7 @@ L0:
   np1 = _sh_ljs_undefined();
   locals.t1 = _sh_ljs_undefined();
   locals.t0 = _sh_ljs_param(frame, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L11;
   goto L1;
 
@@ -2974,7 +2974,7 @@ L4:
 L5:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 11);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L6;
 
@@ -3047,7 +3047,7 @@ static SHLegacyValue _15_callBoundIntrinsic(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -3095,7 +3095,7 @@ L2:
   // PhiInst
   locals.t1 = _sh_ljs_new_array(shr, 1);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t1, &locals.t4, 0);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np2)) goto L4;
   goto L3;
 
@@ -3115,7 +3115,7 @@ L4:
 L5:
   ;
   locals.t3 = _sh_ljs_get_by_index_rjs(shr,&locals.t1, 0);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 383));
+  np3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np3)) goto L15;
   goto L6;
 
@@ -3131,7 +3131,7 @@ L6:
   frame[2] = locals.t2;
   frame[1] = locals.t1;
   locals.t6 = _sh_ljs_call(shr, frame, 3);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np3)) goto L7;
   goto L8;
 
@@ -3175,7 +3175,7 @@ L11:
 L12:
   ;
   locals.t5 = _sh_ljs_get_by_index_rjs(shr,&locals.t1, 0);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 383));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L13;
 
@@ -3234,7 +3234,7 @@ static SHLegacyValue _16__3_(SHRuntime *shr) {
     SHLegacyValue t12;
     SHLegacyValue t13;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =14;
   SHUnit *shUnit = shr->units[unit_index];
@@ -3280,7 +3280,7 @@ L2:
   locals.t2 = _sh_ljs_get_global_object(shr);
   locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[199] /*Uint8Array*/, get_read_prop_cache(shUnit) + 222);
   locals.t5 = _sh_ljs_undefined();
-  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t3)) goto L5;
   goto L3;
@@ -3304,7 +3304,7 @@ L5:
   ;
   // PhiInst
   locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 224);
-  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   locals.t7 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t3)) goto L7;
   goto L6;
@@ -3322,7 +3322,7 @@ L7:
   locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[159] /*Array*/, get_read_prop_cache(shUnit) + 226);
   _sh_prstore(shr, &locals.t8, 1, &locals.t7);
   locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[157] /*ArrayBuffer*/, get_read_prop_cache(shUnit) + 227);
-  locals.t9 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 1));
+  locals.t9 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 1));
   locals.t7 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t9)) goto L9;
   goto L8;
@@ -3336,7 +3336,7 @@ L9:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 2, &locals.t7);
   locals.t7 = _sh_ljs_load_from_env(locals.t1, 18);
-  locals.t7 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 128));
+  locals.t7 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 128));
   if(_sh_ljs_get_bool(locals.t7)) goto L11;
   goto L10;
 
@@ -3371,7 +3371,7 @@ L13:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 3, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[340] /*Atomics*/, get_read_prop_cache(shUnit) + 231);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L15;
   goto L14;
@@ -3385,7 +3385,7 @@ L15:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 5, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[341] /*BigInt*/, get_read_prop_cache(shUnit) + 233);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L17;
   goto L16;
@@ -3399,7 +3399,7 @@ L17:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 6, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[342] /*BigInt64Array*/, get_read_prop_cache(shUnit) + 235);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L19;
   goto L18;
@@ -3413,7 +3413,7 @@ L19:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 7, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[343] /*BigUint64Array*/, get_read_prop_cache(shUnit) + 237);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L21;
   goto L20;
@@ -3429,7 +3429,7 @@ L21:
   locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[165] /*Boolean*/, get_read_prop_cache(shUnit) + 239);
   _sh_prstore(shr, &locals.t8, 9, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[166] /*DataView*/, get_read_prop_cache(shUnit) + 240);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L23;
   goto L22;
@@ -3459,7 +3459,7 @@ L23:
   locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[169] /*EvalError*/, get_read_prop_cache(shUnit) + 249);
   _sh_prstore(shr, &locals.t8, 18, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[349] /*Float16Array*/, get_read_prop_cache(shUnit) + 250);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L25;
   goto L24;
@@ -3473,7 +3473,7 @@ L25:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 19, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[170] /*Float32Array*/, get_read_prop_cache(shUnit) + 252);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L27;
   goto L26;
@@ -3487,7 +3487,7 @@ L27:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 20, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[171] /*Float64Array*/, get_read_prop_cache(shUnit) + 254);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L29;
   goto L28;
@@ -3501,7 +3501,7 @@ L29:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 21, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[350] /*FinalizationRegistry*/, get_read_prop_cache(shUnit) + 256);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L31;
   goto L30;
@@ -3517,7 +3517,7 @@ L31:
   locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[172] /*Function*/, get_read_prop_cache(shUnit) + 258);
   _sh_prstore(shr, &locals.t8, 23, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[174] /*Int8Array*/, get_read_prop_cache(shUnit) + 259);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L33;
   goto L32;
@@ -3531,7 +3531,7 @@ L33:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 24, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[175] /*Int16Array*/, get_read_prop_cache(shUnit) + 261);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L35;
   goto L34;
@@ -3545,7 +3545,7 @@ L35:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 25, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[176] /*Int32Array*/, get_read_prop_cache(shUnit) + 263);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L37;
   goto L36;
@@ -3599,7 +3599,7 @@ L41:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 29, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[177] /*JSON*/, get_read_prop_cache(shUnit) + 268);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 258));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 258));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L42;
   goto L43;
@@ -3613,7 +3613,7 @@ L43:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 30, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[180] /*Map*/, get_read_prop_cache(shUnit) + 270);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L45;
   goto L44;
@@ -3627,7 +3627,7 @@ L45:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 31, &locals.t11);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[180] /*Map*/, get_read_prop_cache(shUnit) + 272);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t11 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t12)) goto L50;
   goto L46;
@@ -3684,7 +3684,7 @@ L50:
   locals.t10 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[352] /*parseInt*/, get_read_prop_cache(shUnit) + 280);
   _sh_prstore(shr, &locals.t8, 38, &locals.t10);
   locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[4] /*Promise*/, get_read_prop_cache(shUnit) + 281);
-  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 1));
+  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 1));
   locals.t10 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t11)) goto L52;
   goto L51;
@@ -3698,7 +3698,7 @@ L52:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 39, &locals.t10);
   locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[353] /*Proxy*/, get_read_prop_cache(shUnit) + 283);
-  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 1));
+  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 1));
   locals.t10 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t11)) goto L54;
   goto L53;
@@ -3716,7 +3716,7 @@ L54:
   locals.t10 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[190] /*ReferenceError*/, get_read_prop_cache(shUnit) + 286);
   _sh_prstore(shr, &locals.t8, 42, &locals.t10);
   locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 287);
-  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 1));
+  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 1));
   locals.t10 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t11)) goto L56;
   goto L55;
@@ -3732,7 +3732,7 @@ L56:
   locals.t10 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[191] /*RegExp*/, get_read_prop_cache(shUnit) + 289);
   _sh_prstore(shr, &locals.t8, 44, &locals.t10);
   locals.t11 = _sh_ljs_load_from_env(locals.t1, 49);
-  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 1));
+  locals.t12 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 1));
   locals.t10 = locals.t11;
   if(_sh_ljs_get_bool(locals.t12)) goto L57;
   goto L58;
@@ -3789,7 +3789,7 @@ L63:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 46, &locals.t10);
   locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[193] /*SharedArrayBuffer*/, get_read_prop_cache(shUnit) + 293);
-  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 1));
+  locals.t11 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 1));
   locals.t10 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t11)) goto L65;
   goto L64;
@@ -3855,7 +3855,7 @@ L71:
   locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 300);
   _sh_prstore(shr, &locals.t8, 54, &locals.t4);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[199] /*Uint8Array*/, get_read_prop_cache(shUnit) + 301);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t6)) goto L73;
   goto L72;
@@ -3869,7 +3869,7 @@ L73:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 55, &locals.t4);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[200] /*Uint8ClampedArray*/, get_read_prop_cache(shUnit) + 303);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t6)) goto L75;
   goto L74;
@@ -3883,7 +3883,7 @@ L75:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 56, &locals.t4);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[201] /*Uint16Array*/, get_read_prop_cache(shUnit) + 305);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t6)) goto L77;
   goto L76;
@@ -3897,7 +3897,7 @@ L77:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 57, &locals.t4);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[202] /*Uint32Array*/, get_read_prop_cache(shUnit) + 307);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t6)) goto L79;
   goto L78;
@@ -3913,7 +3913,7 @@ L79:
   locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[203] /*URIError*/, get_read_prop_cache(shUnit) + 309);
   _sh_prstore(shr, &locals.t8, 59, &locals.t4);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[204] /*WeakMap*/, get_read_prop_cache(shUnit) + 310);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t6)) goto L81;
   goto L80;
@@ -3927,7 +3927,7 @@ L81:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 60, &locals.t4);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[354] /*WeakRef*/, get_read_prop_cache(shUnit) + 312);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t6)) goto L83;
   goto L82;
@@ -3941,7 +3941,7 @@ L83:
   // PhiInst
   _sh_prstore(shr, &locals.t8, 61, &locals.t4);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[205] /*WeakSet*/, get_read_prop_cache(shUnit) + 314);
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t4 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t6)) goto L85;
   goto L84;
@@ -4287,7 +4287,7 @@ static SHLegacyValue _17_isObject(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4306,13 +4306,13 @@ L0:
 
 L1:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
 L2:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 258));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 258));
   goto L3;
 L3:
   ;
@@ -4330,7 +4330,7 @@ static SHLegacyValue _18_isPrimitive(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4348,7 +4348,7 @@ static SHLegacyValue _19_SameValue(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4420,7 +4420,7 @@ static SHLegacyValue _20_ToBoolean(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4445,7 +4445,7 @@ static SHLegacyValue _21__4_(SHRuntime *shr) {
     SHLegacyValue t9;
     SHLegacyValue t10;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =11;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4477,7 +4477,7 @@ L0:
   locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 339);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t0, 0);
   locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 340);
-  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 258));
+  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 258));
   if(_sh_ljs_get_bool(locals.t3)) goto L1;
   goto L2;
 
@@ -4502,7 +4502,7 @@ L4:
   ;
   // PhiInst
   _sh_ljs_store_to_env(shr, locals.t1,locals.t3, 1);
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(locals.t0)) goto L5;
   goto L6;
 
@@ -4510,7 +4510,7 @@ L5:
   ;
   locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 344);
   locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 345);
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(locals.t0)) goto L7;
   goto L6;
 
@@ -4595,7 +4595,7 @@ L11:
   locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[368] /*[object HTMLCollecti...*/);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t2, 13);
   locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 351);
-  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(locals.t2)) goto L12;
   goto L13;
 
@@ -4620,7 +4620,7 @@ L13:
   locals.t2 = _sh_ljs_create_closure(shr, NULL, _184_isDocumentDotAll, &s_function_info_table[184], shUnit);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t2, 16);
   locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[369] /*document*/, get_read_prop_cache(shUnit) + 354);
-  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 258));
+  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(locals.t2)) goto L14;
   goto L22;
 
@@ -4722,7 +4722,7 @@ static SHLegacyValue _22_isPropertyDescriptor(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4739,7 +4739,7 @@ static SHLegacyValue _23_IsAccessorDescriptor(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4751,7 +4751,7 @@ static SHLegacyValue _23_IsAccessorDescriptor(SHRuntime *shr) {
 L0:
   ;
   locals.t2 = _sh_ljs_param(frame, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 1));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 1));
   if(_sh_ljs_get_bool(np0)) goto L5;
   goto L1;
 
@@ -4805,7 +4805,7 @@ static SHLegacyValue _24_IsDataDescriptor(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4817,7 +4817,7 @@ static SHLegacyValue _24_IsDataDescriptor(SHRuntime *shr) {
 L0:
   ;
   locals.t2 = _sh_ljs_param(frame, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 1));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 1));
   if(_sh_ljs_get_bool(np0)) goto L5;
   goto L1;
 
@@ -4868,7 +4868,7 @@ static SHLegacyValue _25_IsGenericDescriptor(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4882,7 +4882,7 @@ static SHLegacyValue _26_fromPropertyDescriptor(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4896,7 +4896,7 @@ static SHLegacyValue _27_FromPropertyDescriptor(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4910,7 +4910,7 @@ static SHLegacyValue _28_ToPropertyDescriptor(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4924,7 +4924,7 @@ static SHLegacyValue _29_isFullyPopulatedPropertyDescriptor(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4938,7 +4938,7 @@ static SHLegacyValue _30_DefineOwnProperty(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4952,7 +4952,7 @@ static SHLegacyValue _31_ValidateAndApplyPropertyDescriptor(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4966,7 +4966,7 @@ static SHLegacyValue _32_OrdinaryDefineOwnProperty(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4980,7 +4980,7 @@ static SHLegacyValue _33_CreateDataProperty(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -4994,7 +4994,7 @@ static SHLegacyValue _34_CreateDataPropertyOrThrow(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -5018,7 +5018,7 @@ static SHLegacyValue _35_Set(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -5170,7 +5170,7 @@ static SHLegacyValue _36_SetterThatIgnoresPrototypeProperties(SHRuntime *shr) {
     SHLegacyValue t19;
     SHLegacyValue t20;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =21;
   SHUnit *shUnit = shr->units[unit_index];
@@ -5207,7 +5207,7 @@ static SHLegacyValue _36_SetterThatIgnoresPrototypeProperties(SHRuntime *shr) {
 L0:
   ;
   locals.t5 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t5, 31);
-  np4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np4 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np4)) goto L2;
   goto L1;
 
@@ -5281,7 +5281,7 @@ L9:
   frame[4] = locals.t4;
   frame[3] = locals.t7;
   locals.t2 = _sh_ljs_call(shr, frame, 2);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 1));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 1));
   if(_sh_ljs_get_bool(np1)) goto L11;
   goto L10;
 
@@ -5299,7 +5299,7 @@ L10:
 L11:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t5, 48);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L13;
   goto L12;
 
@@ -5311,7 +5311,7 @@ L12:
 L13:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t5, 47);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L15;
   goto L14;
 
@@ -5325,7 +5325,7 @@ L15:
   locals.t3 = _sh_ljs_new_object_with_buffer(shr, shUnit, 29, 22);
   _sh_prstore(shr, &locals.t3, 2, &locals.t0);
   locals.t0 = _sh_ljs_load_from_env(locals.t5, 46);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np1)) goto L17;
   goto L16;
 
@@ -5342,7 +5342,7 @@ L17:
 L18:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t5, 35);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np1)) goto L20;
   goto L19;
 
@@ -5353,7 +5353,7 @@ L19:
 
 L20:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   np1 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np3)) goto L24;
   goto L21;
@@ -5629,7 +5629,7 @@ L60:
 L61:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t5, 42);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L63;
   goto L62;
 
@@ -5641,7 +5641,7 @@ L62:
 L63:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t5, 29);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L65;
   goto L64;
 
@@ -5659,13 +5659,13 @@ L65:
 
 L66:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np2)) goto L68;
   goto L67;
 
 L67:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 258));
   goto L68;
 L68:
   ;
@@ -5708,7 +5708,7 @@ L72:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 32);
   locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[2] /*enumerable*/, get_read_prop_cache(shUnit) + 377);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L74;
   goto L73;
 
@@ -5738,7 +5738,7 @@ L76:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 32);
   locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[3] /*configurable*/, get_read_prop_cache(shUnit) + 378);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L78;
   goto L77;
 
@@ -5784,7 +5784,7 @@ L82:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 32);
   locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[1] /*writable*/, get_read_prop_cache(shUnit) + 380);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L84;
   goto L83;
 
@@ -5813,7 +5813,7 @@ L85:
 L86:
   ;
   locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 381);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 510));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t8, 1));
   if(_sh_ljs_get_bool(np1)) goto L87;
   goto L89;
 
@@ -5858,7 +5858,7 @@ L90:
 L91:
   ;
   locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 384);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 510));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 1));
   if(_sh_ljs_get_bool(np1)) goto L92;
   goto L94;
 
@@ -5944,7 +5944,7 @@ L99:
   frame[4] = locals.t4;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t5, 45);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L101;
   goto L100;
 
@@ -5955,7 +5955,7 @@ L100:
 
 L101:
   ;
-  np6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 1));
+  np6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 1));
   if(_sh_ljs_get_bool(np6)) goto L409;
   goto L102;
 
@@ -5967,7 +5967,7 @@ L102:
   _sh_prstore(shr, &locals.t12, 0, &locals.t6);
   locals.t8 = _sh_ljs_load_from_env(locals.t5, 36);
   _sh_prstore(shr, &locals.t12, 1, &locals.t8);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L104;
   goto L103;
 
@@ -5979,7 +5979,7 @@ L103:
 L104:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t5, 34);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L106;
   goto L105;
 
@@ -5996,7 +5996,7 @@ L106:
 
 L107:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 253));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t10, 258));
   locals.t1 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np1)) goto L119;
   goto L108;
@@ -6210,7 +6210,7 @@ L133:
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 31);
   locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[207] /*[[Enumerable]]*/, get_read_prop_cache(shUnit) + 395);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[207] /*[[Enumerable]]*/, get_read_prop_cache(shUnit) + 396);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L135;
   goto L134;
 
@@ -6273,7 +6273,7 @@ L141:
 L142:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 37);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L144;
   goto L143;
 
@@ -6284,7 +6284,7 @@ L143:
 
 L144:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   np1 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np3)) goto L160;
   goto L145;
@@ -6292,7 +6292,7 @@ L144:
 L145:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 35);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np2)) goto L147;
   goto L146;
 
@@ -6344,7 +6344,7 @@ L151:
 L152:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 36);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np2)) goto L154;
   goto L153;
 
@@ -6407,7 +6407,7 @@ L160:
 L161:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 31);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np1)) goto L163;
   goto L162;
 
@@ -6498,7 +6498,7 @@ L172:
 L173:
   ;
   // PhiInst
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np3)) goto L175;
   goto L174;
 
@@ -6547,7 +6547,7 @@ L179:
 
 L180:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np1)) goto L182;
   goto L181;
 
@@ -6628,7 +6628,7 @@ L191:
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 31);
   locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[208] /*[[Value]]*/, get_read_prop_cache(shUnit) + 399);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[208] /*[[Value]]*/, get_read_prop_cache(shUnit) + 400);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L193;
   goto L192;
 
@@ -6700,7 +6700,7 @@ L201:
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 31);
   locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[212] /*[[Get]]*/, get_read_prop_cache(shUnit) + 401);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[212] /*[[Get]]*/, get_read_prop_cache(shUnit) + 402);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L203;
   goto L202;
 
@@ -6772,7 +6772,7 @@ L211:
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 31);
   locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[213] /*[[Set]]*/, get_read_prop_cache(shUnit) + 403);
   locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[213] /*[[Set]]*/, get_read_prop_cache(shUnit) + 404);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np1)) goto L213;
   goto L212;
 
@@ -6834,14 +6834,14 @@ L219:
 
 L220:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 510));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t1 = _sh_ljs_bool(true);
   if(_sh_ljs_get_bool(np2)) goto L221;
   goto L514;
 
 L221:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np3)) goto L223;
   goto L222;
 
@@ -6892,7 +6892,7 @@ L227:
 
 L228:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np2)) goto L230;
   goto L229;
 
@@ -6903,7 +6903,7 @@ L229:
 
 L230:
   ;
-  np7 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np7 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   np2 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np7)) goto L234;
   goto L231;
@@ -6944,7 +6944,7 @@ L234:
 
 L235:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np2)) goto L237;
   goto L236;
 
@@ -7005,7 +7005,7 @@ L243:
 
 L244:
   ;
-  np6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   np2 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np6)) goto L248;
   goto L245;
@@ -7049,7 +7049,7 @@ L249:
   locals.t6 = _sh_ljs_load_from_env(locals.t5, 44);
   locals.t12 = _sh_ljs_load_from_env(locals.t5, 31);
   locals.t8 = _sh_ljs_load_from_env(locals.t5, 41);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np2)) goto L251;
   goto L250;
 
@@ -7087,7 +7087,7 @@ L253:
 
 L254:
   ;
-  np7 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np7 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   np6 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np7)) goto L258;
   goto L255;
@@ -7168,7 +7168,7 @@ L263:
   locals.t13 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[208] /*[[Value]]*/, get_read_prop_cache(shUnit) + 409);
   _sh_ljs_put_by_val_strict_rjs(shr,&locals.t4, &locals.t7, &locals.t13);
   locals.t14 = _sh_ljs_get_by_val_rjs(shr,&locals.t4, &locals.t7);
-  np6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t12, 128));
+  np6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t12, 128));
   if(_sh_ljs_get_bool(np6)) goto L265;
   goto L264;
 
@@ -7264,7 +7264,7 @@ L276:
 
 L277:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np2)) goto L279;
   goto L278;
 
@@ -7276,7 +7276,7 @@ L278:
 L279:
   ;
   locals.t8 = _sh_ljs_load_from_env(locals.t5, 40);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np2)) goto L281;
   goto L280;
 
@@ -7287,7 +7287,7 @@ L280:
 
 L281:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   locals.t8 = locals.t3;
   if(_sh_ljs_get_bool(np2)) goto L294;
   goto L282;
@@ -7470,7 +7470,7 @@ L305:
   np2 = _sh_ljs_bool(!_sh_ljs_to_boolean(locals.t11));
   np2 = _sh_ljs_bool(!_sh_ljs_to_boolean(np2));
   _sh_prstore_bool(shr, &locals.t8, 3, &np2);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np2)) goto L307;
   goto L306;
 
@@ -7508,7 +7508,7 @@ L309:
 
 L310:
   ;
-  np7 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 1));
+  np7 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 1));
   np6 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np7)) goto L314;
   goto L311;
@@ -7589,7 +7589,7 @@ L319:
   locals.t18 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[208] /*[[Value]]*/, get_read_prop_cache(shUnit) + 429);
   _sh_ljs_put_by_val_strict_rjs(shr,&locals.t4, &locals.t7, &locals.t18);
   locals.t19 = _sh_ljs_get_by_val_rjs(shr,&locals.t4, &locals.t7);
-  np6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t17, 128));
+  np6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t17, 128));
   if(_sh_ljs_get_bool(np6)) goto L321;
   goto L320;
 
@@ -7684,7 +7684,7 @@ L332:
 
 L333:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np2)) goto L335;
   goto L334;
 
@@ -7696,7 +7696,7 @@ L334:
 L335:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 40);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np2)) goto L337;
   goto L336;
 
@@ -7707,7 +7707,7 @@ L336:
 
 L337:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 1));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 1));
   locals.t9 = locals.t8;
   if(_sh_ljs_get_bool(np2)) goto L350;
   goto L338;
@@ -7883,7 +7883,7 @@ L361:
   // PhiInst
   locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[213] /*[[Set]]*/, get_read_prop_cache(shUnit) + 444);
   _sh_prstore(shr, &locals.t8, 3, &locals.t10);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np2)) goto L363;
   goto L362;
 
@@ -7921,7 +7921,7 @@ L365:
 
 L366:
   ;
-  np6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 1));
+  np6 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 1));
   np3 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np6)) goto L370;
   goto L367;
@@ -8002,7 +8002,7 @@ L375:
   locals.t17 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[208] /*[[Value]]*/, get_read_prop_cache(shUnit) + 449);
   _sh_ljs_put_by_val_strict_rjs(shr,&locals.t4, &locals.t7, &locals.t17);
   locals.t18 = _sh_ljs_get_by_val_rjs(shr,&locals.t4, &locals.t7);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t16, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t16, 128));
   if(_sh_ljs_get_bool(np3)) goto L377;
   goto L376;
 
@@ -8098,7 +8098,7 @@ L388:
 
 L389:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np2)) goto L391;
   goto L390;
 
@@ -8110,7 +8110,7 @@ L390:
 L391:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 40);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(np2)) goto L393;
   goto L392;
 
@@ -8121,7 +8121,7 @@ L392:
 
 L393:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 1));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 1));
   locals.t9 = locals.t8;
   if(_sh_ljs_get_bool(np2)) goto L406;
   goto L394;
@@ -8236,7 +8236,7 @@ L409:
 
 L410:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 1));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 1));
   locals.t1 = _sh_ljs_bool(true);
   if(_sh_ljs_get_bool(np2)) goto L514;
   goto L411;
@@ -8244,7 +8244,7 @@ L410:
 L411:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t5, 35);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np2)) goto L413;
   goto L412;
 
@@ -8255,7 +8255,7 @@ L412:
 
 L413:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   np3 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np2)) goto L417;
   goto L414;
@@ -8314,7 +8314,7 @@ L418:
   np3 = _sh_ljs_bool(!_sh_ljs_to_boolean(locals.t9));
   np3 = _sh_ljs_bool(!_sh_ljs_to_boolean(np3));
   _sh_prstore_bool(shr, &locals.t10, 3, &np3);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np3)) goto L420;
   goto L419;
 
@@ -8342,7 +8342,7 @@ L420:
 
 L421:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np5)) goto L423;
   goto L422;
 
@@ -8353,7 +8353,7 @@ L422:
 
 L423:
   ;
-  np7 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 1));
+  np7 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 1));
   np5 = _sh_ljs_bool(false);
   if(_sh_ljs_get_bool(np7)) goto L427;
   goto L424;
@@ -8529,7 +8529,7 @@ L445:
 
 L446:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np3)) goto L448;
   goto L447;
 
@@ -8541,7 +8541,7 @@ L447:
 L448:
   ;
   locals.t11 = _sh_ljs_load_from_env(locals.t5, 40);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 128));
   if(_sh_ljs_get_bool(np3)) goto L450;
   goto L449;
 
@@ -8552,7 +8552,7 @@ L449:
 
 L450:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 1));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 1));
   locals.t11 = locals.t10;
   if(_sh_ljs_get_bool(np3)) goto L463;
   goto L451;
@@ -8665,7 +8665,7 @@ L465:
   goto L514;
 L466:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np3)) goto L468;
   goto L467;
 
@@ -8693,7 +8693,7 @@ L468:
 
 L469:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np5)) goto L471;
   goto L470;
 
@@ -8879,7 +8879,7 @@ L493:
 
 L494:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np3)) goto L496;
   goto L495;
 
@@ -8891,7 +8891,7 @@ L495:
 L496:
   ;
   locals.t5 = _sh_ljs_load_from_env(locals.t5, 40);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np3)) goto L498;
   goto L497;
 
@@ -9072,7 +9072,7 @@ static SHLegacyValue _37_hasProto(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9086,7 +9086,7 @@ static SHLegacyValue _38_CreateIterResultObject(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9100,7 +9100,7 @@ static SHLegacyValue _39_inspect(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9117,7 +9117,7 @@ static SHLegacyValue _40_getSideChannelList(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9154,7 +9154,7 @@ static SHLegacyValue _41_CompletionRecord(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9221,7 +9221,7 @@ static SHLegacyValue _42_Type(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9253,7 +9253,7 @@ static SHLegacyValue _43_Value(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9286,7 +9286,7 @@ static SHLegacyValue _44_ReturnIfAbrupt(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9337,7 +9337,7 @@ static SHLegacyValue _45_assert(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9381,7 +9381,7 @@ static SHLegacyValue _46_NormalCompletion(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9400,7 +9400,7 @@ L0:
   ;
   locals.t2 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t2, 56);
   locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 512, &shUnit->object_literal_class_cache[113]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -9504,7 +9504,7 @@ static SHLegacyValue _47_ThrowCompletion(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9523,7 +9523,7 @@ L0:
   ;
   locals.t2 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t2, 56);
   locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 519, &shUnit->object_literal_class_cache[114]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -9626,7 +9626,7 @@ static SHLegacyValue _48_IteratorClose(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9684,7 +9684,7 @@ L3:
 L4:
   ;
   locals.t5 = locals.t0;
-  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 1));
+  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 1));
   if(_sh_ljs_get_bool(locals.t5)) goto L11;
   goto L5;
 
@@ -9789,7 +9789,7 @@ static SHLegacyValue _49_ReturnCompletion(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9803,7 +9803,7 @@ static SHLegacyValue _50_GeneratorValidate(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9817,7 +9817,7 @@ static SHLegacyValue _51_GeneratorResume(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9831,7 +9831,7 @@ static SHLegacyValue _52_GeneratorResumeAbrupt(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9856,7 +9856,7 @@ static SHLegacyValue _53_IteratorCloseAll(SHRuntime *shr) {
     SHLegacyValue t9;
     SHLegacyValue t10;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =11;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9961,7 +9961,7 @@ static SHLegacyValue _54_floor(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -9973,7 +9973,7 @@ static SHLegacyValue _54_floor(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_param(frame, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 64));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 64));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -10000,7 +10000,7 @@ static SHLegacyValue _55_truncate(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10014,7 +10014,7 @@ static SHLegacyValue _56_ToPrimitive(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10028,7 +10028,7 @@ static SHLegacyValue _57_StringToNumber(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10051,7 +10051,7 @@ static SHLegacyValue _58_ToNumber(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10073,7 +10073,7 @@ static SHLegacyValue _58_ToNumber(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t1 = _sh_ljs_load_from_env(locals.t0, 30);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L2;
   goto L1;
 
@@ -10092,13 +10092,13 @@ L2:
 
 L3:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 383));
+  np3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 128));
   if(_sh_ljs_get_bool(np3)) goto L4;
   goto L5;
 
 L4:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 253));
+  np3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 258));
   goto L5;
 L5:
   ;
@@ -10115,7 +10115,7 @@ L6:
 L7:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 66);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np2)) goto L9;
   goto L8;
 
@@ -10126,7 +10126,7 @@ L8:
 
 L9:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 258));
   locals.t1 = locals.t7;
   if(_sh_ljs_get_bool(np2)) goto L10;
   goto L30;
@@ -10142,7 +10142,7 @@ L11:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 533);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 510));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 1));
   if(_sh_ljs_get_bool(np2)) goto L12;
   goto L14;
 
@@ -10158,14 +10158,14 @@ L13:
   locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 536);
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[385] /*toPrimitive*/, get_read_prop_cache(shUnit) + 537);
   locals.t6 = _sh_ljs_get_by_val_rjs(shr,&locals.t7, &locals.t4);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np2)) goto L19;
   goto L14;
 
 L14:
   ;
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[184] /*valueOf*/, get_read_prop_cache(shUnit) + 538);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L15;
   goto L16;
 
@@ -10176,7 +10176,7 @@ L15:
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t7;
   locals.t4 = _sh_ljs_call(shr, frame, 0);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 253));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 258));
   locals.t1 = locals.t4;
   if(_sh_ljs_get_bool(np2)) goto L30;
   goto L16;
@@ -10184,7 +10184,7 @@ L15:
 L16:
   ;
   locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 540);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L17;
   goto L18;
 
@@ -10195,7 +10195,7 @@ L17:
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t7;
   locals.t4 = _sh_ljs_call(shr, frame, 0);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 253));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 258));
   locals.t1 = locals.t4;
   if(_sh_ljs_get_bool(np2)) goto L30;
   goto L18;
@@ -10256,13 +10256,13 @@ L24:
 
 L25:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 383));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np1)) goto L26;
   goto L27;
 
 L26:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 253));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 258));
   goto L27;
 L27:
   ;
@@ -10296,19 +10296,19 @@ L30:
 L31:
   ;
   // PhiInst
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 8));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 8));
   if(_sh_ljs_get_bool(np0)) goto L43;
   goto L32;
 
 L32:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 64));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 64));
   if(_sh_ljs_get_bool(np0)) goto L42;
   goto L33;
 
 L33:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 4));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 4));
   if(_sh_ljs_get_bool(np0)) goto L35;
   goto L34;
 
@@ -10321,7 +10321,7 @@ L34:
 L35:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 67);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L37;
   goto L36;
 
@@ -10405,7 +10405,7 @@ static SHLegacyValue _59_ToIntegerOrInfinity(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10458,7 +10458,7 @@ L3:
 L4:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 65);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np3)) goto L6;
   goto L5;
 
@@ -10469,13 +10469,13 @@ L5:
 
 L6:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(np1, 479));
+  np3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(np1, 32));
   if(_sh_ljs_get_bool(np3)) goto L7;
   goto L8;
 
 L7:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(np1, 447));
+  np3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(np1, 64));
   if(_sh_ljs_get_bool(np3)) goto L14;
   goto L8;
 
@@ -10545,7 +10545,7 @@ static SHLegacyValue _60_isNaN(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10566,7 +10566,7 @@ static SHLegacyValue _61_isFinite(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10578,7 +10578,7 @@ static SHLegacyValue _61_isFinite(SHRuntime *shr) {
 L0:
   ;
   locals.t1 = _sh_ljs_param(frame, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 32));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 32));
   if(_sh_ljs_get_bool(np0)) goto L1;
   goto L2;
 
@@ -10602,7 +10602,7 @@ static SHLegacyValue _62_forEach(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10618,7 +10618,7 @@ static SHLegacyValue _63_IteratorComplete(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10630,7 +10630,7 @@ L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t1 = _sh_ljs_load_from_env(locals.t0, 32);
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 79);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -10643,7 +10643,7 @@ L2:
   ;
   locals.t0 = _sh_ljs_param(frame, 1);
   locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 554);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
@@ -10673,7 +10673,7 @@ static SHLegacyValue _64_IteratorNext(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10807,7 +10807,7 @@ static SHLegacyValue _65_IteratorStep(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10900,7 +10900,7 @@ static SHLegacyValue _66_IteratorStepValue(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -10944,7 +10944,7 @@ L2:
 L3:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t2, 79);
-  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(locals.t2)) goto L5;
   goto L4;
 
@@ -10999,7 +10999,7 @@ static SHLegacyValue _67_GeneratorStart(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11021,7 +11021,7 @@ static SHLegacyValue _68_CreateIteratorFromClosure(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11109,7 +11109,7 @@ L3:
   frame[2] = locals.t6;
   locals.t2 = _sh_ljs_call(shr, frame, 3);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 77);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L5;
   goto L4;
 
@@ -11152,7 +11152,7 @@ static SHLegacyValue _69_Get(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11166,7 +11166,7 @@ static SHLegacyValue _70_GetV(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11184,7 +11184,7 @@ static SHLegacyValue _71_GetMethod(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11198,7 +11198,7 @@ static SHLegacyValue _71_GetMethod(SHRuntime *shr) {
 L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t1, 80);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -11212,9 +11212,8 @@ L2:
   locals.t0 = _sh_ljs_param(frame, 1);
   locals.t2 = _sh_ljs_param(frame, 2);
   locals.t0 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t2);
-  np0 = _sh_ljs_null();
-  np1 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t0, &np0));
   np0 = _sh_ljs_undefined();
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 257));
   if(_sh_ljs_get_bool(np1)) goto L6;
   goto L3;
 
@@ -11262,7 +11261,7 @@ static SHLegacyValue _72_Call(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11338,7 +11337,7 @@ static SHLegacyValue _73_OrdinaryObjectCreate(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11384,7 +11383,7 @@ L3:
   frame[4] = _sh_ljs_undefined();
   locals.t0 = _sh_ljs_call(shr, frame, 2);
   locals.t0 = _sh_ljs_load_from_env(locals.t1, 51);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L5;
   goto L4;
 
@@ -11406,7 +11405,7 @@ L5:
 L6:
   ;
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 72);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L7;
 
@@ -11454,7 +11453,7 @@ static SHLegacyValue _74_GetIteratorDirect(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11466,7 +11465,7 @@ static SHLegacyValue _74_GetIteratorDirect(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 79);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -11494,7 +11493,7 @@ static SHLegacyValue _75_isInteger(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11507,7 +11506,7 @@ static SHLegacyValue _75_isInteger(SHRuntime *shr) {
 L0:
   ;
   locals.t2 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 32));
+  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 32));
   if(_sh_ljs_get_bool(locals.t0)) goto L1;
   goto L2;
 
@@ -11550,7 +11549,7 @@ static SHLegacyValue _76_isLeadingSurrogate(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11564,7 +11563,7 @@ static SHLegacyValue _77_isTrailingSurrogate(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11578,7 +11577,7 @@ static SHLegacyValue _78_UTF16SurrogatePairToCodePoint(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11592,7 +11591,7 @@ static SHLegacyValue _79_CodePointAt(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11615,7 +11614,7 @@ static SHLegacyValue _80_AdvanceStringIndex(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -11641,7 +11640,7 @@ static SHLegacyValue _80_AdvanceStringIndex(SHRuntime *shr) {
 L0:
   ;
   locals.t7 = _sh_ljs_param(frame, 1);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 507));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 4));
   if(_sh_ljs_get_bool(np2)) goto L53;
   goto L1;
 
@@ -11674,7 +11673,7 @@ L3:
 L4:
   ;
   locals.t1 = _sh_ljs_param(frame, 3);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 495));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 16));
   if(_sh_ljs_get_bool(np0)) goto L51;
   goto L5;
 
@@ -11701,7 +11700,7 @@ L7:
 L8:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t2, 90);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np3)) goto L10;
   goto L9;
 
@@ -11754,7 +11753,7 @@ L13:
   frame[1] = locals.t0;
   locals.t3 = _sh_ljs_call(shr, frame, 2);
   locals.t1 = _sh_ljs_load_from_env(locals.t2, 87);
-  np4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np4 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np4)) goto L15;
   goto L14;
 
@@ -11779,7 +11778,7 @@ L17:
   ;
   // PhiInst
   locals.t1 = _sh_ljs_load_from_env(locals.t2, 88);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np3)) goto L19;
   goto L18;
 
@@ -11870,7 +11869,7 @@ L31:
 L32:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t2, 89);
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np5)) goto L34;
   goto L33;
 
@@ -12049,7 +12048,7 @@ static SHLegacyValue _81_isString(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12071,7 +12070,7 @@ static SHLegacyValue _82_getIteratorMethod(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12096,7 +12095,7 @@ L0:
   locals.t3 = _sh_ljs_param(frame, 2);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t3, 1);
   locals.t0 = _sh_ljs_load_from_env(locals.t5, 18);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -12109,7 +12108,7 @@ L2:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
   locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 594);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 510));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 1));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L4;
 
@@ -12134,7 +12133,7 @@ L4:
 L5:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t5, 92);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np1)) goto L7;
   goto L6;
 
@@ -12145,13 +12144,13 @@ L6:
 
 L7:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 4));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 4));
   if(_sh_ljs_get_bool(np1)) goto L16;
   goto L8;
 
 L8:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(np2)) goto L9;
   goto L10;
 
@@ -12255,7 +12254,7 @@ static SHLegacyValue _83_GetIteratorFlattenable(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12287,7 +12286,7 @@ L1:
 L2:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t3 = _sh_ljs_load_from_env(locals.t0, 29);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
@@ -12306,13 +12305,13 @@ L4:
 
 L5:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L7;
   goto L6;
 
 L6:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 258));
   goto L7;
 L7:
   ;
@@ -12333,7 +12332,7 @@ L9:
 
 L10:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 507));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 4));
   if(_sh_ljs_get_bool(np1)) goto L11;
   goto L12;
 
@@ -12366,7 +12365,7 @@ L12:
   frame[2] = locals.t1;
   frame[1] = locals.t4;
   locals.t3 = _sh_ljs_call(shr, frame, 2);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   locals.t2 = locals.t4;
   if(_sh_ljs_get_bool(np2)) goto L14;
   goto L13;
@@ -12400,13 +12399,13 @@ L16:
 
 L17:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L19;
   goto L18;
 
 L18:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 258));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 258));
   goto L19;
 L19:
   ;
@@ -12435,7 +12434,7 @@ L21:
 L22:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 84);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L24;
   goto L23;
 
@@ -12447,7 +12446,7 @@ L23:
 L24:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 79);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L26;
   goto L25;
 
@@ -12483,7 +12482,7 @@ static SHLegacyValue _84_OrdinaryHasInstance(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12498,7 +12497,7 @@ static SHLegacyValue _85_SymbolIterator(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12519,7 +12518,7 @@ static SHLegacyValue _86_Iterator(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12581,7 +12580,7 @@ static SHLegacyValue _87_constructor(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12603,7 +12602,7 @@ static SHLegacyValue _88_get(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12625,7 +12624,7 @@ static SHLegacyValue _89_set(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12657,7 +12656,7 @@ static SHLegacyValue _90_get_1_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12679,7 +12678,7 @@ static SHLegacyValue _91_set_1_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12714,7 +12713,7 @@ static SHLegacyValue _92_Iterator_1_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12752,7 +12751,7 @@ static SHLegacyValue _93_return(SHRuntime *shr) {
     SHLegacyValue t14;
     SHLegacyValue t15;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =16;
   SHUnit *shUnit = shr->units[unit_index];
@@ -12809,7 +12808,7 @@ L0:
 L1:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 60);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L2;
 
@@ -12822,7 +12821,7 @@ L3:
   ;
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 56);
   locals.t8 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 622, &shUnit->object_literal_class_cache[135]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L5;
   goto L4;
 
@@ -12903,7 +12902,7 @@ L11:
   ;
   // PhiInst
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 63);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np2)) goto L13;
   goto L12;
 
@@ -12915,7 +12914,7 @@ L12:
 L13:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 61);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np2)) goto L15;
   goto L14;
 
@@ -13028,7 +13027,7 @@ L21:
   frame[3] = locals.t4;
   locals.t9 = _sh_ljs_call(shr, frame, 2);
   locals.t11 = _sh_ljs_load_from_env(locals.t0, 57);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 128));
   if(_sh_ljs_get_bool(np2)) goto L23;
   goto L22;
 
@@ -13131,7 +13130,7 @@ L31:
   frame[1] = locals.t10;
   locals.t3 = _sh_ljs_call(shr, frame, 3);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 52);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L33;
   goto L32;
 
@@ -13167,7 +13166,7 @@ L35:
 L36:
   ;
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 52);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L38;
   goto L37;
 
@@ -13218,7 +13217,7 @@ L41:
   frame[2] = locals.t2;
   locals.t2 = _sh_ljs_call(shr, frame, 2);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 60);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L43;
   goto L42;
 
@@ -13231,7 +13230,7 @@ L43:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 56);
   locals.t4 = _sh_ljs_create_this(shr, &locals.t1, &locals.t1, get_read_prop_cache(shUnit) + 653, &shUnit->object_literal_class_cache[136]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L45;
   goto L44;
 
@@ -13318,7 +13317,7 @@ L51:
   frame[3] = locals.t2;
   locals.t1 = _sh_ljs_call(shr, frame, 2);
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 52);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L53;
   goto L52;
 
@@ -13345,7 +13344,7 @@ static SHLegacyValue _94_next(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -13362,7 +13361,7 @@ static SHLegacyValue _94_next(SHRuntime *shr) {
 L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t1, 62);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -13374,7 +13373,7 @@ L1:
 L2:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t1, 61);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
@@ -13443,7 +13442,7 @@ L6:
 L7:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 52);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L9;
   goto L8;
 
@@ -13492,7 +13491,7 @@ static SHLegacyValue _95_drop(SHRuntime *shr) {
     SHLegacyValue t10;
     SHLegacyValue t11;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =12;
   SHUnit *shUnit = shr->units[unit_index];
@@ -13520,7 +13519,7 @@ L0:
   locals.t1 = _sh_ljs_undefined();
   locals.t0 = frame[-6];
   locals.t0 = _sh_ljs_bool(locals.t0.raw != locals.t5.raw);
-  if(_sh_ljs_get_bool(locals.t0)) goto L11;
+  if(_sh_ljs_get_bool(locals.t0)) goto L14;
   goto L1;
 
 L1:
@@ -13617,23 +13616,64 @@ L7:
   goto L8;
 L8:
   ;
+  frame[6] = _sh_ljs_load_from_env(locals.t0, 71);
+  frame[4] = locals.t1;
+  frame[7] = _sh_ljs_undefined();
+  frame[5] = _sh_ljs_undefined();
+  locals.t3 = _sh_ljs_call(shr, frame, 1);
+  if(_sh_ljs_to_boolean(locals.t3)) goto L9;
+  goto L11;
+
+L9:
+  ;
+  locals.t7 = locals.t1;
+  locals.t3 = _sh_ljs_load_from_env(locals.t0, 86);
+  locals.t3 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t7, &locals.t3));
+  if(_sh_ljs_get_bool(locals.t3)) goto L10;
+  goto L11;
+
+L10:
+  ;
+  locals.t7 = _sh_ljs_load_from_env(locals.t0, 59);
+  locals.t9 = _sh_ljs_load_from_env(locals.t0, 58);
+  locals.t3 = _sh_ljs_get_global_object(shr);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 671);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 672, &shUnit->object_literal_class_cache[141]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[424] /*`limit` must be <= 2...*/);
+  frame[7] = locals.t11;
+  frame[6] = locals.t11;
+  frame[5] = locals.t10;
+  locals.t3 = _sh_ljs_call(shr, frame, 1);
+  frame[4] = _sh_ljs_is_object(locals.t3) ? locals.t3 : locals.t10;
+  frame[7] = _sh_ljs_undefined();
+  frame[6] = locals.t9;
+  frame[5] = _sh_ljs_double(0);
+  frame[3] = _sh_ljs_call(shr, frame, 1);
+  frame[7] = _sh_ljs_undefined();
+  frame[6] = locals.t7;
+  frame[5] = _sh_ljs_double(0);
+  frame[4] = locals.t8;
+  locals.t3 = _sh_ljs_call(shr, frame, 2);
+  goto L11;
+L11:
+  ;
   frame[6] = _sh_ljs_load_from_env(locals.t0, 69);
   frame[4] = locals.t1;
   frame[7] = _sh_ljs_undefined();
   frame[5] = _sh_ljs_double(0);
   locals.t3 = _sh_ljs_call(shr, frame, 1);
   locals.t1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &locals.t3, &locals.t4));
-  if(_sh_ljs_get_bool(locals.t1)) goto L9;
-  goto L10;
+  if(_sh_ljs_get_bool(locals.t1)) goto L12;
+  goto L13;
 
-L9:
+L12:
   ;
   locals.t7 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 671);
-  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 672, &shUnit->object_literal_class_cache[141]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[424] /*`limit` must be a >=...*/);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 673);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 674, &shUnit->object_literal_class_cache[142]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[425] /*`limit` must be a >=...*/);
   frame[7] = locals.t11;
   frame[6] = locals.t11;
   frame[5] = locals.t10;
@@ -13648,8 +13688,8 @@ L9:
   frame[5] = _sh_ljs_double(0);
   frame[4] = locals.t8;
   locals.t1 = _sh_ljs_call(shr, frame, 2);
-  goto L10;
-L10:
+  goto L13;
+L13:
   ;
   frame[6] = _sh_ljs_load_from_env(locals.t0, 84);
   frame[7] = _sh_ljs_undefined();
@@ -13662,14 +13702,14 @@ L10:
   _sh_ljs_store_to_env(shr, locals.t2,locals.t3, 2);
   locals.t7 = _sh_ljs_create_closure(shr, &locals.t2, _212_closure, &s_function_info_table[212], shUnit);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 673);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 675);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[396] /*[[Sentinel]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
   frame[4] = locals.t7;
   frame[2] = locals.t8;
   locals.t3 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 674);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 676);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[397] /*[[CloseIfAbrupt]]*/);
   frame[2] = _sh_ljs_create_closure(shr, &locals.t2, _211_closeIfAbrupt, &s_function_info_table[211], shUnit);
   frame[7] = _sh_ljs_undefined();
@@ -13684,7 +13724,7 @@ L10:
   frame[5] = _sh_ljs_undefined();
   frame[4] = locals.t7;
   locals.t0 = _sh_ljs_call(shr, frame, 4);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 675);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 677);
   locals.t2 = _sh_ljs_new_array(shr, 1);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t2, &locals.t1, 0);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[227] /*[[UnderlyingIterator...*/);
@@ -13697,12 +13737,12 @@ L10:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 
-L11:
+L14:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 676);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 677, &shUnit->object_literal_class_cache[138]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[425] /*`drop` is not a cons...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 678);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 679, &shUnit->object_literal_class_cache[138]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[426] /*`drop` is not a cons...*/);
   frame[7] = locals.t2;
   frame[6] = locals.t2;
   frame[5] = locals.t1;
@@ -13724,14 +13764,14 @@ L_catch:
       goto L5;
   }
 }
-// InternalBytecode.js:4267:10
+// InternalBytecode.js:4275:10
 static SHLegacyValue _96_drop_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -13742,15 +13782,15 @@ static SHLegacyValue _96_drop_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 678);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 679);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[18] /*drop*/, get_read_prop_cache(shUnit) + 680);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 680);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 681);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[18] /*drop*/, get_read_prop_cache(shUnit) + 682);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 100);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4300:30
+// InternalBytecode.js:4308:30
 static SHLegacyValue _97_every_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -13767,7 +13807,7 @@ static SHLegacyValue _97_every_1_(SHRuntime *shr) {
     SHLegacyValue t10;
     SHLegacyValue t11;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =12;
   SHUnit *shUnit = shr->units[unit_index];
@@ -13812,8 +13852,8 @@ L1:
 L2:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 681);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 682, &shUnit->object_literal_class_cache[143]);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 683);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 684, &shUnit->object_literal_class_cache[144]);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[6] = locals.t6;
   frame[5] = locals.t6;
@@ -13840,9 +13880,9 @@ L4:
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 683);
-  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 684, &shUnit->object_literal_class_cache[144]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[426] /*`predicate` must be ...*/);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 685);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 686, &shUnit->object_literal_class_cache[145]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[427] /*`predicate` must be ...*/);
   frame[6] = locals.t11;
   frame[5] = locals.t11;
   frame[4] = locals.t10;
@@ -13876,7 +13916,7 @@ L6:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t2;
   locals.t10 = _sh_ljs_call(shr, frame, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 685);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 687);
   if(_sh_ljs_to_boolean(locals.t1)) goto L17;
   goto L7;
 
@@ -13929,7 +13969,7 @@ L12:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 32);
   locals.t1 = locals.t8;
-  locals.t9 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  locals.t9 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(locals.t9)) goto L14;
   goto L13;
 
@@ -13979,9 +14019,9 @@ L17:
 L18:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 686);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 687, &shUnit->object_literal_class_cache[142]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[427] /*`every` is not a con...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 688);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 689, &shUnit->object_literal_class_cache[143]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[428] /*`every` is not a con...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -14005,14 +14045,14 @@ L_catch:
       goto L10;
   }
 }
-// InternalBytecode.js:4353:11
+// InternalBytecode.js:4361:11
 static SHLegacyValue _98_every_2_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -14023,15 +14063,15 @@ static SHLegacyValue _98_every_2_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 688);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 689);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[19] /*every*/, get_read_prop_cache(shUnit) + 690);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 690);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 691);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[19] /*every*/, get_read_prop_cache(shUnit) + 692);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 101);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4386:31
+// InternalBytecode.js:4394:31
 static SHLegacyValue _99_filter(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -14049,7 +14089,7 @@ static SHLegacyValue _99_filter(SHRuntime *shr) {
     SHLegacyValue t11;
     SHLegacyValue t12;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =13;
   SHUnit *shUnit = shr->units[unit_index];
@@ -14085,7 +14125,7 @@ L0:
 L1:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 29);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -14104,13 +14144,13 @@ L3:
 
 L4:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L6;
   goto L5;
 
 L5:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 258));
   goto L6;
 L6:
   ;
@@ -14126,8 +14166,8 @@ L7:
 L8:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 691);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 692, &shUnit->object_literal_class_cache[146]);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 693);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 694, &shUnit->object_literal_class_cache[147]);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[7] = locals.t6;
   frame[6] = locals.t6;
@@ -14154,14 +14194,14 @@ L10:
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t6 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 693);
-  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 694, &shUnit->object_literal_class_cache[147]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[426] /*`predicate` must be ...*/);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 695);
+  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 696, &shUnit->object_literal_class_cache[148]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[427] /*`predicate` must be ...*/);
   frame[7] = locals.t8;
   frame[6] = locals.t8;
   frame[5] = locals.t7;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L11;
 
@@ -14173,8 +14213,8 @@ L11:
 L12:
   ;
   locals.t8 = _sh_ljs_load_from_env(locals.t0, 56);
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 695, &shUnit->object_literal_class_cache[148]);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 697, &shUnit->object_literal_class_cache[149]);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L13;
 
@@ -14193,7 +14233,7 @@ L14:
 
 L15:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 696);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 698);
   locals.t7 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t1, 49);
   np1 = _sh_ljs_instance_of_rjs(shr, &locals.t7, &locals.t9);
   if(_sh_ljs_get_bool(np1)) goto L17;
@@ -14201,7 +14241,7 @@ L15:
 
 L16:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 697);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 699);
   locals.t8 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t1, 50);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[7] = _sh_ljs_undefined();
@@ -14214,14 +14254,14 @@ L16:
 L17:
   ;
   locals.t11 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 698);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 700);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t11;
   frame[4] = locals.t7;
   locals.t8 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 699);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 701);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t11;
@@ -14238,14 +14278,14 @@ L18:
 L19:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 700);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 702);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t9;
   frame[4] = locals.t6;
   locals.t7 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 701);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 703);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t9;
@@ -14267,7 +14307,7 @@ L20:
 L21:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 84);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L23;
   goto L22;
 
@@ -14279,7 +14319,7 @@ L22:
 L23:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 79);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L25;
   goto L24;
 
@@ -14290,7 +14330,7 @@ L24:
 
 L25:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 702);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 704);
   locals.t1 = _sh_ljs_new_object_with_buffer(shr, shUnit, 39, 6);
   _sh_prstore(shr, &locals.t1, 0, &locals.t4);
   _sh_prstore(shr, &locals.t1, 1, &locals.t3);
@@ -14303,14 +14343,14 @@ L25:
   _sh_ljs_store_to_env(shr, locals.t2,np1, 4);
   locals.t6 = _sh_ljs_create_closure(shr, &locals.t2, _214_closure_1_, &s_function_info_table[214], shUnit);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 703);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 705);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[396] /*[[Sentinel]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
   frame[4] = locals.t6;
   frame[2] = locals.t7;
   locals.t2 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 704);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 706);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[397] /*[[CloseIfAbrupt]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
@@ -14325,7 +14365,7 @@ L25:
   frame[5] = _sh_ljs_undefined();
   frame[4] = locals.t6;
   locals.t0 = _sh_ljs_call(shr, frame, 4);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 705);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 707);
   locals.t2 = _sh_ljs_new_array(shr, 1);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t2, &locals.t1, 0);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[227] /*[[UnderlyingIterator...*/);
@@ -14340,9 +14380,9 @@ L25:
 L26:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 706);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 707, &shUnit->object_literal_class_cache[145]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[428] /*`filter` is not a co...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 708);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 709, &shUnit->object_literal_class_cache[146]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[429] /*`filter` is not a co...*/);
   frame[7] = locals.t2;
   frame[6] = locals.t2;
   frame[5] = locals.t1;
@@ -14350,14 +14390,14 @@ L26:
   locals.t0 = _sh_ljs_is_object(locals.t0) ? locals.t0 : locals.t1;
   _sh_throw(shr, locals.t0);
 }
-// InternalBytecode.js:4456:12
+// InternalBytecode.js:4464:12
 static SHLegacyValue _100_filter_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -14368,15 +14408,15 @@ static SHLegacyValue _100_filter_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 708);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 709);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[20] /*filter*/, get_read_prop_cache(shUnit) + 710);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 710);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 711);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[20] /*filter*/, get_read_prop_cache(shUnit) + 712);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 102);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4489:29
+// InternalBytecode.js:4497:29
 static SHLegacyValue _101_find(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -14393,7 +14433,7 @@ static SHLegacyValue _101_find(SHRuntime *shr) {
     SHLegacyValue t10;
     SHLegacyValue t11;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =12;
   SHUnit *shUnit = shr->units[unit_index];
@@ -14438,8 +14478,8 @@ L1:
 L2:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 711);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 712, &shUnit->object_literal_class_cache[150]);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 713);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 714, &shUnit->object_literal_class_cache[151]);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[6] = locals.t6;
   frame[5] = locals.t6;
@@ -14466,9 +14506,9 @@ L4:
   locals.t5 = _sh_ljs_load_from_env(locals.t1, 59);
   locals.t7 = _sh_ljs_load_from_env(locals.t1, 58);
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 713);
-  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 714, &shUnit->object_literal_class_cache[151]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[426] /*`predicate` must be ...*/);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 715);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 716, &shUnit->object_literal_class_cache[152]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[427] /*`predicate` must be ...*/);
   frame[6] = locals.t11;
   frame[5] = locals.t11;
   frame[4] = locals.t10;
@@ -14502,7 +14542,7 @@ L6:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t3;
   locals.t5 = _sh_ljs_call(shr, frame, 1);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 715);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 717);
   if(_sh_ljs_to_boolean(locals.t2)) goto L17;
   goto L7;
 
@@ -14555,7 +14595,7 @@ L12:
   ;
   locals.t10 = _sh_ljs_load_from_env(locals.t1, 32);
   locals.t2 = locals.t9;
-  locals.t10 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t10, 128));
+  locals.t10 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t10, 128));
   if(_sh_ljs_get_bool(locals.t10)) goto L14;
   goto L13;
 
@@ -14604,9 +14644,9 @@ L17:
 L18:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 716);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 717, &shUnit->object_literal_class_cache[149]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[429] /*`find` is not a cons...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 718);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 719, &shUnit->object_literal_class_cache[150]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[430] /*`find` is not a cons...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -14630,14 +14670,14 @@ L_catch:
       goto L10;
   }
 }
-// InternalBytecode.js:4543:10
+// InternalBytecode.js:4551:10
 static SHLegacyValue _102_find_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -14648,15 +14688,15 @@ static SHLegacyValue _102_find_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 718);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 719);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[21] /*find*/, get_read_prop_cache(shUnit) + 720);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 720);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 721);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[21] /*find*/, get_read_prop_cache(shUnit) + 722);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 103);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4576:32
+// InternalBytecode.js:4584:32
 static SHLegacyValue _103_flatMap(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -14674,7 +14714,7 @@ static SHLegacyValue _103_flatMap(SHRuntime *shr) {
     SHLegacyValue t11;
     SHLegacyValue t12;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =13;
   SHUnit *shUnit = shr->units[unit_index];
@@ -14710,7 +14750,7 @@ L0:
 L1:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 29);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -14729,13 +14769,13 @@ L3:
 
 L4:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L6;
   goto L5;
 
 L5:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 258));
   goto L6;
 L6:
   ;
@@ -14751,8 +14791,8 @@ L7:
 L8:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 721);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 722, &shUnit->object_literal_class_cache[153]);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 723);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 724, &shUnit->object_literal_class_cache[154]);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[7] = locals.t6;
   frame[6] = locals.t6;
@@ -14779,14 +14819,14 @@ L10:
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t6 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 723);
-  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 724, &shUnit->object_literal_class_cache[154]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[430] /*`mapper` must be a f...*/);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 725);
+  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 726, &shUnit->object_literal_class_cache[155]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[431] /*`mapper` must be a f...*/);
   frame[7] = locals.t8;
   frame[6] = locals.t8;
   frame[5] = locals.t7;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L11;
 
@@ -14798,8 +14838,8 @@ L11:
 L12:
   ;
   locals.t8 = _sh_ljs_load_from_env(locals.t0, 56);
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 725, &shUnit->object_literal_class_cache[155]);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 727, &shUnit->object_literal_class_cache[156]);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L13;
 
@@ -14818,7 +14858,7 @@ L14:
 
 L15:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 726);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 728);
   locals.t7 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t1, 51);
   np1 = _sh_ljs_instance_of_rjs(shr, &locals.t7, &locals.t9);
   if(_sh_ljs_get_bool(np1)) goto L17;
@@ -14826,7 +14866,7 @@ L15:
 
 L16:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 727);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 729);
   locals.t8 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t1, 53);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[7] = _sh_ljs_undefined();
@@ -14839,14 +14879,14 @@ L16:
 L17:
   ;
   locals.t11 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 728);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 730);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t11;
   frame[4] = locals.t7;
   locals.t8 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 729);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 731);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t11;
@@ -14863,14 +14903,14 @@ L18:
 L19:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 730);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 732);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t9;
   frame[4] = locals.t6;
   locals.t7 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 731);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 733);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t9;
@@ -14892,7 +14932,7 @@ L20:
 L21:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 84);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L23;
   goto L22;
 
@@ -14904,7 +14944,7 @@ L22:
 L23:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 79);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L25;
   goto L24;
 
@@ -14915,7 +14955,7 @@ L24:
 
 L25:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 732);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 734);
   locals.t1 = _sh_ljs_new_object_with_buffer(shr, shUnit, 39, 6);
   _sh_prstore(shr, &locals.t1, 0, &locals.t4);
   _sh_prstore(shr, &locals.t1, 1, &locals.t3);
@@ -14932,14 +14972,14 @@ L25:
   locals.t6 = _sh_ljs_create_closure(shr, &locals.t2, _216_closure_2_, &s_function_info_table[216], shUnit);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t6, 7);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 733);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 735);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[396] /*[[Sentinel]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
   frame[4] = locals.t6;
   frame[2] = locals.t7;
   locals.t2 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 734);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 736);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[397] /*[[CloseIfAbrupt]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
@@ -14954,7 +14994,7 @@ L25:
   frame[5] = _sh_ljs_undefined();
   frame[4] = locals.t6;
   locals.t0 = _sh_ljs_call(shr, frame, 4);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 735);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 737);
   locals.t2 = _sh_ljs_new_array(shr, 1);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t2, &locals.t1, 0);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[227] /*[[UnderlyingIterator...*/);
@@ -14969,9 +15009,9 @@ L25:
 L26:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 736);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 737, &shUnit->object_literal_class_cache[152]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[431] /*`flatMap` is not a c...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 738);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 739, &shUnit->object_literal_class_cache[153]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[432] /*`flatMap` is not a c...*/);
   frame[7] = locals.t2;
   frame[6] = locals.t2;
   frame[5] = locals.t1;
@@ -14979,14 +15019,14 @@ L26:
   locals.t0 = _sh_ljs_is_object(locals.t0) ? locals.t0 : locals.t1;
   _sh_throw(shr, locals.t0);
 }
-// InternalBytecode.js:4684:13
+// InternalBytecode.js:4692:13
 static SHLegacyValue _104_flatMap_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -14997,15 +15037,15 @@ static SHLegacyValue _104_flatMap_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 738);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 739);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[22] /*flatMap*/, get_read_prop_cache(shUnit) + 740);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 740);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 741);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[22] /*flatMap*/, get_read_prop_cache(shUnit) + 742);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 104);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4717:32
+// InternalBytecode.js:4725:32
 static SHLegacyValue _105_forEach_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -15021,7 +15061,7 @@ static SHLegacyValue _105_forEach_1_(SHRuntime *shr) {
     SHLegacyValue t9;
     SHLegacyValue t10;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =11;
   SHUnit *shUnit = shr->units[unit_index];
@@ -15063,8 +15103,8 @@ L1:
 L2:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 741);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 742, &shUnit->object_literal_class_cache[157]);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 743);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 744, &shUnit->object_literal_class_cache[158]);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[6] = locals.t6;
   frame[5] = locals.t6;
@@ -15091,9 +15131,9 @@ L4:
   locals.t4 = _sh_ljs_load_from_env(locals.t2, 59);
   locals.t8 = _sh_ljs_load_from_env(locals.t2, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t10 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 743);
-  locals.t9 = _sh_ljs_create_this(shr, &locals.t10, &locals.t10, get_read_prop_cache(shUnit) + 744, &shUnit->object_literal_class_cache[158]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[432] /*`fn` must be a funct...*/);
+  locals.t10 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 745);
+  locals.t9 = _sh_ljs_create_this(shr, &locals.t10, &locals.t10, get_read_prop_cache(shUnit) + 746, &shUnit->object_literal_class_cache[159]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[433] /*`fn` must be a funct...*/);
   frame[6] = locals.t10;
   frame[5] = locals.t10;
   frame[4] = locals.t9;
@@ -15127,7 +15167,7 @@ L6:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t4;
   locals.t9 = _sh_ljs_call(shr, frame, 1);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 745);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 747);
   if(_sh_ljs_to_boolean(locals.t7)) goto L14;
   goto L7;
 
@@ -15197,9 +15237,9 @@ L14:
 L15:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 746);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 747, &shUnit->object_literal_class_cache[156]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[433] /*`forEach` is not a c...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 748);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 749, &shUnit->object_literal_class_cache[157]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[434] /*`forEach` is not a c...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -15223,14 +15263,14 @@ L_catch:
       goto L12;
   }
 }
-// InternalBytecode.js:4763:13
+// InternalBytecode.js:4771:13
 static SHLegacyValue _106_forEach_2_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -15241,15 +15281,15 @@ static SHLegacyValue _106_forEach_2_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 748);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 749);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[23] /*forEach*/, get_read_prop_cache(shUnit) + 750);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 750);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 751);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[23] /*forEach*/, get_read_prop_cache(shUnit) + 752);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 105);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4796:28
+// InternalBytecode.js:4804:28
 static SHLegacyValue _107_map(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -15267,7 +15307,7 @@ static SHLegacyValue _107_map(SHRuntime *shr) {
     SHLegacyValue t11;
     SHLegacyValue t12;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =13;
   SHUnit *shUnit = shr->units[unit_index];
@@ -15303,7 +15343,7 @@ L0:
 L1:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 29);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -15322,13 +15362,13 @@ L3:
 
 L4:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L6;
   goto L5;
 
 L5:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 258));
   goto L6;
 L6:
   ;
@@ -15344,8 +15384,8 @@ L7:
 L8:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 751);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 752, &shUnit->object_literal_class_cache[160]);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 753);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 754, &shUnit->object_literal_class_cache[161]);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[7] = locals.t6;
   frame[6] = locals.t6;
@@ -15372,14 +15412,14 @@ L10:
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t6 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 753);
-  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 754, &shUnit->object_literal_class_cache[161]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[430] /*`mapper` must be a f...*/);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 755);
+  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 756, &shUnit->object_literal_class_cache[162]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[431] /*`mapper` must be a f...*/);
   frame[7] = locals.t8;
   frame[6] = locals.t8;
   frame[5] = locals.t7;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L11;
 
@@ -15391,8 +15431,8 @@ L11:
 L12:
   ;
   locals.t8 = _sh_ljs_load_from_env(locals.t0, 56);
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 755, &shUnit->object_literal_class_cache[162]);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 757, &shUnit->object_literal_class_cache[163]);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L13;
 
@@ -15411,7 +15451,7 @@ L14:
 
 L15:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 756);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 758);
   locals.t7 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t1, 54);
   np1 = _sh_ljs_instance_of_rjs(shr, &locals.t7, &locals.t9);
   if(_sh_ljs_get_bool(np1)) goto L17;
@@ -15419,7 +15459,7 @@ L15:
 
 L16:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 757);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 759);
   locals.t8 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t1, 55);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[7] = _sh_ljs_undefined();
@@ -15432,14 +15472,14 @@ L16:
 L17:
   ;
   locals.t11 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 758);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 760);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t11;
   frame[4] = locals.t7;
   locals.t8 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 759);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 761);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t11;
@@ -15456,14 +15496,14 @@ L18:
 L19:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 760);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 762);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t9;
   frame[4] = locals.t6;
   locals.t7 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 761);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 763);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t9;
@@ -15485,7 +15525,7 @@ L20:
 L21:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 84);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L23;
   goto L22;
 
@@ -15497,7 +15537,7 @@ L22:
 L23:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 79);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L25;
   goto L24;
 
@@ -15508,7 +15548,7 @@ L24:
 
 L25:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 762);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 764);
   locals.t1 = _sh_ljs_new_object_with_buffer(shr, shUnit, 39, 6);
   _sh_prstore(shr, &locals.t1, 0, &locals.t4);
   _sh_prstore(shr, &locals.t1, 1, &locals.t3);
@@ -15521,14 +15561,14 @@ L25:
   _sh_ljs_store_to_env(shr, locals.t2,np1, 4);
   locals.t6 = _sh_ljs_create_closure(shr, &locals.t2, _218_closure_3_, &s_function_info_table[218], shUnit);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 763);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 765);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[396] /*[[Sentinel]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
   frame[4] = locals.t6;
   frame[2] = locals.t7;
   locals.t2 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 764);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 766);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[397] /*[[CloseIfAbrupt]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
@@ -15543,7 +15583,7 @@ L25:
   frame[5] = _sh_ljs_undefined();
   frame[4] = locals.t6;
   locals.t0 = _sh_ljs_call(shr, frame, 4);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 765);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 767);
   locals.t2 = _sh_ljs_new_array(shr, 1);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t2, &locals.t1, 0);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[227] /*[[UnderlyingIterator...*/);
@@ -15558,9 +15598,9 @@ L25:
 L26:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 766);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 767, &shUnit->object_literal_class_cache[159]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[434] /*`map` is not a const...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 768);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 769, &shUnit->object_literal_class_cache[160]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[435] /*`map` is not a const...*/);
   frame[7] = locals.t2;
   frame[6] = locals.t2;
   frame[5] = locals.t1;
@@ -15568,14 +15608,14 @@ L26:
   locals.t0 = _sh_ljs_is_object(locals.t0) ? locals.t0 : locals.t1;
   _sh_throw(shr, locals.t0);
 }
-// InternalBytecode.js:4863:9
+// InternalBytecode.js:4871:9
 static SHLegacyValue _108_map_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -15586,15 +15626,15 @@ static SHLegacyValue _108_map_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 768);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 769);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[24] /*map*/, get_read_prop_cache(shUnit) + 770);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 770);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 771);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[24] /*map*/, get_read_prop_cache(shUnit) + 772);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 106);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4896:31
+// InternalBytecode.js:4904:31
 static SHLegacyValue _109_reduce(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -15612,7 +15652,7 @@ static SHLegacyValue _109_reduce(SHRuntime *shr) {
     SHLegacyValue t11;
     SHLegacyValue t12;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =13;
   SHUnit *shUnit = shr->units[unit_index];
@@ -15660,8 +15700,8 @@ L1:
 L2:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 771);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 772, &shUnit->object_literal_class_cache[164]);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 773);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 774, &shUnit->object_literal_class_cache[165]);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[6] = locals.t8;
   frame[5] = locals.t8;
@@ -15688,9 +15728,9 @@ L4:
   locals.t8 = _sh_ljs_load_from_env(locals.t5, 59);
   locals.t10 = _sh_ljs_load_from_env(locals.t5, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t12 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 773);
-  locals.t11 = _sh_ljs_create_this(shr, &locals.t12, &locals.t12, get_read_prop_cache(shUnit) + 774, &shUnit->object_literal_class_cache[165]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[435] /*`reducer` must be a ...*/);
+  locals.t12 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 775);
+  locals.t11 = _sh_ljs_create_this(shr, &locals.t12, &locals.t12, get_read_prop_cache(shUnit) + 776, &shUnit->object_literal_class_cache[166]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[436] /*`reducer` must be a ...*/);
   frame[6] = locals.t12;
   frame[5] = locals.t12;
   frame[4] = locals.t11;
@@ -15733,7 +15773,7 @@ L7:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t2;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 775);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 777);
   locals.t1 = _sh_ljs_double(1);
   if(_sh_ljs_to_boolean(locals.t7)) goto L14;
   goto L8;
@@ -15746,7 +15786,7 @@ L8:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t2;
   locals.t9 = _sh_ljs_call(shr, frame, 1);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 776);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 778);
   if(_sh_ljs_to_boolean(locals.t7)) goto L13;
   goto L9;
 
@@ -15802,9 +15842,9 @@ L13:
 L14:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 777);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 778, &shUnit->object_literal_class_cache[166]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[436] /*Reduce of empty iter...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 779);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 780, &shUnit->object_literal_class_cache[167]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[437] /*Reduce of empty iter...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -15815,9 +15855,9 @@ L14:
 L15:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 779);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 780, &shUnit->object_literal_class_cache[163]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[437] /*`reduce` is not a co...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 781);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 782, &shUnit->object_literal_class_cache[164]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[438] /*`reduce` is not a co...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -15839,14 +15879,14 @@ L_catch:
       goto L11;
   }
 }
-// InternalBytecode.js:4953:12
+// InternalBytecode.js:4961:12
 static SHLegacyValue _110_reduce_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -15857,15 +15897,15 @@ static SHLegacyValue _110_reduce_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 781);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 782);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[25] /*reduce*/, get_read_prop_cache(shUnit) + 783);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 783);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 784);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[25] /*reduce*/, get_read_prop_cache(shUnit) + 785);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 107);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4986:29
+// InternalBytecode.js:4994:29
 static SHLegacyValue _111_some(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -15882,7 +15922,7 @@ static SHLegacyValue _111_some(SHRuntime *shr) {
     SHLegacyValue t10;
     SHLegacyValue t11;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =12;
   SHUnit *shUnit = shr->units[unit_index];
@@ -15927,8 +15967,8 @@ L1:
 L2:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 784);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 785, &shUnit->object_literal_class_cache[168]);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 786);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 787, &shUnit->object_literal_class_cache[169]);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[6] = locals.t6;
   frame[5] = locals.t6;
@@ -15955,9 +15995,9 @@ L4:
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 786);
-  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 787, &shUnit->object_literal_class_cache[169]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[426] /*`predicate` must be ...*/);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 788);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 789, &shUnit->object_literal_class_cache[170]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[427] /*`predicate` must be ...*/);
   frame[6] = locals.t11;
   frame[5] = locals.t11;
   frame[4] = locals.t10;
@@ -15991,7 +16031,7 @@ L6:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t2;
   locals.t10 = _sh_ljs_call(shr, frame, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 788);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 790);
   if(_sh_ljs_to_boolean(locals.t1)) goto L17;
   goto L7;
 
@@ -16044,7 +16084,7 @@ L12:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 32);
   locals.t1 = locals.t8;
-  locals.t9 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t9, 128));
+  locals.t9 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t9, 128));
   if(_sh_ljs_get_bool(locals.t9)) goto L14;
   goto L13;
 
@@ -16094,9 +16134,9 @@ L17:
 L18:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 789);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 790, &shUnit->object_literal_class_cache[167]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[438] /*`some` is not a cons...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 791);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 792, &shUnit->object_literal_class_cache[168]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[439] /*`some` is not a cons...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -16120,14 +16160,14 @@ L_catch:
       goto L10;
   }
 }
-// InternalBytecode.js:5039:10
+// InternalBytecode.js:5047:10
 static SHLegacyValue _112_some_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16138,15 +16178,15 @@ static SHLegacyValue _112_some_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 791);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 792);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[26] /*some*/, get_read_prop_cache(shUnit) + 793);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 793);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 794);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[26] /*some*/, get_read_prop_cache(shUnit) + 795);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 108);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:5072:29
+// InternalBytecode.js:5080:29
 static SHLegacyValue _113_take(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -16163,7 +16203,7 @@ static SHLegacyValue _113_take(SHRuntime *shr) {
     SHLegacyValue t10;
     SHLegacyValue t11;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =12;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16191,7 +16231,7 @@ L0:
   locals.t1 = _sh_ljs_undefined();
   locals.t0 = frame[-6];
   locals.t0 = _sh_ljs_bool(locals.t0.raw != locals.t5.raw);
-  if(_sh_ljs_get_bool(locals.t0)) goto L11;
+  if(_sh_ljs_get_bool(locals.t0)) goto L14;
   goto L1;
 
 L1:
@@ -16209,8 +16249,8 @@ L1:
 L2:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 794);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t7, &locals.t7, get_read_prop_cache(shUnit) + 795, &shUnit->object_literal_class_cache[171]);
+  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 796);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t7, &locals.t7, get_read_prop_cache(shUnit) + 797, &shUnit->object_literal_class_cache[172]);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[7] = locals.t7;
   frame[6] = locals.t7;
@@ -16268,8 +16308,8 @@ L7:
   locals.t7 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 796);
-  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 797, &shUnit->object_literal_class_cache[172]);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 798);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 799, &shUnit->object_literal_class_cache[173]);
   frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[423] /*`limit` must be a no...*/);
   frame[7] = locals.t11;
   frame[6] = locals.t11;
@@ -16288,23 +16328,64 @@ L7:
   goto L8;
 L8:
   ;
+  frame[6] = _sh_ljs_load_from_env(locals.t0, 71);
+  frame[4] = locals.t1;
+  frame[7] = _sh_ljs_undefined();
+  frame[5] = _sh_ljs_undefined();
+  locals.t3 = _sh_ljs_call(shr, frame, 1);
+  if(_sh_ljs_to_boolean(locals.t3)) goto L9;
+  goto L11;
+
+L9:
+  ;
+  locals.t7 = locals.t1;
+  locals.t3 = _sh_ljs_load_from_env(locals.t0, 86);
+  locals.t3 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t7, &locals.t3));
+  if(_sh_ljs_get_bool(locals.t3)) goto L10;
+  goto L11;
+
+L10:
+  ;
+  locals.t7 = _sh_ljs_load_from_env(locals.t0, 59);
+  locals.t9 = _sh_ljs_load_from_env(locals.t0, 58);
+  locals.t3 = _sh_ljs_get_global_object(shr);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 800);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 801, &shUnit->object_literal_class_cache[174]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[424] /*`limit` must be <= 2...*/);
+  frame[7] = locals.t11;
+  frame[6] = locals.t11;
+  frame[5] = locals.t10;
+  locals.t3 = _sh_ljs_call(shr, frame, 1);
+  frame[4] = _sh_ljs_is_object(locals.t3) ? locals.t3 : locals.t10;
+  frame[7] = _sh_ljs_undefined();
+  frame[6] = locals.t9;
+  frame[5] = _sh_ljs_double(0);
+  frame[3] = _sh_ljs_call(shr, frame, 1);
+  frame[7] = _sh_ljs_undefined();
+  frame[6] = locals.t7;
+  frame[5] = _sh_ljs_double(0);
+  frame[4] = locals.t8;
+  locals.t3 = _sh_ljs_call(shr, frame, 2);
+  goto L11;
+L11:
+  ;
   frame[6] = _sh_ljs_load_from_env(locals.t0, 69);
   frame[4] = locals.t1;
   frame[7] = _sh_ljs_undefined();
   frame[5] = _sh_ljs_double(0);
   locals.t3 = _sh_ljs_call(shr, frame, 1);
   locals.t1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &locals.t3, &locals.t4));
-  if(_sh_ljs_get_bool(locals.t1)) goto L9;
-  goto L10;
+  if(_sh_ljs_get_bool(locals.t1)) goto L12;
+  goto L13;
 
-L9:
+L12:
   ;
   locals.t7 = _sh_ljs_load_from_env(locals.t0, 59);
   locals.t9 = _sh_ljs_load_from_env(locals.t0, 58);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 798);
-  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 799, &shUnit->object_literal_class_cache[173]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[424] /*`limit` must be a >=...*/);
+  locals.t11 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 802);
+  locals.t10 = _sh_ljs_create_this(shr, &locals.t11, &locals.t11, get_read_prop_cache(shUnit) + 803, &shUnit->object_literal_class_cache[175]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[425] /*`limit` must be a >=...*/);
   frame[7] = locals.t11;
   frame[6] = locals.t11;
   frame[5] = locals.t10;
@@ -16319,8 +16400,8 @@ L9:
   frame[5] = _sh_ljs_double(0);
   frame[4] = locals.t8;
   locals.t1 = _sh_ljs_call(shr, frame, 2);
-  goto L10;
-L10:
+  goto L13;
+L13:
   ;
   frame[6] = _sh_ljs_load_from_env(locals.t0, 84);
   frame[7] = _sh_ljs_undefined();
@@ -16333,14 +16414,14 @@ L10:
   _sh_ljs_store_to_env(shr, locals.t2,locals.t3, 2);
   locals.t7 = _sh_ljs_create_closure(shr, &locals.t2, _220_closure_4_, &s_function_info_table[220], shUnit);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 800);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 804);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[396] /*[[Sentinel]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t4;
   frame[4] = locals.t7;
   frame[2] = locals.t8;
   locals.t3 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 801);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 805);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[397] /*[[CloseIfAbrupt]]*/);
   frame[2] = _sh_ljs_create_closure(shr, &locals.t2, _219_closeIfAbrupt_4_, &s_function_info_table[219], shUnit);
   frame[7] = _sh_ljs_undefined();
@@ -16355,7 +16436,7 @@ L10:
   frame[5] = _sh_ljs_undefined();
   frame[4] = locals.t7;
   locals.t0 = _sh_ljs_call(shr, frame, 4);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 802);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 806);
   locals.t2 = _sh_ljs_new_array(shr, 1);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t2, &locals.t1, 0);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[227] /*[[UnderlyingIterator...*/);
@@ -16368,12 +16449,12 @@ L10:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 
-L11:
+L14:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 803);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 804, &shUnit->object_literal_class_cache[170]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[439] /*`take` is not a cons...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 807);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 808, &shUnit->object_literal_class_cache[171]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[440] /*`take` is not a cons...*/);
   frame[7] = locals.t2;
   frame[6] = locals.t2;
   frame[5] = locals.t1;
@@ -16395,14 +16476,14 @@ L_catch:
       goto L5;
   }
 }
-// InternalBytecode.js:5155:10
+// InternalBytecode.js:5171:10
 static SHLegacyValue _114_take_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16413,15 +16494,15 @@ static SHLegacyValue _114_take_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 805);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 806);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[27] /*take*/, get_read_prop_cache(shUnit) + 807);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 809);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 810);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[27] /*take*/, get_read_prop_cache(shUnit) + 811);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 109);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:5188:32
+// InternalBytecode.js:5204:32
 static SHLegacyValue _115_toArray(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -16431,7 +16512,7 @@ static SHLegacyValue _115_toArray(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16456,7 +16537,7 @@ L0:
 L1:
   ;
   locals.t2 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t2, 29);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L2;
 
@@ -16475,13 +16556,13 @@ L3:
 
 L4:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np2)) goto L6;
   goto L5;
 
 L5:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 258));
   goto L6;
 L6:
   ;
@@ -16497,8 +16578,8 @@ L7:
 L8:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 808);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 809, &shUnit->object_literal_class_cache[175]);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 812);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 813, &shUnit->object_literal_class_cache[177]);
   frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[422] /*`this` value must be...*/);
   frame[4] = locals.t4;
   frame[3] = locals.t4;
@@ -16510,7 +16591,7 @@ L8:
 L9:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t2, 84);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L11;
   goto L10;
 
@@ -16522,7 +16603,7 @@ L10:
 L11:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t2, 79);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L13;
   goto L12;
 
@@ -16533,7 +16614,7 @@ L12:
 
 L13:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 810);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 814);
   locals.t1 = _sh_ljs_new_object_with_buffer(shr, shUnit, 39, 6);
   _sh_prstore(shr, &locals.t1, 0, &locals.t3);
   _sh_prstore(shr, &locals.t1, 1, &locals.t0);
@@ -16546,13 +16627,13 @@ L14:
   frame[2] = _sh_ljs_double(0);
   frame[1] = locals.t1;
   locals.t4 = _sh_ljs_call(shr, frame, 1);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 811);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 815);
   if(_sh_ljs_to_boolean(locals.t3)) goto L16;
   goto L15;
 
 L15:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 812);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 816);
   _sh_ljs_put_by_val_strict_rjs(shr,&locals.t0, &locals.t3, &locals.t4);
   goto L14;
 L16:
@@ -16563,9 +16644,9 @@ L16:
 L17:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 813);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 814, &shUnit->object_literal_class_cache[174]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[440] /*`toArray` is not a c...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 817);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 818, &shUnit->object_literal_class_cache[176]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[441] /*`toArray` is not a c...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -16573,14 +16654,14 @@ L17:
   locals.t0 = _sh_ljs_is_object(locals.t0) ? locals.t0 : locals.t1;
   _sh_throw(shr, locals.t0);
 }
-// InternalBytecode.js:5216:13
+// InternalBytecode.js:5232:13
 static SHLegacyValue _116_toArray_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16591,15 +16672,15 @@ static SHLegacyValue _116_toArray_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 815);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 816);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[28] /*toArray*/, get_read_prop_cache(shUnit) + 817);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 819);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 820);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[28] /*toArray*/, get_read_prop_cache(shUnit) + 821);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 110);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:5251:9
+// InternalBytecode.js:5267:9
 static SHLegacyValue _117_next_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -16609,7 +16690,7 @@ static SHLegacyValue _117_next_1_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16624,30 +16705,30 @@ L0:
   ;
   locals.t4 = frame[-8];
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t3 = _sh_ljs_load_from_env(locals.t1, 55);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[8] /*assert*/, get_read_prop_cache(shUnit) + 818);
-  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[441] /*[[Iterated]]*/);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[8] /*assert*/, get_read_prop_cache(shUnit) + 822);
+  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[442] /*[[Iterated]]*/);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
   frame[2] = locals.t4;
   frame[1] = locals.t2;
   locals.t0 = _sh_ljs_call(shr, frame, 2);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 819);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 823);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
   frame[2] = locals.t4;
   frame[1] = locals.t2;
   locals.t0 = _sh_ljs_call(shr, frame, 2);
   frame[4] = _sh_ljs_load_from_env(locals.t1, 82);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[218] /*[[NextMethod]]*/, get_read_prop_cache(shUnit) + 820);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 821);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[218] /*[[NextMethod]]*/, get_read_prop_cache(shUnit) + 824);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 825);
   frame[5] = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
   locals.t0 = _sh_ljs_call(shr, frame, 2);
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
-// InternalBytecode.js:5261:13
+// InternalBytecode.js:5277:13
 static SHLegacyValue _118_return_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -16658,7 +16739,7 @@ static SHLegacyValue _118_return_1_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16677,23 +16758,23 @@ L0:
   ;
   locals.t4 = frame[-8];
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t3 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[8] /*assert*/, get_read_prop_cache(shUnit) + 822);
-  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[441] /*[[Iterated]]*/);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[8] /*assert*/, get_read_prop_cache(shUnit) + 826);
+  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[442] /*[[Iterated]]*/);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
   frame[2] = locals.t4;
   frame[1] = locals.t2;
   locals.t1 = _sh_ljs_call(shr, frame, 2);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 823);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 827);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
   frame[2] = locals.t4;
   frame[1] = locals.t2;
   locals.t1 = _sh_ljs_call(shr, frame, 2);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 824);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 828);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 29);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L2;
   goto L1;
 
@@ -16711,13 +16792,13 @@ L2:
 
 L3:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np2)) goto L5;
   goto L4;
 
 L4:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 258));
   goto L5;
 L5:
   ;
@@ -16733,8 +16814,8 @@ L6:
 L7:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 825);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 826, &shUnit->object_literal_class_cache[176]);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 829);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 830, &shUnit->object_literal_class_cache[178]);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[416] /*iterator must be an ...*/);
   frame[5] = locals.t4;
   frame[4] = locals.t4;
@@ -16746,7 +16827,7 @@ L7:
 L8:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 81);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L10;
   goto L9;
 
@@ -16758,7 +16839,7 @@ L9:
 L10:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 80);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L11;
 
@@ -16769,9 +16850,8 @@ L11:
 
 L12:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 827);
-  np1 = _sh_ljs_null();
-  np1 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t4, &np1));
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 831);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 257));
   locals.t2 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(np1)) goto L15;
   goto L13;
@@ -16790,10 +16870,10 @@ L13:
 L14:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 828);
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[442] /*return is not a func...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 832);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[443] /*return is not a func...*/);
   frame[2] = _sh_ljs_add_rjs_inline(shr, &locals.t1, &locals.t4);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 829, &shUnit->object_literal_class_cache[177]);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 833, &shUnit->object_literal_class_cache[179]);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -16804,7 +16884,7 @@ L14:
 L15:
   ;
   // PhiInst
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 1));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 1));
   if(_sh_ljs_get_bool(np1)) goto L17;
   goto L16;
 
@@ -16822,7 +16902,7 @@ L16:
 L17:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 52);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L19;
   goto L18;
 
@@ -16837,7 +16917,7 @@ L19:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
-// InternalBytecode.js:5282:20
+// InternalBytecode.js:5298:20
 static SHLegacyValue _119_from(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -16849,7 +16929,7 @@ static SHLegacyValue _119_from(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -16886,9 +16966,9 @@ L1:
   locals.t0 = _sh_ljs_call(shr, frame, 2);
   locals.t5 = _sh_ljs_load_from_env(locals.t2, 95);
   locals.t4 = _sh_ljs_get_global_object(shr);
-  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 830);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 831);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 834);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 835);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -16911,7 +16991,7 @@ L3:
 L4:
   ;
   locals.t5 = _sh_ljs_load_from_env(locals.t2, 29);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np2)) goto L6;
   goto L5;
 
@@ -16929,13 +17009,13 @@ L6:
 
 L7:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np5)) goto L9;
   goto L8;
 
 L8:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 258));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 258));
   goto L9;
 L9:
   ;
@@ -16952,7 +17032,7 @@ L10:
 L11:
   ;
   locals.t5 = _sh_ljs_load_from_env(locals.t2, 79);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np3)) goto L13;
   goto L12;
 
@@ -16963,7 +17043,7 @@ L12:
 
 L13:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 832);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 836);
   if(_sh_ljs_get_bool(np2)) goto L15;
   goto L14;
 
@@ -16981,13 +17061,13 @@ L15:
 
 L16:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np3)) goto L18;
   goto L17;
 
 L17:
   ;
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 258));
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 258));
   goto L18;
 L18:
   ;
@@ -17002,9 +17082,9 @@ L19:
 
 L20:
   ;
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 833);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 834, &shUnit->object_literal_class_cache[179]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[443] /*OrdinaryHasInstance ...*/);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 837);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 838, &shUnit->object_literal_class_cache[181]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[444] /*OrdinaryHasInstance ...*/);
   frame[6] = locals.t6;
   frame[5] = locals.t6;
   frame[4] = locals.t5;
@@ -17030,8 +17110,8 @@ L23:
   frame[4] = _sh_ljs_undefined();
   locals.t1 = _sh_ljs_call(shr, frame, 1);
   locals.t4 = _sh_ljs_load_from_env(locals.t2, 55);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 835);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[441] /*[[Iterated]]*/);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 839);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[442] /*[[Iterated]]*/);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   frame[3] = locals.t1;
@@ -17042,16 +17122,16 @@ L23:
 
 L24:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 836);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[217] /*[[Iterator]]*/, get_read_prop_cache(shUnit) + 840);
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 
 L25:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 837);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 838, &shUnit->object_literal_class_cache[178]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[444] /*`Iterator.from` is n...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 841);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 842, &shUnit->object_literal_class_cache[180]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[445] /*`Iterator.from` is n...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -17059,14 +17139,14 @@ L25:
   locals.t0 = _sh_ljs_is_object(locals.t0) ? locals.t0 : locals.t1;
   _sh_throw(shr, locals.t0);
 }
-// InternalBytecode.js:5306:10
+// InternalBytecode.js:5322:10
 static SHLegacyValue _120_from_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -17077,14 +17157,14 @@ static SHLegacyValue _120_from_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 839);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[29] /*from*/, get_read_prop_cache(shUnit) + 840);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 843);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[29] /*from*/, get_read_prop_cache(shUnit) + 844);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 112);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:5351:10
+// InternalBytecode.js:5369:12
 static SHLegacyValue _121_sumPrecise(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -17119,7 +17199,7 @@ static SHLegacyValue _121_sumPrecise(SHRuntime *shr) {
     SHLegacyValue t28;
     SHLegacyValue t29;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =30;
   SHUnit *shUnit = shr->units[unit_index];
@@ -17153,6 +17233,8 @@ static SHLegacyValue _121_sumPrecise(SHRuntime *shr) {
   locals.t27 = _sh_ljs_undefined();
   locals.t28 = _sh_ljs_undefined();
   locals.t29 = _sh_ljs_undefined();
+  if (!_sh_ljs_is_undefined(frame[-6]))
+    _sh_throw_type_error_ascii(shr, "Function is not a constructor");
 
   SHJmpBuf jmpBuf;
   volatile uint32_t tryState = 0;
@@ -17178,10 +17260,10 @@ L0:
 L1:
   ;
   locals.t10 = _sh_ljs_get_global_object(shr);
-  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 841);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 842);
+  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 845);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 846);
   locals.t3 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t3);
-  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 383));
+  locals.t3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(locals.t3)) goto L88;
   goto L2;
 
@@ -17242,14 +17324,14 @@ L7:
 L8:
   ;
   locals.t22 = locals.t15;
-  locals.t22 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t22, 479));
+  locals.t22 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t22, 32));
   if(_sh_ljs_get_bool(locals.t22)) goto L12;
   goto L9;
 
 L9:
   ;
-  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[181] /*Number*/, get_read_prop_cache(shUnit) + 843);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[312] /*isFinite*/, get_read_prop_cache(shUnit) + 844);
+  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[181] /*Number*/, get_read_prop_cache(shUnit) + 847);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[312] /*isFinite*/, get_read_prop_cache(shUnit) + 848);
   frame[2] = locals.t15;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t24;
@@ -17259,8 +17341,8 @@ L9:
 
 L10:
   ;
-  locals.t25 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 845);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t25,get_symbols(shUnit)[445] /*is*/, get_read_prop_cache(shUnit) + 846);
+  locals.t25 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 849);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t25,get_symbols(shUnit)[446] /*is*/, get_read_prop_cache(shUnit) + 850);
   frame[2] = locals.t15;
   frame[1] = locals.t1;
   frame[5] = _sh_ljs_undefined();
@@ -17275,9 +17357,9 @@ L11:
   goto L41;
 L12:
   ;
-  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 847);
-  locals.t23 = _sh_ljs_create_this(shr, &locals.t24, &locals.t24, get_read_prop_cache(shUnit) + 848, &shUnit->object_literal_class_cache[184]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[446] /*Math.sumPrecise expe...*/);
+  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 851);
+  locals.t23 = _sh_ljs_create_this(shr, &locals.t24, &locals.t24, get_read_prop_cache(shUnit) + 852, &shUnit->object_literal_class_cache[186]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[447] /*Math.sumPrecise expe...*/);
   frame[5] = locals.t24;
   frame[4] = locals.t24;
   frame[3] = locals.t23;
@@ -17290,7 +17372,7 @@ L13:
   locals.t21 = _sh_ljs_undefined();
   locals.t20 = _sh_ljs_undefined();
   locals.t22 = locals.t15;
-  locals.t22 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t22, 479));
+  locals.t22 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t22, 32));
   if(_sh_ljs_get_bool(locals.t22)) goto L35;
   goto L14;
 
@@ -17298,8 +17380,8 @@ L14:
   ;
   locals.t24 = locals.t15;
   locals.t21 = locals.t24;
-  locals.t23 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[181] /*Number*/, get_read_prop_cache(shUnit) + 849);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t23,get_symbols(shUnit)[312] /*isFinite*/, get_read_prop_cache(shUnit) + 850);
+  locals.t23 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[181] /*Number*/, get_read_prop_cache(shUnit) + 853);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t23,get_symbols(shUnit)[312] /*isFinite*/, get_read_prop_cache(shUnit) + 854);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t23;
   frame[2] = locals.t24;
@@ -17340,14 +17422,14 @@ L18:
 L19:
   ;
   locals.t16 = locals.t27;
-  locals.t26 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 851);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t26,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 852);
+  locals.t26 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 855);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t26,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 856);
   frame[2] = locals.t21;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t26;
   locals.t25 = _sh_ljs_call(shr, frame, 1);
-  locals.t26 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 853);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t26,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 854);
+  locals.t26 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 857);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t26,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 858);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t26;
   frame[2] = locals.t27;
@@ -17381,10 +17463,10 @@ L21:
   frame[4] = locals.t18;
   frame[3] = _sh_ljs_double(0);
   locals.t24 = _sh_ljs_call(shr, frame, 2);
-  locals.t25 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 855);
-  locals.t26 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 856);
-  locals.t27 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 857);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 858);
+  locals.t25 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 859);
+  locals.t26 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 860);
+  locals.t27 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 861);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 862);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t27;
   frame[2] = locals.t25;
@@ -17411,8 +17493,8 @@ L24:
   locals.t25 = locals.t2;
   locals.t29 = _sh_ljs_add_rjs_inline(shr, &locals.t25, &locals.t27);
   locals.t2 = locals.t29;
-  locals.t28 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 859);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t28,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 860);
+  locals.t28 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 863);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t28,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 864);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t28;
   frame[2] = locals.t29;
@@ -17428,14 +17510,14 @@ L25:
   locals.t25 = _sh_ljs_sub_rjs_inline(shr, &locals.t25, &locals.t27);
   locals.t28 = _sh_ljs_double(_sh_ljs_get_double(locals.t25) - _sh_ljs_get_double(locals.t27));
   locals.t21 = locals.t28;
-  locals.t27 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 861);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 862);
+  locals.t27 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 865);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 866);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t27;
   frame[2] = locals.t28;
   locals.t27 = _sh_ljs_call(shr, frame, 1);
-  locals.t29 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 863);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t29,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 864);
+  locals.t29 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 867);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t29,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 868);
   frame[2] = locals.t16;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t29;
@@ -17469,8 +17551,8 @@ L27:
   frame[4] = locals.t18;
   frame[3] = _sh_ljs_double(0);
   locals.t27 = _sh_ljs_call(shr, frame, 2);
-  locals.t24 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 865);
-  locals.t26 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 866);
+  locals.t24 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 869);
+  locals.t26 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t27,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 870);
   goto L28;
 L28:
   ;
@@ -17494,9 +17576,9 @@ L30:
 
 L31:
   ;
-  locals.t25 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 867);
-  locals.t24 = _sh_ljs_create_this(shr, &locals.t25, &locals.t25, get_read_prop_cache(shUnit) + 868, &shUnit->object_literal_class_cache[183]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[447] /*overflow*/);
+  locals.t25 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[189] /*RangeError*/, get_read_prop_cache(shUnit) + 871);
+  locals.t24 = _sh_ljs_create_this(shr, &locals.t25, &locals.t25, get_read_prop_cache(shUnit) + 872, &shUnit->object_literal_class_cache[185]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[448] /*overflow*/);
   frame[5] = locals.t25;
   frame[4] = locals.t25;
   frame[3] = locals.t24;
@@ -17523,7 +17605,7 @@ L33:
 
 L34:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 869);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 873);
   frame[2] = locals.t21;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t6;
@@ -17531,9 +17613,9 @@ L34:
   goto L41;
 L35:
   ;
-  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 870);
-  locals.t23 = _sh_ljs_create_this(shr, &locals.t24, &locals.t24, get_read_prop_cache(shUnit) + 871, &shUnit->object_literal_class_cache[182]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[446] /*Math.sumPrecise expe...*/);
+  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 874);
+  locals.t23 = _sh_ljs_create_this(shr, &locals.t24, &locals.t24, get_read_prop_cache(shUnit) + 875, &shUnit->object_literal_class_cache[184]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[447] /*Math.sumPrecise expe...*/);
   frame[5] = locals.t24;
   frame[4] = locals.t24;
   frame[3] = locals.t23;
@@ -17543,8 +17625,8 @@ L35:
 
 L36:
   ;
-  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 872);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[445] /*is*/, get_read_prop_cache(shUnit) + 873);
+  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 876);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[446] /*is*/, get_read_prop_cache(shUnit) + 877);
   frame[2] = locals.t15;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t24;
@@ -17556,14 +17638,14 @@ L36:
 L37:
   ;
   locals.t22 = locals.t15;
-  locals.t22 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t22, 479));
+  locals.t22 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t22, 32));
   if(_sh_ljs_get_bool(locals.t22)) goto L42;
   goto L38;
 
 L38:
   ;
-  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[181] /*Number*/, get_read_prop_cache(shUnit) + 874);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[312] /*isFinite*/, get_read_prop_cache(shUnit) + 875);
+  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[181] /*Number*/, get_read_prop_cache(shUnit) + 878);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[312] /*isFinite*/, get_read_prop_cache(shUnit) + 879);
   frame[2] = locals.t15;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t24;
@@ -17580,7 +17662,7 @@ L39:
 
 L40:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 876);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 880);
   frame[2] = locals.t15;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t6;
@@ -17594,9 +17676,9 @@ L41:
 
 L42:
   ;
-  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 877);
-  locals.t23 = _sh_ljs_create_this(shr, &locals.t24, &locals.t24, get_read_prop_cache(shUnit) + 878, &shUnit->object_literal_class_cache[181]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[446] /*Math.sumPrecise expe...*/);
+  locals.t24 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 881);
+  locals.t23 = _sh_ljs_create_this(shr, &locals.t24, &locals.t24, get_read_prop_cache(shUnit) + 882, &shUnit->object_literal_class_cache[183]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[447] /*Math.sumPrecise expe...*/);
   frame[5] = locals.t24;
   frame[4] = locals.t24;
   frame[3] = locals.t23;
@@ -17633,7 +17715,7 @@ L46:
 
 L47:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 879);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 883);
   locals.t4 = _sh_ljs_sub_rjs_inline(shr, &locals.t4, &locals.t17);
   locals.t7 = locals.t2;
   locals.t7 = _sh_ljs_bool(!_sh_ljs_strict_equal_inline(locals.t7, locals.t5));
@@ -17657,8 +17739,8 @@ L49:
 L50:
   ;
   // PhiInst
-  locals.t16 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 880);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 881);
+  locals.t16 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 884);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 885);
   frame[2] = locals.t2;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t16;
@@ -17703,11 +17785,11 @@ L55:
   frame[4] = locals.t18;
   frame[3] = _sh_ljs_double(0);
   locals.t8 = _sh_ljs_call(shr, frame, 2);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 882);
-  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 883);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 886);
+  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 887);
   locals.t8 = _sh_ljs_mul_rjs_inline(shr, &locals.t8, &locals.t12);
-  locals.t16 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 884);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 885);
+  locals.t16 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t10, get_symbols(shUnit)[278] /*Math*/, get_read_prop_cache(shUnit) + 888);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[279] /*abs*/, get_read_prop_cache(shUnit) + 889);
   frame[2] = _sh_ljs_mul_rjs_inline(shr, &locals.t12, &locals.t7);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t16;
@@ -17763,8 +17845,8 @@ L60:
   frame[3] = _sh_ljs_double(0);
   frame[2] = locals.t16;
   locals.t10 = _sh_ljs_call(shr, frame, 2);
-  locals.t21 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 886);
-  locals.t22 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 887);
+  locals.t21 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[234] /*hi*/, get_read_prop_cache(shUnit) + 890);
+  locals.t22 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[235] /*lo*/, get_read_prop_cache(shUnit) + 891);
   locals.t10 = _sh_ljs_bool(!_sh_ljs_strict_equal_inline(locals.t22, locals.t5));
   locals.t11 = locals.t22;
   locals.t13 = locals.t21;
@@ -17963,9 +18045,9 @@ L87:
 L88:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 888);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 889, &shUnit->object_literal_class_cache[180]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[449] /*Math.sumPrecise requ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 892);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 893, &shUnit->object_literal_class_cache[182]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[450] /*Math.sumPrecise requ...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -17989,7 +18071,7 @@ L_catch:
       goto L32;
   }
 }
-// InternalBytecode.js:5575:22
+// InternalBytecode.js:5593:22
 static SHLegacyValue _122_concat(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -18002,7 +18084,7 @@ static SHLegacyValue _122_concat(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 13);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18052,7 +18134,7 @@ L2:
   // PhiInst
   locals.t6 = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &np3, &locals.t3);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 29);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L4;
   goto L3;
 
@@ -18070,13 +18152,13 @@ L4:
 
 L5:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 128));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np5)) goto L7;
   goto L6;
 
 L6:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 258));
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t6, 258));
   goto L7;
 L7:
   ;
@@ -18092,9 +18174,9 @@ L8:
 L9:
   ;
   locals.t4 = _sh_ljs_get_global_object(shr);
-  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 890);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t7, &locals.t7, get_read_prop_cache(shUnit) + 891, &shUnit->object_literal_class_cache[186]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[450] /*`Iterator.concat` re...*/);
+  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 894);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t7, &locals.t7, get_read_prop_cache(shUnit) + 895, &shUnit->object_literal_class_cache[188]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[451] /*`Iterator.concat` re...*/);
   frame[7] = locals.t7;
   frame[6] = locals.t7;
   frame[5] = locals.t5;
@@ -18117,13 +18199,13 @@ L10:
   frame[4] = locals.t4;
   frame[3] = locals.t6;
   locals.t7 = _sh_ljs_call(shr, frame, 2);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 1));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 1));
   if(_sh_ljs_get_bool(np2)) goto L13;
   goto L11;
 
 L11:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 892);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 896);
   locals.t4 = _sh_ljs_new_object_with_buffer(shr, shUnit, 56, 6);
   _sh_prstore(shr, &locals.t4, 0, &locals.t7);
   _sh_prstore(shr, &locals.t4, 1, &locals.t6);
@@ -18147,14 +18229,14 @@ L12:
   locals.t6 = _sh_ljs_create_closure(shr, &locals.t1, _222_closure_5_, &s_function_info_table[222], shUnit);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t6, 6);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 893);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 897);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[396] /*[[Sentinel]]*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t3;
   frame[4] = locals.t6;
   frame[2] = locals.t7;
   locals.t2 = _sh_ljs_call(shr, frame, 3);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 894);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 898);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[397] /*[[CloseIfAbrupt]]*/);
   frame[2] = _sh_ljs_create_closure(shr, &locals.t1, _223_closeIfAbrupt_5_, &s_function_info_table[223], shUnit);
   frame[7] = _sh_ljs_undefined();
@@ -18169,7 +18251,7 @@ L12:
   frame[5] = _sh_ljs_undefined();
   frame[4] = locals.t6;
   locals.t0 = _sh_ljs_call(shr, frame, 4);
-  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 895);
+  frame[6] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 899);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[227] /*[[UnderlyingIterator...*/);
   frame[7] = _sh_ljs_undefined();
   frame[5] = locals.t3;
@@ -18182,9 +18264,9 @@ L12:
 L13:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 896);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 897, &shUnit->object_literal_class_cache[187]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[451] /*`Iterator.concat` re...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 900);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 901, &shUnit->object_literal_class_cache[189]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[452] /*`Iterator.concat` re...*/);
   frame[7] = locals.t2;
   frame[6] = locals.t2;
   frame[5] = locals.t1;
@@ -18195,9 +18277,9 @@ L13:
 L14:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 898);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 899, &shUnit->object_literal_class_cache[185]);
-  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[452] /*`Iterator.concat` is...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 902);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 903, &shUnit->object_literal_class_cache[187]);
+  frame[4] = _sh_ljs_get_string(shr, get_symbols(shUnit)[453] /*`Iterator.concat` is...*/);
   frame[7] = locals.t2;
   frame[6] = locals.t2;
   frame[5] = locals.t1;
@@ -18205,14 +18287,14 @@ L14:
   locals.t0 = _sh_ljs_is_object(locals.t0) ? locals.t0 : locals.t1;
   _sh_throw(shr, locals.t0);
 }
-// InternalBytecode.js:5659:12
+// InternalBytecode.js:5677:12
 static SHLegacyValue _123_concat_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18223,8 +18305,8 @@ static SHLegacyValue _123_concat_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 900);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[30] /*concat*/, get_read_prop_cache(shUnit) + 901);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[14] /*Iterator*/, get_read_prop_cache(shUnit) + 904);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[30] /*concat*/, get_read_prop_cache(shUnit) + 905);
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 113);
   np0 = _sh_ljs_bool(locals.t1.raw != locals.t0.raw);
   _sh_leave(shr, &locals.head, frame);
@@ -18240,7 +18322,7 @@ static SHLegacyValue _124_makeHandler(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18279,7 +18361,7 @@ static SHLegacyValue _125_abandon(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18301,7 +18383,7 @@ L1:
   ;
   locals.t2 = _sh_ljs_param(frame, 1);
   locals.t3 = _sh_ljs_param(frame, 3);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 902);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 906);
   locals.t0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t2;
@@ -18360,7 +18442,7 @@ static SHLegacyValue _126_resume(SHRuntime *shr) {
     SHLegacyValue t10;
     SHLegacyValue t11;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =12;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18407,7 +18489,7 @@ L2:
 
 L3:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 903);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 907);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t7;
   frame[3] = locals.t5;
@@ -18415,7 +18497,7 @@ L3:
   goto L5;
 L4:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[231] /*throw*/, get_read_prop_cache(shUnit) + 904);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[231] /*throw*/, get_read_prop_cache(shUnit) + 908);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t7;
   frame[3] = locals.t5;
@@ -18431,14 +18513,14 @@ L5:
 L6:
   ;
   locals.t9 = locals.t2;
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 905);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 909);
   if(_sh_ljs_to_boolean(locals.t9)) goto L20;
   goto L7;
 
 L7:
   ;
   locals.t9 = locals.t2;
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 906);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 910);
   tryState = 2;
   goto L8;
 
@@ -18451,7 +18533,7 @@ L8:
 
 L9:
   ;
-  locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 907);
+  locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 911);
   locals.t10 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t10, locals.t11));
   if(_sh_ljs_get_bool(locals.t10)) goto L11;
   goto L10;
@@ -18534,7 +18616,7 @@ L20:
   ;
   frame[5] = _sh_ljs_load_from_env(locals.t1, 4);
   locals.t2 = locals.t2;
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 908);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 912);
   frame[6] = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[3] = locals.t3;
@@ -18587,7 +18669,7 @@ static SHLegacyValue _127_spawn(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 14);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18668,7 +18750,7 @@ static SHLegacyValue _128__makeAsyncIterator(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 9);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18688,16 +18770,16 @@ L0:
   locals.t0 = _sh_ljs_create_closure(shr, &locals.t3, _227_handleResult, &s_function_info_table[227], shUnit);
   _sh_ljs_store_to_env(shr, locals.t3,locals.t0, 2);
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 909);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[273] /*asyncIterator*/, get_read_prop_cache(shUnit) + 910);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 913);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[273] /*asyncIterator*/, get_read_prop_cache(shUnit) + 914);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 911);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 915);
   if(_sh_ljs_to_boolean(locals.t2)) goto L2;
   goto L1;
 
 L1:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 912);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 916);
   frame[2] = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
   np0 = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
@@ -18716,7 +18798,7 @@ L1:
 
 L2:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[273] /*asyncIterator*/, get_read_prop_cache(shUnit) + 913);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[273] /*asyncIterator*/, get_read_prop_cache(shUnit) + 917);
   frame[2] = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t0);
   np0 = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
@@ -18732,7 +18814,7 @@ static SHLegacyValue _129_OverloadYield(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18746,7 +18828,7 @@ L0:
   locals.t0 = _sh_ljs_param(frame, 1);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[0] /*value*/, &locals.t0, get_write_prop_cache(shUnit) + 74);
   locals.t0 = _sh_ljs_param(frame, 2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[453] /*kind*/, &locals.t0, get_write_prop_cache(shUnit) + 75);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[454] /*kind*/, &locals.t0, get_write_prop_cache(shUnit) + 75);
   np0 = _sh_ljs_undefined();
   _sh_leave(shr, &locals.head, frame);
   return np0;
@@ -18760,7 +18842,7 @@ static SHLegacyValue _130_AsyncGenerator(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18781,9 +18863,9 @@ L0:
   locals.t3 = _sh_ljs_create_closure(shr, &locals.t2, _232_conclude, &s_function_info_table[232], shUnit);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t3, 4);
   locals.t2 = _sh_ljs_create_closure(shr, &locals.t2, _233__26_, &s_function_info_table[233], shUnit);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[454] /*_invoke*/, &locals.t2, get_write_prop_cache(shUnit) + 76);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 914);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[455] /*_invoke*/, &locals.t2, get_write_prop_cache(shUnit) + 76);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 918);
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L1;
   goto L2;
 
@@ -18805,7 +18887,7 @@ static SHLegacyValue _131__wrapAsyncGenerator(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18828,7 +18910,7 @@ static SHLegacyValue _132__awaitAsyncGenerator(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18839,12 +18921,12 @@ static SHLegacyValue _132__awaitAsyncGenerator(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 915);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 919);
   locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 58);
   locals.t1 = _sh_ljs_param(frame, 1);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[0] /*value*/, &locals.t1, get_write_prop_cache(shUnit) + 78);
   np0 = _sh_ljs_double(0);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[453] /*kind*/, &np0, get_write_prop_cache(shUnit) + 79);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[454] /*kind*/, &np0, get_write_prop_cache(shUnit) + 79);
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
@@ -18859,7 +18941,7 @@ static SHLegacyValue _133__asyncGeneratorDelegate(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18882,18 +18964,17 @@ L0:
   locals.t0 = _sh_ljs_create_closure(shr, &locals.t1, _237_wrapSyncResult, &s_function_info_table[237], shUnit);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t0, 6);
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 916);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[273] /*asyncIterator*/, get_read_prop_cache(shUnit) + 917);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 920);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[273] /*asyncIterator*/, get_read_prop_cache(shUnit) + 921);
   locals.t4 = _sh_ljs_get_by_val_rjs(shr,&locals.t5, &locals.t0);
-  np0 = _sh_ljs_null();
-  np0 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t4, &np0));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 257));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
 L1:
   ;
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 918);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 919);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 922);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 923);
   frame[3] = _sh_ljs_get_by_val_rjs(shr,&locals.t5, &locals.t0);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
@@ -18905,7 +18986,7 @@ L1:
   goto L6;
 L2:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 920);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 924);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t3.raw) goto L4;
 else goto L3;
 
@@ -18937,13 +19018,13 @@ L5:
 L6:
   ;
   // PhiInst
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 921);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 925);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t0, 2);
   locals.t0 = _sh_ljs_new_object(shr);
   np0 = _sh_ljs_bool(false);
   _sh_ljs_store_to_env(shr, locals.t1,np0, 3);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 922);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 923);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[195] /*Symbol*/, get_read_prop_cache(shUnit) + 926);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[315] /*iterator*/, get_read_prop_cache(shUnit) + 927);
   locals.t2 = _sh_ljs_create_closure(shr, NULL, _238__28_, &s_function_info_table[238], shUnit);
   _sh_ljs_put_by_val_strict_rjs(shr,&locals.t0, &locals.t3, &locals.t2);
   locals.t2 = _sh_ljs_create_closure(shr, &locals.t1, _239__29_, &s_function_info_table[239], shUnit);
@@ -18961,7 +19042,7 @@ static SHLegacyValue _134__10_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18982,7 +19063,7 @@ static SHLegacyValue _135__11_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -18995,7 +19076,7 @@ static SHLegacyValue _135__11_(SHRuntime *shr) {
 L0:
   ;
   locals.t3 = frame[-8];
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[454] /*_invoke*/, get_read_prop_cache(shUnit) + 924);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[455] /*_invoke*/, get_read_prop_cache(shUnit) + 928);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[15] /*next*/);
   np0 = _sh_ljs_undefined();
   frame[1] = _sh_ljs_param(frame, 1);
@@ -19014,7 +19095,7 @@ static SHLegacyValue _136__12_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19027,7 +19108,7 @@ static SHLegacyValue _136__12_(SHRuntime *shr) {
 L0:
   ;
   locals.t3 = frame[-8];
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[454] /*_invoke*/, get_read_prop_cache(shUnit) + 925);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[455] /*_invoke*/, get_read_prop_cache(shUnit) + 929);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
   np0 = _sh_ljs_undefined();
   frame[1] = _sh_ljs_param(frame, 1);
@@ -19046,7 +19127,7 @@ static SHLegacyValue _137__13_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19059,7 +19140,7 @@ static SHLegacyValue _137__13_(SHRuntime *shr) {
 L0:
   ;
   locals.t3 = frame[-8];
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[454] /*_invoke*/, get_read_prop_cache(shUnit) + 926);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[455] /*_invoke*/, get_read_prop_cache(shUnit) + 930);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[16] /*return*/);
   np0 = _sh_ljs_undefined();
   frame[1] = _sh_ljs_param(frame, 1);
@@ -19074,7 +19155,7 @@ static SHLegacyValue _138_noop(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19093,7 +19174,7 @@ static SHLegacyValue _139_getThen(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19112,7 +19193,7 @@ L0:
 L1:
   ;
   locals.t0 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 927);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 931);
   tryState = 0;
   goto L2;
 
@@ -19154,7 +19235,7 @@ static SHLegacyValue _140_tryCallOne(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19221,7 +19302,7 @@ static SHLegacyValue _141_tryCallTwo(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19287,7 +19368,7 @@ static SHLegacyValue _142_isObject_1_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19306,13 +19387,13 @@ L0:
 
 L1:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
 L2:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 258));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 258));
   goto L3;
 L3:
   ;
@@ -19334,7 +19415,7 @@ static SHLegacyValue _143_isEnumerable(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19349,10 +19430,10 @@ L0:
   locals.t3 = _sh_ljs_param(frame, 1);
   locals.t2 = _sh_ljs_param(frame, 2);
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 928);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 929);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[455] /*propertyIsEnumerable*/, get_read_prop_cache(shUnit) + 930);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 931);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 932);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 933);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[456] /*propertyIsEnumerable*/, get_read_prop_cache(shUnit) + 934);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 935);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t0.raw) goto L2;
 else goto L1;
 
@@ -19390,7 +19471,7 @@ static SHLegacyValue _144_newPromiseCapability(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19410,34 +19491,34 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L3;
 
 L3:
   ;
   locals.t1 = _sh_ljs_create_environment(shr, NULL, 2);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 932, &shUnit->object_literal_class_cache[189]);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 936, &shUnit->object_literal_class_cache[191]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t1, _242__32_, &s_function_info_table[242], shUnit);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t3;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 0);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L6;
   goto L4;
 
 L4:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L6;
   goto L5;
 
@@ -19454,9 +19535,9 @@ L5:
 L6:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 933);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 934, &shUnit->object_literal_class_cache[190]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[456] /*Promise capability r...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 937);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 938, &shUnit->object_literal_class_cache[192]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise capability r...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -19467,9 +19548,9 @@ L6:
 L7:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 935);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 936, &shUnit->object_literal_class_cache[188]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise constructor ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 939);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 940, &shUnit->object_literal_class_cache[190]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[458] /*Promise constructor ...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -19487,7 +19568,7 @@ static SHLegacyValue _145_handle(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19502,7 +19583,7 @@ static SHLegacyValue _145_handle(SHRuntime *shr) {
 L0:
   ;
   locals.t1 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 937);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 941);
   np1 = _sh_ljs_double(3);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t0, np1));
   locals.t0 = locals.t1;
@@ -19513,8 +19594,8 @@ L0:
 L1:
   ;
   // PhiInst
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 938);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 939);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 942);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 943);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t3, np1));
   locals.t0 = locals.t2;
   locals.t1 = locals.t0;
@@ -19525,13 +19606,13 @@ L2:
   ;
   // PhiInst
   locals.t3 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_load_from_env(locals.t3, 10);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 940);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 944);
   if(_sh_ljs_to_boolean(locals.t0)) goto L3;
   goto L4;
 
 L3:
   ;
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 941);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 945);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t2;
@@ -19541,7 +19622,7 @@ L3:
 L4:
   ;
   locals.t0 = _sh_ljs_param(frame, 2);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 942);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 946);
   np1 = _sh_ljs_double(0);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t2, np1));
   if(_sh_ljs_get_bool(np0)) goto L9;
@@ -19559,12 +19640,12 @@ L5:
 
 L6:
   ;
-  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[460] /*setImmediate*/, get_read_prop_cache(shUnit) + 943);
+  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[461] /*setImmediate*/, get_read_prop_cache(shUnit) + 947);
   goto L8;
 L7:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 944);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[461] /*enqueueJob*/, get_read_prop_cache(shUnit) + 945);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 948);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[462] /*enqueueJob*/, get_read_prop_cache(shUnit) + 949);
   goto L8;
 L8:
   ;
@@ -19580,7 +19661,7 @@ L8:
 
 L9:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 946);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 950);
   np0 = _sh_ljs_double(1);
   np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t2, np1));
   if(_sh_ljs_get_bool(np1)) goto L13;
@@ -19588,15 +19669,15 @@ L9:
 
 L10:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 947);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 951);
   np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t2, np0));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L11;
 
 L11:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 948);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 949);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 952);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 953);
   np1 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t3;
@@ -19608,20 +19689,20 @@ L11:
 L12:
   ;
   np1 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[462] /*_x*/, &np1, get_write_prop_cache(shUnit) + 83);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 950);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_x*/, &np1, get_write_prop_cache(shUnit) + 83);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 954);
   locals.t2 = _sh_ljs_new_array(shr, 2);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t2, &locals.t3, 0);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t2, &locals.t0, 1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_A*/, &locals.t2, get_write_prop_cache(shUnit) + 84);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[464] /*_A*/, &locals.t2, get_write_prop_cache(shUnit) + 84);
   np1 = _sh_ljs_undefined();
   _sh_leave(shr, &locals.head, frame);
   return np1;
 
 L13:
   ;
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[462] /*_x*/, &np0, get_write_prop_cache(shUnit) + 85);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_A*/, &locals.t0, get_write_prop_cache(shUnit) + 86);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_x*/, &np0, get_write_prop_cache(shUnit) + 85);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[464] /*_A*/, &locals.t0, get_write_prop_cache(shUnit) + 86);
   np0 = _sh_ljs_undefined();
   _sh_leave(shr, &locals.head, frame);
   return np0;
@@ -19640,7 +19721,7 @@ static SHLegacyValue _146_resolve(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19673,13 +19754,13 @@ L1:
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 258));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
 L3:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L9;
 
@@ -19698,7 +19779,7 @@ L4:
 
 L5:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 951);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 955);
   np2 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, locals.t3));
   if(_sh_ljs_get_bool(np2)) goto L6;
   goto L8;
@@ -19712,22 +19793,22 @@ L6:
 
 L7:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 952);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 956);
   np2 = _sh_ljs_bool(locals.t3.raw == locals.t6.raw);
   if(_sh_ljs_get_bool(np2)) goto L16;
   goto L8;
 
 L8:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np2)) goto L10;
   goto L9;
 
 L9:
   ;
   np2 = _sh_ljs_double(1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 87);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t2, get_write_prop_cache(shUnit) + 88);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 87);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t2, get_write_prop_cache(shUnit) + 88);
   frame[5] = _sh_ljs_load_from_env(locals.t0, 14);
   frame[4] = _sh_ljs_double(0);
   np2 = _sh_ljs_undefined();
@@ -19739,7 +19820,7 @@ L9:
 
 L10:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[291] /*bind*/, get_read_prop_cache(shUnit) + 953);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[291] /*bind*/, get_read_prop_cache(shUnit) + 957);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   frame[3] = locals.t2;
@@ -19770,16 +19851,16 @@ L12:
   _sh_ljs_store_to_env(shr, locals.t3,np2, 1);
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 3);
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 89);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t5, get_write_prop_cache(shUnit) + 90);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 89);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t5, get_write_prop_cache(shUnit) + 90);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 10);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 954);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 958);
   if(_sh_ljs_to_boolean(locals.t3)) goto L13;
   goto L14;
 
 L13:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 955);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 959);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   frame[3] = locals.t1;
@@ -19802,8 +19883,8 @@ L15:
 L16:
   ;
   np2 = _sh_ljs_double(3);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 91);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t2, get_write_prop_cache(shUnit) + 92);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 91);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t2, get_write_prop_cache(shUnit) + 92);
   frame[5] = _sh_ljs_load_from_env(locals.t0, 14);
   frame[6] = _sh_ljs_undefined();
   frame[4] = _sh_ljs_double(0);
@@ -19816,16 +19897,16 @@ L17:
   ;
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 3);
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 93);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 94);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 93);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 94);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 10);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 956);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 960);
   if(_sh_ljs_to_boolean(locals.t2)) goto L18;
   goto L19;
 
 L18:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 957);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 961);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t3;
   frame[3] = locals.t1;
@@ -19845,25 +19926,25 @@ L19:
 L20:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 958);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 959, &shUnit->object_literal_class_cache[191]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[464] /*A promise cannot be ...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 962);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 963, &shUnit->object_literal_class_cache[193]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[465] /*A promise cannot be ...*/);
   frame[6] = locals.t4;
   frame[5] = locals.t4;
   frame[4] = locals.t3;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
   locals.t4 = _sh_ljs_is_object(locals.t2) ? locals.t2 : locals.t3;
   np0 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np0, get_write_prop_cache(shUnit) + 95);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 96);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np0, get_write_prop_cache(shUnit) + 95);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 96);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 10);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 960);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 964);
   if(_sh_ljs_to_boolean(locals.t2)) goto L21;
   goto L22;
 
 L21:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 961);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 965);
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t3;
@@ -19890,7 +19971,7 @@ static SHLegacyValue _147_resolveCore(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19904,7 +19985,7 @@ static SHLegacyValue _147_resolveCore(SHRuntime *shr) {
 L0:
   ;
   locals.t2 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 962);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 966);
   np0 = _sh_ljs_undefined();
   np1 = _sh_ljs_double(0);
   np2 = _sh_ljs_bool(!_sh_ljs_strict_equal_inline(locals.t0, np1));
@@ -19937,7 +20018,7 @@ static SHLegacyValue _148_rejectCore(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -19952,7 +20033,7 @@ static SHLegacyValue _148_rejectCore(SHRuntime *shr) {
 L0:
   ;
   locals.t1 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 963);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 967);
   np1 = _sh_ljs_double(0);
   np0 = _sh_ljs_bool(!_sh_ljs_strict_equal_inline(locals.t0, np1));
   if(_sh_ljs_get_bool(np0)) goto L4;
@@ -19962,16 +20043,16 @@ L1:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t4 = _sh_ljs_param(frame, 2);
   np0 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np0, get_write_prop_cache(shUnit) + 97);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 98);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np0, get_write_prop_cache(shUnit) + 97);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 98);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 10);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 964);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 968);
   if(_sh_ljs_to_boolean(locals.t2)) goto L2;
   goto L3;
 
 L2:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 965);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 969);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
@@ -20009,7 +20090,7 @@ static SHLegacyValue _149_finale(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -20032,7 +20113,7 @@ static SHLegacyValue _149_finale(SHRuntime *shr) {
 L0:
   ;
   locals.t2 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_param(frame, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 966);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 970);
   np6 = _sh_ljs_double(1);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, np6));
   if(_sh_ljs_get_bool(np0)) goto L1;
@@ -20040,8 +20121,8 @@ L0:
 
 L1:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 967);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 968);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 971);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 972);
   np1 = _sh_ljs_double(3);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, np1));
   locals.t4 = locals.t0;
@@ -20052,8 +20133,8 @@ L1:
 L2:
   ;
   // PhiInst
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 969);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 970);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 973);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 974);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t6, np1));
   locals.t4 = locals.t5;
   locals.t1 = locals.t4;
@@ -20064,13 +20145,13 @@ L3:
   ;
   // PhiInst
   locals.t5 = _sh_ljs_load_from_env(locals.t2, 10);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 971);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 975);
   if(_sh_ljs_to_boolean(locals.t4)) goto L4;
   goto L5;
 
 L4:
   ;
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 972);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 976);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t5;
@@ -20079,7 +20160,7 @@ L4:
   goto L5;
 L5:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 973);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 977);
   np0 = _sh_ljs_double(0);
   np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, np0));
   if(_sh_ljs_get_bool(np1)) goto L10;
@@ -20097,12 +20178,12 @@ L6:
 
 L7:
   ;
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[460] /*setImmediate*/, get_read_prop_cache(shUnit) + 974);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[461] /*setImmediate*/, get_read_prop_cache(shUnit) + 978);
   goto L9;
 L8:
   ;
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 975);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[461] /*enqueueJob*/, get_read_prop_cache(shUnit) + 976);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 979);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[462] /*enqueueJob*/, get_read_prop_cache(shUnit) + 980);
   goto L9;
 L9:
   ;
@@ -20116,22 +20197,22 @@ L9:
   goto L15;
 L10:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 977);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 981);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, np0));
   if(_sh_ljs_get_bool(np0)) goto L14;
   goto L11;
 
 L11:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 978);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 982);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, np6));
   if(_sh_ljs_get_bool(np0)) goto L13;
   goto L12;
 
 L12:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 979);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 980);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 983);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 984);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t5;
@@ -20141,26 +20222,26 @@ L12:
 L13:
   ;
   np0 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[462] /*_x*/, &np0, get_write_prop_cache(shUnit) + 99);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 981);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_x*/, &np0, get_write_prop_cache(shUnit) + 99);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 985);
   locals.t4 = _sh_ljs_new_array(shr, 2);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t4, &locals.t5, 0);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t4, &locals.t3, 1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_A*/, &locals.t4, get_write_prop_cache(shUnit) + 100);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[464] /*_A*/, &locals.t4, get_write_prop_cache(shUnit) + 100);
   goto L15;
 L14:
   ;
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[462] /*_x*/, &np6, get_write_prop_cache(shUnit) + 101);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_A*/, &locals.t3, get_write_prop_cache(shUnit) + 102);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_x*/, &np6, get_write_prop_cache(shUnit) + 101);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[464] /*_A*/, &locals.t3, get_write_prop_cache(shUnit) + 102);
   goto L15;
 L15:
   ;
   np0 = _sh_ljs_null();
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 103);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 103);
   goto L16;
 L16:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 982);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 986);
   np5 = _sh_ljs_double(2);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, np5));
   if(_sh_ljs_get_bool(np0)) goto L17;
@@ -20168,8 +20249,8 @@ L16:
 
 L17:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 983);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 984);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 987);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 988);
   np4 = _sh_ljs_double(0);
   np0 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np4, &locals.t1));
   np3 = _sh_ljs_undefined();
@@ -20182,9 +20263,9 @@ L17:
 L18:
   ;
   // PhiInst
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 985);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 989);
   locals.t4 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np1);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 986);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 990);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t3, np2));
   locals.t5 = locals.t0;
   locals.t3 = locals.t5;
@@ -20194,8 +20275,8 @@ L18:
 L19:
   ;
   // PhiInst
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 987);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 988);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 991);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 992);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t7, np2));
   locals.t5 = locals.t6;
   locals.t3 = locals.t5;
@@ -20206,13 +20287,13 @@ L20:
   ;
   // PhiInst
   locals.t6 = _sh_ljs_load_from_env(locals.t2, 10);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 989);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 993);
   if(_sh_ljs_to_boolean(locals.t5)) goto L21;
   goto L22;
 
 L21:
   ;
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 990);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 994);
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t6;
   frame[1] = locals.t3;
@@ -20220,7 +20301,7 @@ L21:
   goto L22;
 L22:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 991);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 995);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t5, np4));
   if(_sh_ljs_get_bool(np0)) goto L27;
   goto L23;
@@ -20236,12 +20317,12 @@ L23:
 
 L24:
   ;
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[460] /*setImmediate*/, get_read_prop_cache(shUnit) + 992);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[461] /*setImmediate*/, get_read_prop_cache(shUnit) + 996);
   goto L26;
 L25:
   ;
-  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 993);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[461] /*enqueueJob*/, get_read_prop_cache(shUnit) + 994);
+  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 997);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[462] /*enqueueJob*/, get_read_prop_cache(shUnit) + 998);
   goto L26;
 L26:
   ;
@@ -20254,22 +20335,22 @@ L26:
   goto L32;
 L27:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 995);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 999);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t5, np4));
   if(_sh_ljs_get_bool(np0)) goto L31;
   goto L28;
 
 L28:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 996);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1000);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t5, np6));
   if(_sh_ljs_get_bool(np0)) goto L30;
   goto L29;
 
 L29:
   ;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 997);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 998);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1001);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 1002);
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t6;
   frame[1] = locals.t4;
@@ -20277,23 +20358,23 @@ L29:
   goto L32;
 L30:
   ;
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[462] /*_x*/, &np5, get_write_prop_cache(shUnit) + 104);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 999);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[463] /*_x*/, &np5, get_write_prop_cache(shUnit) + 104);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1003);
   locals.t5 = _sh_ljs_new_array(shr, 2);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t5, &locals.t6, 0);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t5, &locals.t4, 1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[463] /*_A*/, &locals.t5, get_write_prop_cache(shUnit) + 105);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[464] /*_A*/, &locals.t5, get_write_prop_cache(shUnit) + 105);
   goto L32;
 L31:
   ;
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[462] /*_x*/, &np6, get_write_prop_cache(shUnit) + 106);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[463] /*_A*/, &locals.t4, get_write_prop_cache(shUnit) + 107);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[463] /*_x*/, &np6, get_write_prop_cache(shUnit) + 106);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[464] /*_A*/, &locals.t4, get_write_prop_cache(shUnit) + 107);
   goto L32;
 L32:
   ;
   np1 = _sh_ljs_double(_sh_ljs_get_double(np1) + _sh_ljs_get_double(np6));
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 1000);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1001);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1004);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1005);
   np0 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np1, &locals.t3));
   if(_sh_ljs_get_bool(np0)) goto L18;
   goto L33;
@@ -20301,7 +20382,7 @@ L32:
 L33:
   ;
   np0 = _sh_ljs_null();
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 108);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 108);
   goto L34;
 L34:
   ;
@@ -20321,7 +20402,7 @@ static SHLegacyValue _150_valuePromise(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -20339,9 +20420,9 @@ static SHLegacyValue _150_valuePromise(SHRuntime *shr) {
 L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t1, 11);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[260] /*_D*/, get_read_prop_cache(shUnit) + 1002);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1003, &shUnit->object_literal_class_cache[192]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[260] /*_D*/, get_read_prop_cache(shUnit) + 1006);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1007, &shUnit->object_literal_class_cache[194]);
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -20352,8 +20433,8 @@ L1:
 
 L2:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1004);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 383));
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1008);
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np0)) goto L10;
   goto L3;
 
@@ -20361,11 +20442,11 @@ L3:
   ;
   locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 60);
   np1 = _sh_ljs_double(0);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[462] /*_x*/, &np1, get_write_prop_cache(shUnit) + 109);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np1, get_write_prop_cache(shUnit) + 110);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_x*/, &np1, get_write_prop_cache(shUnit) + 109);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np1, get_write_prop_cache(shUnit) + 110);
   np0 = _sh_ljs_null();
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &np0, get_write_prop_cache(shUnit) + 111);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 112);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &np0, get_write_prop_cache(shUnit) + 111);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 112);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 2);
   np0 = _sh_ljs_bool(locals.t6.raw == locals.t2.raw);
   if(_sh_ljs_get_bool(np0)) goto L9;
@@ -20402,16 +20483,16 @@ L6:
   _sh_ljs_store_to_env(shr, locals.t2,np2, 1);
   locals.t4 = _sh_ljs_load_from_env(locals.t1, 3);
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 113);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 114);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 113);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 114);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 10);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1005);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1009);
   if(_sh_ljs_to_boolean(locals.t2)) goto L7;
   goto L8;
 
 L7:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1006);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1010);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t3;
   frame[3] = locals.t0;
@@ -20430,17 +20511,17 @@ L9:
   ;
   locals.t1 = _sh_ljs_param(frame, 1);
   np0 = _sh_ljs_double(1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np0, get_write_prop_cache(shUnit) + 115);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &locals.t1, get_write_prop_cache(shUnit) + 116);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np0, get_write_prop_cache(shUnit) + 115);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &locals.t1, get_write_prop_cache(shUnit) + 116);
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 
 L10:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1007);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1008, &shUnit->object_literal_class_cache[193]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[465] /*Promise constructor'...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1011);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1012, &shUnit->object_literal_class_cache[195]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[466] /*Promise constructor'...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -20458,7 +20539,7 @@ static SHLegacyValue _151_getAggregateError(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -20473,16 +20554,16 @@ L0:
   ;
   locals.t3 = _sh_ljs_param(frame, 1);
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1009);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1013);
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
 L1:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[168] /*Error*/, get_read_prop_cache(shUnit) + 1010);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1011, &shUnit->object_literal_class_cache[195]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[466] /*All promises were re...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[168] /*Error*/, get_read_prop_cache(shUnit) + 1014);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1015, &shUnit->object_literal_class_cache[197]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[467] /*All promises were re...*/);
   frame[5] = locals.t4;
   frame[4] = locals.t4;
   frame[3] = locals.t2;
@@ -20490,15 +20571,15 @@ L1:
   locals.t1 = _sh_ljs_is_object(locals.t1) ? locals.t1 : locals.t2;
   locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[339] /*AggregateError*/);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[325] /*name*/, &locals.t2, get_write_prop_cache(shUnit) + 117);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[467] /*errors*/, &locals.t3, get_write_prop_cache(shUnit) + 118);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[468] /*errors*/, &locals.t3, get_write_prop_cache(shUnit) + 118);
   _sh_leave(shr, &locals.head, frame);
   return locals.t1;
 
 L2:
   ;
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1012);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1013, &shUnit->object_literal_class_cache[194]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[466] /*All promises were re...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1016);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1017, &shUnit->object_literal_class_cache[196]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[467] /*All promises were re...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -20517,7 +20598,7 @@ static SHLegacyValue _152_enable(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -20588,7 +20669,7 @@ static SHLegacyValue _153_Promise(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -20608,9 +20689,9 @@ static SHLegacyValue _153_Promise(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = frame[-6];
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1014);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1018);
   locals.t6 = _sh_ljs_param(frame, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(np0)) goto L9;
   goto L1;
 
@@ -20618,11 +20699,11 @@ L1:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 61);
   np1 = _sh_ljs_double(0);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[462] /*_x*/, &np1, get_write_prop_cache(shUnit) + 123);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np1, get_write_prop_cache(shUnit) + 124);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_x*/, &np1, get_write_prop_cache(shUnit) + 123);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np1, get_write_prop_cache(shUnit) + 124);
   np0 = _sh_ljs_null();
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &np0, get_write_prop_cache(shUnit) + 125);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 126);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &np0, get_write_prop_cache(shUnit) + 125);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 126);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 2);
   np0 = _sh_ljs_bool(locals.t6.raw == locals.t2.raw);
   if(_sh_ljs_get_bool(np0)) goto L8;
@@ -20659,16 +20740,16 @@ L4:
   _sh_ljs_store_to_env(shr, locals.t2,np2, 1);
   locals.t4 = _sh_ljs_load_from_env(locals.t1, 3);
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 127);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 128);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 127);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 128);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 10);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1015);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1019);
   if(_sh_ljs_to_boolean(locals.t2)) goto L5;
   goto L6;
 
 L5:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1016);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1020);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t3;
   frame[3] = locals.t0;
@@ -20696,9 +20777,9 @@ L8:
 L9:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1017);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1018, &shUnit->object_literal_class_cache[196]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[465] /*Promise constructor'...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1021);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1022, &shUnit->object_literal_class_cache[198]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[466] /*Promise constructor'...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -20720,7 +20801,7 @@ static SHLegacyValue _154_resolve_1_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -20753,13 +20834,13 @@ L0:
 
 L1:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 253));
+  locals.t0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t8, 258));
   if(_sh_ljs_get_bool(locals.t0)) goto L2;
   goto L3;
 
 L2:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 383));
+  locals.t0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(locals.t0)) goto L29;
   goto L3;
 
@@ -20773,7 +20854,7 @@ L3:
 
 L4:
   ;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1019);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1023);
   locals.t6 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t6, locals.t8));
   if(_sh_ljs_get_bool(locals.t6)) goto L28;
   goto L5;
@@ -20791,12 +20872,12 @@ L6:
   frame[4] = _sh_ljs_undefined();
   frame[1] = locals.t8;
   locals.t6 = _sh_ljs_call(shr, frame, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1020);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1024);
   frame[4] = _sh_ljs_undefined();
   frame[2] = _sh_ljs_undefined();
   frame[1] = locals.t0;
   locals.t7 = _sh_ljs_call(shr, frame, 1);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1021);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1025);
   _sh_end_try(shr, &jmpBuf);
   _sh_leave(shr, &locals.head, frame);
   return locals.t6;
@@ -20843,13 +20924,13 @@ L12:
 
 L13:
   ;
-  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 258));
+  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 258));
   if(_sh_ljs_get_bool(locals.t5)) goto L15;
   goto L14;
 
 L14:
   ;
-  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(locals.t5)) goto L15;
   goto L18;
 
@@ -20860,9 +20941,9 @@ L15:
 
 L16:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1022);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1026);
   locals.t2 = locals.t5;
-  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(locals.t5)) goto L19;
   goto L17;
 
@@ -20885,12 +20966,12 @@ L18:
 L19:
   ;
   locals.t5 = locals.t2;
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[291] /*bind*/, get_read_prop_cache(shUnit) + 1023);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[291] /*bind*/, get_read_prop_cache(shUnit) + 1027);
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t5;
   frame[1] = locals.t0;
   frame[1] = _sh_ljs_call(shr, frame, 1);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1024, &shUnit->object_literal_class_cache[199]);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1028, &shUnit->object_literal_class_cache[201]);
   frame[4] = locals.t3;
   frame[3] = locals.t3;
   frame[2] = _sh_ljs_undefined();
@@ -20910,7 +20991,7 @@ L21:
   locals.t5 = _sh_get_clear_thrown_value(shr);
   locals.t2 = _sh_ljs_create_environment(shr, NULL, 1);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t5, 0);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1025, &shUnit->object_literal_class_cache[198]);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1029, &shUnit->object_literal_class_cache[200]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t2, _251__40_, &s_function_info_table[251], shUnit);
   frame[4] = locals.t3;
   frame[3] = locals.t3;
@@ -20971,9 +21052,9 @@ L28:
 L29:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1026);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1027, &shUnit->object_literal_class_cache[197]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[468] /*Promise.resolve call...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1030);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1031, &shUnit->object_literal_class_cache[199]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[469] /*Promise.resolve call...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -21016,7 +21097,7 @@ static SHLegacyValue _155_allKeyed(SHRuntime *shr) {
     SHLegacyValue t14;
     SHLegacyValue t15;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =16;
   SHUnit *shUnit = shr->units[unit_index];
@@ -21067,17 +21148,17 @@ L0:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t6;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1028);
-  locals.t13 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1029);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1032);
+  locals.t13 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1033);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t13, 2);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1030);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1034);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t2, 3);
   tryState = 1;
   goto L1;
 
 L1:
   ;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1031);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1035);
   locals.t5 = locals.t6;
   _sh_ljs_store_to_env(shr, locals.t1,locals.t6, 4);
   tryState = 0;
@@ -21086,7 +21167,7 @@ L1:
 L2:
   ;
   locals.t5 = locals.t5;
-  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 383));
+  locals.t5 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(locals.t5)) goto L13;
   goto L3;
 
@@ -21103,9 +21184,9 @@ L3:
 L4:
   ;
   locals.t5 = _sh_ljs_get_global_object(shr);
-  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1032);
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t13, &locals.t13, get_read_prop_cache(shUnit) + 1033, &shUnit->object_literal_class_cache[201]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[469] /*Argument of Promise....*/);
+  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1036);
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t13, &locals.t13, get_read_prop_cache(shUnit) + 1037, &shUnit->object_literal_class_cache[203]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[470] /*Argument of Promise....*/);
   frame[6] = locals.t13;
   frame[5] = locals.t13;
   frame[4] = locals.t6;
@@ -21132,15 +21213,15 @@ L5:
 L6:
   ;
   locals.t5 = _sh_ljs_get_global_object(shr);
-  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 1034);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t13,get_symbols(shUnit)[470] /*ownKeys*/, get_read_prop_cache(shUnit) + 1035);
+  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 1038);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t13,get_symbols(shUnit)[471] /*ownKeys*/, get_read_prop_cache(shUnit) + 1039);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t13;
   frame[3] = locals.t7;
   locals.t5 = _sh_ljs_call(shr, frame, 1);
   locals.t10 = locals.t5;
   locals.t9 = _sh_ljs_double(0);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1036);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1040);
   locals.t5 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &locals.t4, &locals.t5));
   if(_sh_ljs_get_bool(locals.t5)) goto L7;
   goto L10;
@@ -21181,7 +21262,7 @@ L9:
   locals.t13 = _sh_ljs_add_rjs_inline(shr, &locals.t5, &locals.t6);
   locals.t9 = locals.t13;
   locals.t5 = locals.t10;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1037);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1041);
   locals.t5 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &locals.t13, &locals.t5));
   if(_sh_ljs_get_bool(locals.t5)) goto L7;
   goto L10;
@@ -21213,9 +21294,9 @@ L12:
 L13:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1038);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1039, &shUnit->object_literal_class_cache[200]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[471] /*Promise resolve is n...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1042);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1043, &shUnit->object_literal_class_cache[202]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[472] /*Promise resolve is n...*/);
   frame[6] = locals.t5;
   frame[5] = locals.t5;
   frame[4] = locals.t4;
@@ -21283,7 +21364,7 @@ static SHLegacyValue _156_all(SHRuntime *shr) {
     SHLegacyValue t19;
     SHLegacyValue t20;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =21;
   SHUnit *shUnit = shr->units[unit_index];
@@ -21335,23 +21416,23 @@ L0:
   frame[3] = _sh_ljs_double(0);
   frame[2] = locals.t16;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1040);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1041);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1044);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1045);
   _sh_ljs_store_to_env(shr, locals.t7,locals.t4, 0);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1042);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1046);
   tryState = 1;
   goto L1;
 
 L1:
   ;
-  locals.t14 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1043);
+  locals.t14 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1047);
   tryState = 0;
   goto L2;
 
 L2:
   ;
   locals.t1 = locals.t14;
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  locals.t1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(locals.t1)) goto L22;
   goto L3;
 
@@ -21390,7 +21471,7 @@ L6:
 L7:
   ;
   locals.t18 = locals.t14;
-  locals.t17 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t18,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1044);
+  locals.t17 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t18,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1048);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t17.raw) goto L9;
 else goto L8;
 
@@ -21430,7 +21511,7 @@ L10:
 
 L11:
   ;
-  locals.t17 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t19,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1045);
+  locals.t17 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t19,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1049);
   locals.t17 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t17, locals.t9));
   if(_sh_ljs_get_bool(locals.t17)) goto L13;
   goto L12;
@@ -21438,7 +21519,7 @@ L11:
 L12:
   ;
   locals.t20 = locals.t12;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t20,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1046);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t20,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1050);
   frame[2] = locals.t11;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t20;
@@ -21449,14 +21530,14 @@ L13:
   ;
   frame[4] = locals.t11;
   locals.t17 = locals.t12;
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t17,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1047);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t17,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1051);
   frame[5] = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
   locals.t17 = _sh_ljs_call(shr, frame, 1);
   goto L15;
 L14:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t19,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1048);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t19,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1052);
   frame[2] = locals.t11;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t19;
@@ -21518,9 +21599,9 @@ L21:
 L22:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1049);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1050, &shUnit->object_literal_class_cache[202]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[471] /*Promise resolve is n...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1053);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1054, &shUnit->object_literal_class_cache[204]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[472] /*Promise resolve is n...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -21585,7 +21666,7 @@ static SHLegacyValue _157_allSettledKeyed(SHRuntime *shr) {
     SHLegacyValue t14;
     SHLegacyValue t15;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =16;
   SHUnit *shUnit = shr->units[unit_index];
@@ -21636,16 +21717,16 @@ L0:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t6;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1051);
-  locals.t13 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1052);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1055);
+  locals.t13 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1056);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t13, 2);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1053);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1057);
   tryState = 1;
   goto L1;
 
 L1:
   ;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1054);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1058);
   locals.t5 = locals.t6;
   _sh_ljs_store_to_env(shr, locals.t1,locals.t6, 3);
   tryState = 0;
@@ -21654,7 +21735,7 @@ L1:
 L2:
   ;
   locals.t5 = locals.t5;
-  locals.t5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 383));
+  locals.t5 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(locals.t5)) goto L13;
   goto L3;
 
@@ -21671,9 +21752,9 @@ L3:
 L4:
   ;
   locals.t5 = _sh_ljs_get_global_object(shr);
-  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1055);
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t13, &locals.t13, get_read_prop_cache(shUnit) + 1056, &shUnit->object_literal_class_cache[204]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[472] /*Argument of Promise....*/);
+  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1059);
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t13, &locals.t13, get_read_prop_cache(shUnit) + 1060, &shUnit->object_literal_class_cache[206]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[473] /*Argument of Promise....*/);
   frame[6] = locals.t13;
   frame[5] = locals.t13;
   frame[4] = locals.t6;
@@ -21700,15 +21781,15 @@ L5:
 L6:
   ;
   locals.t5 = _sh_ljs_get_global_object(shr);
-  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 1057);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t13,get_symbols(shUnit)[470] /*ownKeys*/, get_read_prop_cache(shUnit) + 1058);
+  locals.t13 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t5, get_symbols(shUnit)[290] /*Reflect*/, get_read_prop_cache(shUnit) + 1061);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t13,get_symbols(shUnit)[471] /*ownKeys*/, get_read_prop_cache(shUnit) + 1062);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t13;
   frame[3] = locals.t7;
   locals.t5 = _sh_ljs_call(shr, frame, 1);
   locals.t10 = locals.t5;
   locals.t9 = _sh_ljs_double(0);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1059);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1063);
   locals.t5 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &locals.t4, &locals.t5));
   if(_sh_ljs_get_bool(locals.t5)) goto L7;
   goto L10;
@@ -21749,7 +21830,7 @@ L9:
   locals.t13 = _sh_ljs_add_rjs_inline(shr, &locals.t5, &locals.t6);
   locals.t9 = locals.t13;
   locals.t5 = locals.t10;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1060);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1064);
   locals.t5 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &locals.t13, &locals.t5));
   if(_sh_ljs_get_bool(locals.t5)) goto L7;
   goto L10;
@@ -21781,9 +21862,9 @@ L12:
 L13:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1061);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1062, &shUnit->object_literal_class_cache[203]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[471] /*Promise resolve is n...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1065);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1066, &shUnit->object_literal_class_cache[205]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[472] /*Promise resolve is n...*/);
   frame[6] = locals.t5;
   frame[5] = locals.t5;
   frame[4] = locals.t4;
@@ -21848,7 +21929,7 @@ static SHLegacyValue _158_allSettled(SHRuntime *shr) {
     SHLegacyValue t16;
     SHLegacyValue t17;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =18;
   SHUnit *shUnit = shr->units[unit_index];
@@ -21893,23 +21974,23 @@ L0:
   frame[3] = _sh_ljs_double(0);
   frame[2] = locals.t12;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1063);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1064);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1067);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1068);
   _sh_ljs_store_to_env(shr, locals.t7,locals.t4, 0);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1065);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1069);
   tryState = 1;
   goto L1;
 
 L1:
   ;
-  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1066);
+  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1070);
   tryState = 0;
   goto L2;
 
 L2:
   ;
   locals.t1 = locals.t11;
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  locals.t1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(locals.t1)) goto L17;
   goto L3;
 
@@ -21948,7 +22029,7 @@ L6:
 L7:
   ;
   locals.t13 = locals.t11;
-  locals.t15 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t13,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1067);
+  locals.t15 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t13,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1071);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t15.raw) goto L9;
 else goto L8;
 
@@ -21981,7 +22062,7 @@ L10:
   locals.t15 = _sh_ljs_load_from_env(locals.t7, 2);
   locals.t15 = _sh_ljs_inc_rjs_inline(shr, &locals.t15);
   _sh_ljs_store_to_env(shr, locals.t7,locals.t15, 2);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t17,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1068);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t17,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1072);
   frame[2] = _sh_ljs_get_by_index_rjs(shr,&locals.t14, 0);
   frame[1] = _sh_ljs_get_by_index_rjs(shr,&locals.t14, 1);
   frame[5] = _sh_ljs_undefined();
@@ -22039,9 +22120,9 @@ L16:
 L17:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1069);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1070, &shUnit->object_literal_class_cache[205]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[471] /*Promise resolve is n...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1073);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1074, &shUnit->object_literal_class_cache[207]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[472] /*Promise resolve is n...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -22094,7 +22175,7 @@ static SHLegacyValue _159_reject_1_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -22118,13 +22199,13 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np2)) goto L11;
   goto L3;
 
@@ -22140,28 +22221,28 @@ L4:
 
 L5:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L10;
   goto L6;
 
 L6:
   ;
   locals.t1 = _sh_ljs_create_environment(shr, NULL, 2);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1071, &shUnit->object_literal_class_cache[207]);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1075, &shUnit->object_literal_class_cache[209]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t1, _242__32_, &s_function_info_table[242], shUnit);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t3;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 0);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L9;
   goto L7;
 
 L7:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L9;
   goto L8;
 
@@ -22180,9 +22261,9 @@ L8:
 L9:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1072);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1073, &shUnit->object_literal_class_cache[208]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[456] /*Promise capability r...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1076);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1077, &shUnit->object_literal_class_cache[210]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise capability r...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -22193,9 +22274,9 @@ L9:
 L10:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1074);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1075, &shUnit->object_literal_class_cache[209]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise constructor ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1078);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1079, &shUnit->object_literal_class_cache[211]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[458] /*Promise constructor ...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -22206,9 +22287,9 @@ L10:
 L11:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1076);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1077, &shUnit->object_literal_class_cache[206]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[473] /*Promise.reject calle...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1080);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1081, &shUnit->object_literal_class_cache[208]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[474] /*Promise.reject calle...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -22232,7 +22313,7 @@ static SHLegacyValue _160_race(SHRuntime *shr) {
     SHLegacyValue t9;
     SHLegacyValue t10;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =11;
   SHUnit *shUnit = shr->units[unit_index];
@@ -22265,22 +22346,22 @@ L0:
   frame[5] = _sh_ljs_undefined();
   frame[2] = locals.t7;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1078);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1079);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1080);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1082);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1083);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1084);
   tryState = 1;
   goto L1;
 
 L1:
   ;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1081);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1085);
   tryState = 0;
   goto L2;
 
 L2:
   ;
   locals.t1 = locals.t6;
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  locals.t1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(locals.t1)) goto L15;
   goto L3;
 
@@ -22314,7 +22395,7 @@ L6:
 L7:
   ;
   locals.t8 = locals.t6;
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1082);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1086);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t9.raw) goto L9;
 else goto L8;
 
@@ -22338,7 +22419,7 @@ L9:
 L10:
   ;
   // PhiInst
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1083);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1087);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t9;
   frame[2] = locals.t5;
@@ -22378,9 +22459,9 @@ L14:
 L15:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1084);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1085, &shUnit->object_literal_class_cache[210]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[471] /*Promise resolve is n...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1088);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1089, &shUnit->object_literal_class_cache[212]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[472] /*Promise resolve is n...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -22447,7 +22528,7 @@ static SHLegacyValue _161_any(SHRuntime *shr) {
     SHLegacyValue t16;
     SHLegacyValue t17;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =18;
   SHUnit *shUnit = shr->units[unit_index];
@@ -22494,23 +22575,23 @@ L0:
   frame[3] = _sh_ljs_double(0);
   frame[2] = locals.t14;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1086);
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1087);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1088);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1090);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1091);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1092);
   _sh_ljs_store_to_env(shr, locals.t7,locals.t2, 0);
   tryState = 1;
   goto L1;
 
 L1:
   ;
-  locals.t13 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t14,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1089);
+  locals.t13 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t14,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1093);
   tryState = 0;
   goto L2;
 
 L2:
   ;
   locals.t4 = locals.t13;
-  locals.t4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 383));
+  locals.t4 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(locals.t4)) goto L17;
   goto L3;
 
@@ -22557,7 +22638,7 @@ L7:
   locals.t15 = _sh_ljs_inc_rjs_inline(shr, &locals.t15);
   _sh_ljs_store_to_env(shr, locals.t7,locals.t15, 2);
   locals.t15 = locals.t13;
-  locals.t17 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t15,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1090);
+  locals.t17 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t15,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1094);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t17.raw) goto L9;
 else goto L8;
 
@@ -22581,7 +22662,7 @@ L9:
 L10:
   ;
   // PhiInst
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t17,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1091);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t17,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1095);
   frame[1] = locals.t11;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t17;
@@ -22644,9 +22725,9 @@ L16:
 L17:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1092);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1093, &shUnit->object_literal_class_cache[211]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[471] /*Promise resolve is n...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1096);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1097, &shUnit->object_literal_class_cache[213]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[472] /*Promise resolve is n...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -22699,7 +22780,7 @@ static SHLegacyValue _162_withResolvers(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -22721,34 +22802,34 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L3;
 
 L3:
   ;
   locals.t1 = _sh_ljs_create_environment(shr, NULL, 2);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1094, &shUnit->object_literal_class_cache[212]);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1098, &shUnit->object_literal_class_cache[214]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t1, _242__32_, &s_function_info_table[242], shUnit);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t3;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 0);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L6;
   goto L4;
 
 L4:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L6;
   goto L5;
 
@@ -22765,9 +22846,9 @@ L5:
 L6:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1095);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1096, &shUnit->object_literal_class_cache[213]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[456] /*Promise capability r...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1099);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1100, &shUnit->object_literal_class_cache[215]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise capability r...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -22778,9 +22859,9 @@ L6:
 L7:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1097);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1098, &shUnit->object_literal_class_cache[214]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise constructor ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1101);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1102, &shUnit->object_literal_class_cache[216]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[458] /*Promise constructor ...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -22806,7 +22887,7 @@ static SHLegacyValue _163_try(SHRuntime *shr) {
     SHLegacyValue t11;
     SHLegacyValue t12;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =13;
   SHUnit *shUnit = shr->units[unit_index];
@@ -22846,8 +22927,8 @@ L0:
   frame[2] = frame[-8];
   frame[5] = _sh_ljs_undefined();
   locals.t0 = _sh_ljs_call(shr, frame, 1);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1099);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1100);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1103);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1104);
   tryState = 1;
   goto L1;
 
@@ -22874,7 +22955,7 @@ L2:
 L3:
   ;
   locals.t12 = locals.t6;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 1101);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 1105);
   locals.t7 = locals.t8;
   frame[2] = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &locals.t7, &locals.t9);
   frame[5] = _sh_ljs_undefined();
@@ -22890,7 +22971,7 @@ L3:
 
 L4:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[289] /*apply*/, get_read_prop_cache(shUnit) + 1102);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[289] /*apply*/, get_read_prop_cache(shUnit) + 1106);
   frame[1] = locals.t6;
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t5;
@@ -22916,7 +22997,7 @@ L7:
   frame[4] = locals.t4;
   frame[3] = _sh_ljs_undefined();
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1103);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1107);
   _sh_end_try(shr, &jmpBuf);
   _sh_leave(shr, &locals.head, frame);
   return locals.t1;
@@ -22929,7 +23010,7 @@ L8:
   frame[4] = locals.t2;
   frame[3] = _sh_ljs_undefined();
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1104);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1108);
   _sh_end_try(shr, &jmpBuf);
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
@@ -22968,7 +23049,7 @@ static SHLegacyValue _164_then(SHRuntime *shr) {
     SHLegacyValue t13;
     SHLegacyValue t14;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =15;
   SHUnit *shUnit = shr->units[unit_index];
@@ -23009,9 +23090,9 @@ L0:
 L1:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1105);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1106, &shUnit->object_literal_class_cache[215]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[474] /*Promise.prototype.th...*/);
+  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1109);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1110, &shUnit->object_literal_class_cache[217]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[475] /*Promise.prototype.th...*/);
   frame[6] = locals.t3;
   frame[5] = locals.t3;
   frame[4] = locals.t2;
@@ -23023,7 +23104,7 @@ L2:
   ;
   locals.t12 = _sh_ljs_param(frame, 1);
   locals.t11 = _sh_ljs_param(frame, 2);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1107);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1111);
   np1 = _sh_ljs_undefined();
   np0 = _sh_ljs_bool(locals.t1.raw != np1.raw);
   if(_sh_ljs_get_bool(np0)) goto L3;
@@ -23038,8 +23119,8 @@ L3:
 L4:
   ;
   locals.t7 = _sh_ljs_load_from_env(locals.t5, 2);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1108, &shUnit->object_literal_class_cache[216]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1112, &shUnit->object_literal_class_cache[218]);
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L6;
   goto L5;
 
@@ -23050,14 +23131,14 @@ L5:
 
 L6:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1109);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1113);
   locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 63);
   np2 = _sh_ljs_double(0);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[462] /*_x*/, &np2, get_write_prop_cache(shUnit) + 129);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 130);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_x*/, &np2, get_write_prop_cache(shUnit) + 129);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 130);
   np0 = _sh_ljs_null();
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &np0, get_write_prop_cache(shUnit) + 131);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 132);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &np0, get_write_prop_cache(shUnit) + 131);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 132);
   np3 = _sh_ljs_bool(locals.t7.raw == locals.t7.raw);
   if(_sh_ljs_get_bool(np3)) goto L12;
   goto L7;
@@ -23092,16 +23173,16 @@ L9:
   _sh_ljs_store_to_env(shr, locals.t1,np3, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t5, 3);
   np3 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np3, get_write_prop_cache(shUnit) + 133);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &locals.t3, get_write_prop_cache(shUnit) + 134);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np3, get_write_prop_cache(shUnit) + 133);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &locals.t3, get_write_prop_cache(shUnit) + 134);
   locals.t2 = _sh_ljs_load_from_env(locals.t5, 10);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1110);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1114);
   if(_sh_ljs_to_boolean(locals.t1)) goto L10;
   goto L11;
 
 L10:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1111);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1115);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t2;
   frame[3] = locals.t0;
@@ -23119,8 +23200,8 @@ L11:
 L12:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t5, 15);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t1, &locals.t1, get_read_prop_cache(shUnit) + 1112, &shUnit->object_literal_class_cache[217]);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t1, &locals.t1, get_read_prop_cache(shUnit) + 1116, &shUnit->object_literal_class_cache[219]);
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np3)) goto L14;
   goto L13;
 
@@ -23131,8 +23212,8 @@ L13:
 
 L14:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1113);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t12, 128));
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1117);
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t12, 128));
   locals.t1 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np3)) goto L15;
   goto L16;
@@ -23145,8 +23226,8 @@ L16:
   ;
   // PhiInst
   locals.t2 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t2, 64);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[475] /*onFulfilled*/, &locals.t1, get_write_prop_cache(shUnit) + 135);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 128));
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[476] /*onFulfilled*/, &locals.t1, get_write_prop_cache(shUnit) + 135);
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 128));
   locals.t1 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np3)) goto L17;
   goto L18;
@@ -23158,10 +23239,10 @@ L17:
 L18:
   ;
   // PhiInst
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[476] /*onRejected*/, &locals.t1, get_write_prop_cache(shUnit) + 136);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[477] /*onRejected*/, &locals.t1, get_write_prop_cache(shUnit) + 136);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[232] /*promise*/, &locals.t0, get_write_prop_cache(shUnit) + 137);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[477] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 138);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1114);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[478] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 138);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1118);
   np3 = _sh_ljs_double(3);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, np3));
   locals.t3 = locals.t6;
@@ -23172,8 +23253,8 @@ L18:
 L19:
   ;
   // PhiInst
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1115);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1116);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1119);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1120);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t7, np3));
   locals.t3 = locals.t4;
   locals.t1 = locals.t3;
@@ -23184,13 +23265,13 @@ L20:
   ;
   // PhiInst
   locals.t4 = _sh_ljs_load_from_env(locals.t5, 10);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1117);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1121);
   if(_sh_ljs_to_boolean(locals.t3)) goto L21;
   goto L22;
 
 L21:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1118);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1122);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   frame[3] = locals.t1;
@@ -23198,7 +23279,7 @@ L21:
   goto L22;
 L22:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1119);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1123);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t3, np2));
   if(_sh_ljs_get_bool(np0)) goto L27;
   goto L23;
@@ -23215,12 +23296,12 @@ L23:
 
 L24:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t7, get_symbols(shUnit)[460] /*setImmediate*/, get_read_prop_cache(shUnit) + 1120);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t7, get_symbols(shUnit)[461] /*setImmediate*/, get_read_prop_cache(shUnit) + 1124);
   goto L26;
 L25:
   ;
-  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t7, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 1121);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[461] /*enqueueJob*/, get_read_prop_cache(shUnit) + 1122);
+  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t7, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 1125);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[462] /*enqueueJob*/, get_read_prop_cache(shUnit) + 1126);
   goto L26;
 L26:
   ;
@@ -23233,7 +23314,7 @@ L26:
   goto L32;
 L27:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 1123);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1127);
   np0 = _sh_ljs_double(1);
   np2 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t3, np2));
   if(_sh_ljs_get_bool(np2)) goto L31;
@@ -23241,15 +23322,15 @@ L27:
 
 L28:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 1124);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1128);
   np2 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t3, np0));
   if(_sh_ljs_get_bool(np2)) goto L30;
   goto L29;
 
 L29:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 1125);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 1126);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1129);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 1130);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   frame[3] = locals.t2;
@@ -23258,17 +23339,17 @@ L29:
 L30:
   ;
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[462] /*_x*/, &np2, get_write_prop_cache(shUnit) + 139);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 1127);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_x*/, &np2, get_write_prop_cache(shUnit) + 139);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1131);
   locals.t3 = _sh_ljs_new_array(shr, 2);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t3, &locals.t4, 0);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t3, &locals.t2, 1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_A*/, &locals.t3, get_write_prop_cache(shUnit) + 140);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[464] /*_A*/, &locals.t3, get_write_prop_cache(shUnit) + 140);
   goto L32;
 L31:
   ;
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[462] /*_x*/, &np0, get_write_prop_cache(shUnit) + 141);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_A*/, &locals.t2, get_write_prop_cache(shUnit) + 142);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_x*/, &np0, get_write_prop_cache(shUnit) + 141);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[464] /*_A*/, &locals.t2, get_write_prop_cache(shUnit) + 142);
   goto L32;
 L32:
   ;
@@ -23277,7 +23358,7 @@ L32:
 
 L33:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1128);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1132);
   locals.t2 = _sh_ljs_create_environment(shr, NULL, 2);
   _sh_ljs_store_to_env(shr, locals.t2,np1, 0);
   _sh_ljs_store_to_env(shr, locals.t2,np1, 1);
@@ -23288,33 +23369,33 @@ L33:
 
 L34:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 253));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(np2)) goto L35;
   goto L36;
 
 L35:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 383));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np2)) goto L96;
   goto L36;
 
 L36:
   ;
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1129, &shUnit->object_literal_class_cache[218]);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1133, &shUnit->object_literal_class_cache[220]);
   frame[3] = _sh_ljs_create_closure(shr, &locals.t2, _242__32_, &s_function_info_table[242], shUnit);
   frame[6] = locals.t3;
   frame[5] = locals.t3;
   frame[4] = locals.t1;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
   locals.t8 = _sh_ljs_load_from_env(locals.t2, 0);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 383));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t8, 128));
   if(_sh_ljs_get_bool(np2)) goto L95;
   goto L37;
 
 L37:
   ;
   locals.t7 = _sh_ljs_load_from_env(locals.t2, 1);
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 383));
+  np2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 128));
   if(_sh_ljs_get_bool(np2)) goto L95;
   goto L38;
 
@@ -23322,8 +23403,8 @@ L38:
   ;
   locals.t4 = _sh_ljs_load_from_env(locals.t5, 10);
   locals.t13 = _sh_ljs_load_from_env(locals.t5, 2);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1130, &shUnit->object_literal_class_cache[219]);
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1134, &shUnit->object_literal_class_cache[221]);
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np5)) goto L40;
   goto L39;
 
@@ -23334,13 +23415,13 @@ L39:
 
 L40:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1131);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1135);
   locals.t2 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t2, 65);
   np2 = _sh_ljs_double(0);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[462] /*_x*/, &np2, get_write_prop_cache(shUnit) + 143);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 144);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[459] /*_z*/, &np0, get_write_prop_cache(shUnit) + 145);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 146);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[463] /*_x*/, &np2, get_write_prop_cache(shUnit) + 143);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 144);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[460] /*_z*/, &np0, get_write_prop_cache(shUnit) + 145);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 146);
   np3 = _sh_ljs_bool(locals.t13.raw == locals.t13.raw);
   if(_sh_ljs_get_bool(np3)) goto L46;
   goto L41;
@@ -23375,15 +23456,15 @@ L43:
   _sh_ljs_store_to_env(shr, locals.t3,np3, 1);
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 3);
   np3 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[458] /*_y*/, &np3, get_write_prop_cache(shUnit) + 147);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[459] /*_z*/, &locals.t9, get_write_prop_cache(shUnit) + 148);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1132);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[459] /*_y*/, &np3, get_write_prop_cache(shUnit) + 147);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[460] /*_z*/, &locals.t9, get_write_prop_cache(shUnit) + 148);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1136);
   if(_sh_ljs_to_boolean(locals.t3)) goto L44;
   goto L45;
 
 L44:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1133);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1137);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   frame[3] = locals.t2;
@@ -23401,8 +23482,8 @@ L45:
 L46:
   ;
   locals.t3 = _sh_ljs_load_from_env(locals.t5, 15);
-  locals.t9 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1134, &shUnit->object_literal_class_cache[220]);
-  np4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  locals.t9 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1138, &shUnit->object_literal_class_cache[222]);
+  np4 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np4)) goto L48;
   goto L47;
 
@@ -23413,8 +23494,8 @@ L47:
 
 L48:
   ;
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1135);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t12, 128));
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1139);
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t12, 128));
   locals.t10 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np3)) goto L49;
   goto L50;
@@ -23427,8 +23508,8 @@ L50:
   ;
   // PhiInst
   locals.t9 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t9, 66);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t9, get_symbols(shUnit)[475] /*onFulfilled*/, &locals.t10, get_write_prop_cache(shUnit) + 149);
-  np3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t11, 128));
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t9, get_symbols(shUnit)[476] /*onFulfilled*/, &locals.t10, get_write_prop_cache(shUnit) + 149);
+  np3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t11, 128));
   locals.t10 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np3)) goto L51;
   goto L52;
@@ -23440,10 +23521,10 @@ L51:
 L52:
   ;
   // PhiInst
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t9, get_symbols(shUnit)[476] /*onRejected*/, &locals.t10, get_write_prop_cache(shUnit) + 150);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t9, get_symbols(shUnit)[477] /*onRejected*/, &locals.t10, get_write_prop_cache(shUnit) + 150);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t9, get_symbols(shUnit)[232] /*promise*/, &locals.t2, get_write_prop_cache(shUnit) + 151);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t9, get_symbols(shUnit)[477] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 152);
-  locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1136);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t9, get_symbols(shUnit)[478] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 152);
+  locals.t10 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1140);
   np3 = _sh_ljs_double(3);
   np6 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t10, np3));
   locals.t10 = locals.t6;
@@ -23454,8 +23535,8 @@ L52:
 L53:
   ;
   // PhiInst
-  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1137);
-  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1138);
+  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1141);
+  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t11,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1142);
   np6 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t12, np3));
   locals.t10 = locals.t11;
   locals.t6 = locals.t10;
@@ -23466,13 +23547,13 @@ L54:
   ;
   // PhiInst
   locals.t10 = _sh_ljs_load_from_env(locals.t5, 10);
-  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1139);
+  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1143);
   if(_sh_ljs_to_boolean(locals.t11)) goto L55;
   goto L56;
 
 L55:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1140);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1144);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t10;
   frame[3] = locals.t6;
@@ -23480,7 +23561,7 @@ L55:
   goto L56;
 L56:
   ;
-  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1141);
+  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1145);
   np6 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t11, np2));
   if(_sh_ljs_get_bool(np6)) goto L61;
   goto L57;
@@ -23497,12 +23578,12 @@ L57:
 
 L58:
   ;
-  locals.t12 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t14, get_symbols(shUnit)[460] /*setImmediate*/, get_read_prop_cache(shUnit) + 1142);
+  locals.t12 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t14, get_symbols(shUnit)[461] /*setImmediate*/, get_read_prop_cache(shUnit) + 1146);
   goto L60;
 L59:
   ;
-  locals.t14 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t14, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 1143);
-  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t14,get_symbols(shUnit)[461] /*enqueueJob*/, get_read_prop_cache(shUnit) + 1144);
+  locals.t14 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t14, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 1147);
+  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t14,get_symbols(shUnit)[462] /*enqueueJob*/, get_read_prop_cache(shUnit) + 1148);
   goto L60;
 L60:
   ;
@@ -23515,7 +23596,7 @@ L60:
   goto L66;
 L61:
   ;
-  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 1145);
+  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1149);
   np6 = _sh_ljs_double(1);
   np7 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t11, np2));
   if(_sh_ljs_get_bool(np7)) goto L65;
@@ -23523,15 +23604,15 @@ L61:
 
 L62:
   ;
-  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 1146);
+  locals.t11 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1150);
   np7 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t11, np6));
   if(_sh_ljs_get_bool(np7)) goto L64;
   goto L63;
 
 L63:
   ;
-  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 1147);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 1148);
+  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1151);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 1152);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t12;
   frame[3] = locals.t9;
@@ -23540,21 +23621,21 @@ L63:
 L64:
   ;
   np7 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[462] /*_x*/, &np7, get_write_prop_cache(shUnit) + 153);
-  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 1149);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[463] /*_x*/, &np7, get_write_prop_cache(shUnit) + 153);
+  locals.t12 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1153);
   locals.t11 = _sh_ljs_new_array(shr, 2);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t11, &locals.t12, 0);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t11, &locals.t9, 1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[463] /*_A*/, &locals.t11, get_write_prop_cache(shUnit) + 154);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[464] /*_A*/, &locals.t11, get_write_prop_cache(shUnit) + 154);
   goto L66;
 L65:
   ;
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[462] /*_x*/, &np6, get_write_prop_cache(shUnit) + 155);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[463] /*_A*/, &locals.t9, get_write_prop_cache(shUnit) + 156);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[463] /*_x*/, &np6, get_write_prop_cache(shUnit) + 155);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[464] /*_A*/, &locals.t9, get_write_prop_cache(shUnit) + 156);
   goto L66;
 L66:
   ;
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1150, &shUnit->object_literal_class_cache[221]);
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1154, &shUnit->object_literal_class_cache[223]);
   if(_sh_ljs_get_bool(np5)) goto L68;
   goto L67;
 
@@ -23565,12 +23646,12 @@ L67:
 
 L68:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1151);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1155);
   locals.t4 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t4, 67);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[462] /*_x*/, &np2, get_write_prop_cache(shUnit) + 157);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 158);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[459] /*_z*/, &np0, get_write_prop_cache(shUnit) + 159);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 160);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[463] /*_x*/, &np2, get_write_prop_cache(shUnit) + 157);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 158);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[460] /*_z*/, &np0, get_write_prop_cache(shUnit) + 159);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 160);
   locals.t6 = _sh_ljs_load_from_env(locals.t5, 2);
   np5 = _sh_ljs_bool(locals.t13.raw == locals.t6.raw);
   if(_sh_ljs_get_bool(np5)) goto L74;
@@ -23606,15 +23687,15 @@ L71:
   _sh_ljs_store_to_env(shr, locals.t6,np5, 1);
   locals.t9 = _sh_ljs_load_from_env(locals.t5, 3);
   np5 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[458] /*_y*/, &np5, get_write_prop_cache(shUnit) + 161);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[459] /*_z*/, &locals.t9, get_write_prop_cache(shUnit) + 162);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1152);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[459] /*_y*/, &np5, get_write_prop_cache(shUnit) + 161);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[460] /*_z*/, &locals.t9, get_write_prop_cache(shUnit) + 162);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1156);
   if(_sh_ljs_to_boolean(locals.t6)) goto L72;
   goto L73;
 
 L72:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1153);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t10,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1157);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t10;
   frame[3] = locals.t4;
@@ -23631,7 +23712,7 @@ L73:
   goto L74;
 L74:
   ;
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1154, &shUnit->object_literal_class_cache[222]);
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1158, &shUnit->object_literal_class_cache[224]);
   if(_sh_ljs_get_bool(np4)) goto L76;
   goto L75;
 
@@ -23642,8 +23723,8 @@ L75:
 
 L76:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1155);
-  np4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t8, 128));
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1159);
+  np4 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t8, 128));
   locals.t6 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np4)) goto L77;
   goto L78;
@@ -23656,8 +23737,8 @@ L78:
   ;
   // PhiInst
   locals.t3 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t3, 68);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[475] /*onFulfilled*/, &locals.t6, get_write_prop_cache(shUnit) + 163);
-  np4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 128));
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[476] /*onFulfilled*/, &locals.t6, get_write_prop_cache(shUnit) + 163);
+  np4 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 128));
   locals.t6 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np4)) goto L79;
   goto L80;
@@ -23669,10 +23750,10 @@ L79:
 L80:
   ;
   // PhiInst
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[476] /*onRejected*/, &locals.t6, get_write_prop_cache(shUnit) + 164);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[477] /*onRejected*/, &locals.t6, get_write_prop_cache(shUnit) + 164);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[232] /*promise*/, &locals.t4, get_write_prop_cache(shUnit) + 165);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[477] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 166);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1156);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[478] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 166);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1160);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, np3));
   locals.t4 = locals.t2;
   locals.t2 = locals.t4;
@@ -23682,8 +23763,8 @@ L80:
 L81:
   ;
   // PhiInst
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1157);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1158);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1161);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1162);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t7, np3));
   locals.t4 = locals.t6;
   locals.t2 = locals.t4;
@@ -23694,13 +23775,13 @@ L82:
   ;
   // PhiInst
   locals.t6 = _sh_ljs_load_from_env(locals.t5, 10);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1159);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1163);
   if(_sh_ljs_to_boolean(locals.t4)) goto L83;
   goto L84;
 
 L83:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1160);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[258] /*_B*/, get_read_prop_cache(shUnit) + 1164);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t6;
   frame[3] = locals.t2;
@@ -23708,7 +23789,7 @@ L83:
   goto L84;
 L84:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1161);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1165);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, np2));
   if(_sh_ljs_get_bool(np0)) goto L89;
   goto L85;
@@ -23725,12 +23806,12 @@ L85:
 
 L86:
   ;
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[460] /*setImmediate*/, get_read_prop_cache(shUnit) + 1162);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[461] /*setImmediate*/, get_read_prop_cache(shUnit) + 1166);
   goto L88;
 L87:
   ;
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 1163);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[461] /*enqueueJob*/, get_read_prop_cache(shUnit) + 1164);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t6, get_symbols(shUnit)[246] /*HermesInternal*/, get_read_prop_cache(shUnit) + 1167);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[462] /*enqueueJob*/, get_read_prop_cache(shUnit) + 1168);
   goto L88;
 L88:
   ;
@@ -23743,7 +23824,7 @@ L88:
   goto L94;
 L89:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 1165);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1169);
   np0 = _sh_ljs_double(1);
   np2 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, np2));
   if(_sh_ljs_get_bool(np2)) goto L93;
@@ -23751,15 +23832,15 @@ L89:
 
 L90:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 1166);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1170);
   np2 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, np0));
   if(_sh_ljs_get_bool(np2)) goto L92;
   goto L91;
 
 L91:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 1167);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[448] /*push*/, get_read_prop_cache(shUnit) + 1168);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1171);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[449] /*push*/, get_read_prop_cache(shUnit) + 1172);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t5;
   frame[3] = locals.t3;
@@ -23768,17 +23849,17 @@ L91:
 L92:
   ;
   np1 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[462] /*_x*/, &np1, get_write_prop_cache(shUnit) + 167);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[463] /*_A*/, get_read_prop_cache(shUnit) + 1169);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[463] /*_x*/, &np1, get_write_prop_cache(shUnit) + 167);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[464] /*_A*/, get_read_prop_cache(shUnit) + 1173);
   locals.t4 = _sh_ljs_new_array(shr, 2);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t4, &locals.t5, 0);
   _sh_ljs_define_own_in_dense_array(shr, &locals.t4, &locals.t3, 1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[463] /*_A*/, &locals.t4, get_write_prop_cache(shUnit) + 168);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[464] /*_A*/, &locals.t4, get_write_prop_cache(shUnit) + 168);
   goto L94;
 L93:
   ;
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[462] /*_x*/, &np0, get_write_prop_cache(shUnit) + 169);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[463] /*_A*/, &locals.t3, get_write_prop_cache(shUnit) + 170);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[463] /*_x*/, &np0, get_write_prop_cache(shUnit) + 169);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[464] /*_A*/, &locals.t3, get_write_prop_cache(shUnit) + 170);
   goto L94;
 L94:
   ;
@@ -23789,9 +23870,9 @@ L94:
 L95:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1170);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1171, &shUnit->object_literal_class_cache[223]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[456] /*Promise capability r...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1174);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1175, &shUnit->object_literal_class_cache[225]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise capability r...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -23802,9 +23883,9 @@ L95:
 L96:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1172);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1173, &shUnit->object_literal_class_cache[224]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[457] /*Promise constructor ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1176);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1177, &shUnit->object_literal_class_cache[226]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[458] /*Promise constructor ...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -23820,7 +23901,7 @@ static SHLegacyValue _165_catch(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -23834,7 +23915,7 @@ static SHLegacyValue _165_catch(SHRuntime *shr) {
 L0:
   ;
   locals.t2 = frame[-8];
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1174);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1178);
   np0 = _sh_ljs_undefined();
   frame[1] = _sh_ljs_param(frame, 1);
   frame[5] = _sh_ljs_undefined();
@@ -23855,7 +23936,7 @@ static SHLegacyValue _166_finally(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -23882,21 +23963,21 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L6;
   goto L3;
 
 L3:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1175);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[13] /*constructor*/, get_read_prop_cache(shUnit) + 1179);
   _sh_ljs_store_to_env(shr, locals.t0,locals.t2, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   locals.t2 = locals.t1;
   locals.t1 = locals.t2;
   if(_sh_ljs_get_bool(np0)) goto L5;
@@ -23916,7 +23997,7 @@ L5:
   ;
   // PhiInst
   // PhiInst
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1176);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1180);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
@@ -23929,9 +24010,9 @@ L5:
 L6:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1177);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1178, &shUnit->object_literal_class_cache[225]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[478] /*Promise.prototype.fi...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1181);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1182, &shUnit->object_literal_class_cache[227]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[479] /*Promise.prototype.fi...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -23947,7 +24028,7 @@ static SHLegacyValue _167_Handler(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -23962,10 +24043,10 @@ static SHLegacyValue _167_Handler(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = frame[-6];
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1179);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1183);
   locals.t1 = _sh_ljs_param(frame, 1);
   np0 = _sh_ljs_null();
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   locals.t2 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np1)) goto L1;
   goto L2;
@@ -23979,8 +24060,8 @@ L2:
   // PhiInst
   locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 69);
   locals.t1 = _sh_ljs_param(frame, 2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[475] /*onFulfilled*/, &locals.t2, get_write_prop_cache(shUnit) + 171);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[476] /*onFulfilled*/, &locals.t2, get_write_prop_cache(shUnit) + 171);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   locals.t2 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
@@ -23993,9 +24074,9 @@ L4:
   ;
   // PhiInst
   locals.t1 = _sh_ljs_param(frame, 3);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[476] /*onRejected*/, &locals.t2, get_write_prop_cache(shUnit) + 172);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[477] /*onRejected*/, &locals.t2, get_write_prop_cache(shUnit) + 172);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[232] /*promise*/, &locals.t1, get_write_prop_cache(shUnit) + 173);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[477] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 174);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[478] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 174);
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
@@ -24007,7 +24088,7 @@ static SHLegacyValue _168__14_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24020,8 +24101,8 @@ static SHLegacyValue _168__14_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 15);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1180, &shUnit->object_literal_class_cache[226]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1184, &shUnit->object_literal_class_cache[228]);
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -24033,9 +24114,9 @@ L1:
 L2:
   ;
   locals.t1 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1181);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1185);
   np0 = _sh_ljs_null();
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   locals.t2 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
@@ -24049,8 +24130,8 @@ L4:
   // PhiInst
   locals.t1 = _sh_ljs_param(frame, 2);
   locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 70);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[475] /*onFulfilled*/, &locals.t2, get_write_prop_cache(shUnit) + 175);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[476] /*onFulfilled*/, &locals.t2, get_write_prop_cache(shUnit) + 175);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   locals.t2 = _sh_ljs_null();
   if(_sh_ljs_get_bool(np1)) goto L5;
   goto L6;
@@ -24063,10 +24144,10 @@ L6:
   ;
   // PhiInst
   locals.t1 = _sh_ljs_param(frame, 3);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[476] /*onRejected*/, &locals.t2, get_write_prop_cache(shUnit) + 176);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[477] /*onRejected*/, &locals.t2, get_write_prop_cache(shUnit) + 176);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[232] /*promise*/, &np0, get_write_prop_cache(shUnit) + 177);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[477] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 178);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[477] /*errorPromise*/, &locals.t1, get_write_prop_cache(shUnit) + 179);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[478] /*errorPromise*/, &np0, get_write_prop_cache(shUnit) + 178);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[478] /*errorPromise*/, &locals.t1, get_write_prop_cache(shUnit) + 179);
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
@@ -24083,7 +24164,7 @@ static SHLegacyValue _169__15_(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24103,8 +24184,8 @@ L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t4 = _sh_ljs_load_from_env(locals.t1, 10);
   locals.t7 = _sh_ljs_load_from_env(locals.t1, 2);
-  locals.t0 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1182, &shUnit->object_literal_class_cache[227]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  locals.t0 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1186, &shUnit->object_literal_class_cache[229]);
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -24115,14 +24196,14 @@ L1:
 
 L2:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1183);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1187);
   locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 71);
   np1 = _sh_ljs_double(0);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[462] /*_x*/, &np1, get_write_prop_cache(shUnit) + 180);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np1, get_write_prop_cache(shUnit) + 181);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_x*/, &np1, get_write_prop_cache(shUnit) + 180);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np1, get_write_prop_cache(shUnit) + 181);
   np0 = _sh_ljs_null();
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &np0, get_write_prop_cache(shUnit) + 182);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[463] /*_A*/, &np0, get_write_prop_cache(shUnit) + 183);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &np0, get_write_prop_cache(shUnit) + 182);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[464] /*_A*/, &np0, get_write_prop_cache(shUnit) + 183);
   np0 = _sh_ljs_bool(locals.t7.raw == locals.t7.raw);
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L3;
@@ -24158,15 +24239,15 @@ L5:
   _sh_ljs_store_to_env(shr, locals.t2,np2, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 3);
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 184);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_z*/, &locals.t3, get_write_prop_cache(shUnit) + 185);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1184);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 184);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[460] /*_z*/, &locals.t3, get_write_prop_cache(shUnit) + 185);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1188);
   if(_sh_ljs_to_boolean(locals.t2)) goto L6;
   goto L7;
 
 L6:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1185);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1189);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   frame[3] = locals.t0;
@@ -24200,7 +24281,7 @@ static SHLegacyValue _170__16_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24265,13 +24346,13 @@ L5:
 
 L6:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  np5 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np5)) goto L7;
   goto L8;
 
 L7:
   ;
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np5 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np5)) goto L17;
   goto L8;
 
@@ -24279,8 +24360,8 @@ L8:
   ;
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 10);
   locals.t8 = _sh_ljs_load_from_env(locals.t0, 2);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1186, &shUnit->object_literal_class_cache[228]);
-  np5 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 128));
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1190, &shUnit->object_literal_class_cache[230]);
+  np5 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np5)) goto L10;
   goto L9;
 
@@ -24291,12 +24372,12 @@ L9:
 
 L10:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1187);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1191);
   locals.t1 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t1, 72);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[462] /*_x*/, &np0, get_write_prop_cache(shUnit) + 186);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np0, get_write_prop_cache(shUnit) + 187);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &np4, get_write_prop_cache(shUnit) + 188);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_A*/, &np4, get_write_prop_cache(shUnit) + 189);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[463] /*_x*/, &np0, get_write_prop_cache(shUnit) + 186);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np0, get_write_prop_cache(shUnit) + 187);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &np4, get_write_prop_cache(shUnit) + 188);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[464] /*_A*/, &np4, get_write_prop_cache(shUnit) + 189);
   np4 = _sh_ljs_bool(locals.t8.raw == locals.t8.raw);
   if(_sh_ljs_get_bool(np4)) goto L16;
   goto L11;
@@ -24329,15 +24410,15 @@ L13:
   _sh_ljs_store_to_env(shr, locals.t3,np2, 1);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 3);
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 190);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 191);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1188);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 190);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 191);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1192);
   if(_sh_ljs_to_boolean(locals.t3)) goto L14;
   goto L15;
 
 L14:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1189);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1193);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t5;
   frame[3] = locals.t1;
@@ -24439,7 +24520,7 @@ static SHLegacyValue _171_getDunder(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24453,8 +24534,7 @@ L0:
   ;
   locals.t2 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t3 = _sh_ljs_param(frame, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t2, 0);
-  np0 = _sh_ljs_null();
-  np0 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t3, &np0));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 257));
   locals.t0 = locals.t3;
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
@@ -24486,7 +24566,7 @@ static SHLegacyValue _172_f(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24503,7 +24583,7 @@ static SHLegacyValue _173__17_(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24520,7 +24600,7 @@ static SHLegacyValue _174_f_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24539,7 +24619,7 @@ static SHLegacyValue _175_throwTypeError(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 9);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24549,8 +24629,8 @@ static SHLegacyValue _175_throwTypeError(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1190);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1191, &shUnit->object_literal_class_cache[229]);
+  locals.t0 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1194);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1195, &shUnit->object_literal_class_cache[231]);
   frame[3] = locals.t0;
   frame[2] = locals.t0;
   frame[1] = locals.t1;
@@ -24568,7 +24648,7 @@ static SHLegacyValue _176__18_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24592,7 +24672,7 @@ L0:
 
 L1:
   ;
-  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[479] /*callee*/);
+  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[480] /*callee*/);
   locals.t2 = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &locals.t2, &locals.t1);
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 0);
   tryState = 0;
@@ -24617,12 +24697,12 @@ L4:
   frame[4] = _sh_ljs_load_from_env(locals.t2, 9);
   _sh_ljs_reify_arguments_strict(shr, frame, &locals.t1);
   locals.t1 = locals.t1;
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[479] /*callee*/);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[480] /*callee*/);
   frame[2] = locals.t1;
   frame[5] = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
   locals.t1 = _sh_ljs_call(shr, frame, 2);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1192);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1196);
   tryState = 0;
   goto L5;
 
@@ -24662,7 +24742,7 @@ static SHLegacyValue _177_stringToPath(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24676,7 +24756,7 @@ static SHLegacyValue _178_getBaseIntrinsic(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24717,7 +24797,7 @@ static SHLegacyValue _179_GetIntrinsic(SHRuntime *shr) {
     SHLegacyValue t25;
     SHLegacyValue t26;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =27;
   SHUnit *shUnit = shr->units[unit_index];
@@ -24757,23 +24837,22 @@ static SHLegacyValue _179_GetIntrinsic(SHRuntime *shr) {
   SHLegacyValue np6 = _sh_ljs_undefined();
   SHLegacyValue np7 = _sh_ljs_undefined();
   SHLegacyValue np8 = _sh_ljs_undefined();
-  SHLegacyValue np9 = _sh_ljs_undefined();
 
 L0:
   ;
   // AllocStackInst
-  np8 = _sh_ljs_undefined();
+  np7 = _sh_ljs_undefined();
   np0 = _sh_ljs_undefined();
   locals.t16 = _sh_ljs_param(frame, 1);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t16, 507));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t16, 4));
   if(_sh_ljs_get_bool(np1)) goto L60;
   goto L1;
 
 L1:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1193);
-  np7 = _sh_ljs_double(0);
-  np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t0, np7));
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t16,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1197);
+  np6 = _sh_ljs_double(0);
+  np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t0, np6));
   if(_sh_ljs_get_bool(np1)) goto L60;
   goto L2;
 
@@ -24782,34 +24861,34 @@ L2:
   locals.t15 = _sh_ljs_param(frame, 2);
   np0 = np0;
   locals.t0 = _sh_ljs_get_arguments_length(shr, frame, &np0);
-  np6 = _sh_ljs_double(1);
-  np0 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t0, &np6));
+  np5 = _sh_ljs_double(1);
+  np0 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t0, &np5));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L4;
 
 L3:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t15, 495));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t15, 16));
   if(_sh_ljs_get_bool(np0)) goto L59;
   goto L4;
 
 L4:
   ;
   locals.t14 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  frame[5] = _sh_ljs_load_from_env(locals.t14, 7);
-  frame[3] = _sh_ljs_create_regexp(shr, shUnit, get_symbols(shUnit)[480], get_symbols(shUnit)[245], 4);
+  frame[3] = _sh_ljs_create_regexp(shr, shUnit, get_symbols(shUnit)[481], get_symbols(shUnit)[245], 4);
   frame[6] = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t16;
   locals.t0 = _sh_ljs_call(shr, frame, 2);
-  np5 = _sh_ljs_null();
-  np0 = _sh_ljs_bool(locals.t0.raw == np5.raw);
+  np0 = _sh_ljs_null();
+  np0 = _sh_ljs_bool(locals.t0.raw == np0.raw);
   if(_sh_ljs_get_bool(np0)) goto L58;
   goto L5;
 
 L5:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t14, 10);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L6;
 
@@ -24834,7 +24913,7 @@ L7:
   frame[3] = locals.t16;
   frame[2] = _sh_ljs_double(-1);
   locals.t1 = _sh_ljs_call(shr, frame, 2);
-  locals.t13 = _sh_ljs_get_string(shr, get_symbols(shUnit)[481] /*%*/);
+  locals.t13 = _sh_ljs_get_string(shr, get_symbols(shUnit)[482] /*%*/);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t0, locals.t13));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L9;
@@ -24869,8 +24948,8 @@ L11:
   frame[4] = _sh_ljs_undefined();
   frame[3] = locals.t16;
   locals.t0 = _sh_ljs_call(shr, frame, 3);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1194);
-  np0 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t0, &np7));
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1198);
+  np0 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t0, &np6));
   locals.t11 = _sh_ljs_get_string(shr, get_symbols(shUnit)[245] /**/);
   if(_sh_ljs_get_bool(np0)) goto L12;
   goto L13;
@@ -24884,7 +24963,7 @@ L13:
   // PhiInst
   locals.t1 = _sh_ljs_load_from_env(locals.t14, 11);
   locals.t0 = _sh_ljs_add_rjs_inline(shr, &locals.t13, &locals.t11);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L15;
   goto L14;
 
@@ -24935,10 +25014,10 @@ L17:
 L18:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1195);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1196, &shUnit->object_literal_class_cache[235]);
-  locals.t7 = _sh_ljs_get_string(shr, get_symbols(shUnit)[482] /* does not exist!*/);
-  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[483] /*intrinsic */);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1199);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1200, &shUnit->object_literal_class_cache[237]);
+  locals.t7 = _sh_ljs_get_string(shr, get_symbols(shUnit)[483] /* does not exist!*/);
+  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[484] /*intrinsic */);
   frame[3] = _sh_string_concat(shr, 3, &locals.t2, &locals.t6, &locals.t7);
   frame[6] = locals.t4;
   frame[5] = locals.t4;
@@ -24950,7 +25029,7 @@ L18:
 L19:
   ;
   locals.t0 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t0);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 1));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 1));
   if(_sh_ljs_get_bool(np0)) goto L20;
   goto L22;
 
@@ -24962,10 +25041,10 @@ L20:
 L21:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1197);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1198, &shUnit->object_literal_class_cache[236]);
-  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[484] /* exists, but is not ...*/);
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[483] /*intrinsic */);
+  locals.t3 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1201);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t3, &locals.t3, get_read_prop_cache(shUnit) + 1202, &shUnit->object_literal_class_cache[238]);
+  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[485] /* exists, but is not ...*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[484] /*intrinsic */);
   frame[3] = _sh_string_concat(shr, 3, &locals.t1, &locals.t6, &locals.t4);
   frame[6] = locals.t3;
   frame[5] = locals.t3;
@@ -24998,15 +25077,15 @@ L23:
 L24:
   ;
   // PhiInst
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1199);
-  np0 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np6, &locals.t1));
-  locals.t9 = _sh_ljs_get_string(shr, get_symbols(shUnit)[485] /*originalValue*/);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1203);
+  np0 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np5, &locals.t1));
+  locals.t9 = _sh_ljs_get_string(shr, get_symbols(shUnit)[486] /*originalValue*/);
   locals.t8 = _sh_ljs_get_string(shr, get_symbols(shUnit)[10] /*get*/);
-  locals.t7 = _sh_ljs_get_string(shr, get_symbols(shUnit)[486] /*.*/);
+  locals.t7 = _sh_ljs_get_string(shr, get_symbols(shUnit)[487] /*.*/);
   locals.t6 = _sh_ljs_get_string(shr, get_symbols(shUnit)[13] /*constructor*/);
-  locals.t5 = _sh_ljs_get_string(shr, get_symbols(shUnit)[487] /*`*/);
-  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[488] /*'*/);
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[489] /*\"*/);
+  locals.t5 = _sh_ljs_get_string(shr, get_symbols(shUnit)[488] /*`*/);
+  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[489] /*'*/);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[490] /*\"*/);
   locals.t2 = _sh_ljs_bool(true);
   np1 = _sh_ljs_double(1);
   np2 = _sh_ljs_bool(false);
@@ -25111,7 +25190,7 @@ L35:
 
 L36:
   ;
-  np0 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t1, &np5));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 257));
   locals.t18 = locals.t2;
   locals.t17 = locals.t1;
   if(_sh_ljs_get_bool(np0)) goto L37;
@@ -25131,11 +25210,11 @@ L38:
 L39:
   ;
   locals.t22 = _sh_ljs_get_global_object(shr);
-  locals.t25 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t22, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1200);
-  locals.t22 = _sh_ljs_get_string(shr, get_symbols(shUnit)[490] /*base intrinsic for */);
+  locals.t25 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t22, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1204);
+  locals.t22 = _sh_ljs_get_string(shr, get_symbols(shUnit)[491] /*base intrinsic for */);
   locals.t26 = _sh_ljs_add_rjs_inline(shr, &locals.t22, &locals.t16);
-  locals.t24 = _sh_ljs_create_this(shr, &locals.t25, &locals.t25, get_read_prop_cache(shUnit) + 1201, &shUnit->object_literal_class_cache[234]);
-  locals.t22 = _sh_ljs_get_string(shr, get_symbols(shUnit)[491] /* exists, but the pro...*/);
+  locals.t24 = _sh_ljs_create_this(shr, &locals.t25, &locals.t25, get_read_prop_cache(shUnit) + 1205, &shUnit->object_literal_class_cache[236]);
+  locals.t22 = _sh_ljs_get_string(shr, get_symbols(shUnit)[492] /* exists, but the pro...*/);
   frame[3] = _sh_string_concat(shr, 2, &locals.t26, &locals.t22);
   frame[6] = locals.t25;
   frame[5] = locals.t25;
@@ -25147,7 +25226,7 @@ L39:
 L40:
   ;
   _sh_leave(shr, &locals.head, frame);
-  return np8;
+  return np7;
 
 L41:
   ;
@@ -25157,8 +25236,8 @@ L41:
 
 L42:
   ;
-  locals.t22 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1202);
-  np0 = _sh_ljs_double(_sh_ljs_get_double(np1) + _sh_ljs_get_double(np6));
+  locals.t22 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1206);
+  np0 = _sh_ljs_double(_sh_ljs_get_double(np1) + _sh_ljs_get_double(np5));
   np0 = _sh_ljs_bool(_sh_ljs_greater_equal_rjs_inline(shr, &np0, &locals.t22));
   if(_sh_ljs_get_bool(np0)) goto L44;
   goto L43;
@@ -25188,20 +25267,20 @@ L44:
 
 L45:
   ;
-  np9 = _sh_ljs_is_in_rjs(shr, &locals.t8, &locals.t24);
-  if(_sh_ljs_get_bool(np9)) goto L46;
+  np8 = _sh_ljs_is_in_rjs(shr, &locals.t8, &locals.t24);
+  if(_sh_ljs_get_bool(np8)) goto L46;
   goto L48;
 
 L46:
   ;
-  locals.t25 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1203);
-  np9 = _sh_ljs_is_in_rjs(shr, &locals.t9, &locals.t25);
-  if(_sh_ljs_get_bool(np9)) goto L48;
+  locals.t25 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1207);
+  np8 = _sh_ljs_is_in_rjs(shr, &locals.t9, &locals.t25);
+  if(_sh_ljs_get_bool(np8)) goto L48;
   goto L47;
 
 L47:
   ;
-  locals.t21 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1204);
+  locals.t21 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t24,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1208);
   locals.t22 = np0;
   goto L49;
 L48:
@@ -25240,8 +25319,8 @@ L53:
   ;
   // PhiInst
   // PhiInst
-  np1 = _sh_ljs_double(_sh_ljs_get_double(np1) + _sh_ljs_get_double(np6));
-  locals.t19 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1205);
+  np1 = _sh_ljs_double(_sh_ljs_get_double(np1) + _sh_ljs_get_double(np5));
+  locals.t19 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t12,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1209);
   np0 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np1, &locals.t19));
   locals.t2 = locals.t18;
   locals.t1 = locals.t17;
@@ -25258,9 +25337,9 @@ L54:
 L55:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1206);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1207, &shUnit->object_literal_class_cache[233]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[492] /*property names with ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1210);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1211, &shUnit->object_literal_class_cache[235]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[493] /*property names with ...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -25271,9 +25350,9 @@ L55:
 L56:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1208);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1209, &shUnit->object_literal_class_cache[237]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[493] /*invalid intrinsic sy...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1212);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1213, &shUnit->object_literal_class_cache[239]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[494] /*invalid intrinsic sy...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -25284,9 +25363,9 @@ L56:
 L57:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1210);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1211, &shUnit->object_literal_class_cache[238]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[494] /*invalid intrinsic sy...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1214);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1215, &shUnit->object_literal_class_cache[240]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[495] /*invalid intrinsic sy...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -25297,9 +25376,9 @@ L57:
 L58:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1212);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1213, &shUnit->object_literal_class_cache[232]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[495] /*`%` may not be prese...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[196] /*SyntaxError*/, get_read_prop_cache(shUnit) + 1216);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1217, &shUnit->object_literal_class_cache[234]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[496] /*`%` may not be prese...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -25310,9 +25389,9 @@ L58:
 L59:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1214);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1215, &shUnit->object_literal_class_cache[231]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[496] /*\"allowMissing\" argum...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1218);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1219, &shUnit->object_literal_class_cache[233]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[497] /*\"allowMissing\" argum...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -25323,9 +25402,9 @@ L59:
 L60:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1216);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1217, &shUnit->object_literal_class_cache[230]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[497] /*intrinsic name must ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1220);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1221, &shUnit->object_literal_class_cache[232]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[498] /*intrinsic name must ...*/);
   frame[6] = locals.t2;
   frame[5] = locals.t2;
   frame[4] = locals.t1;
@@ -25339,7 +25418,7 @@ static SHLegacyValue _180_get_2_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25355,7 +25434,7 @@ static SHLegacyValue _181__19_(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25376,7 +25455,7 @@ static SHLegacyValue _182_isES6ClassFunction(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25399,7 +25478,7 @@ L1:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t4 = _sh_ljs_param(frame, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 0);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1218);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1222);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t3.raw) goto L3;
 else goto L2;
 
@@ -25424,7 +25503,7 @@ L4:
   ;
   // PhiInst
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 4);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[498] /*test*/, get_read_prop_cache(shUnit) + 1219);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[499] /*test*/, get_read_prop_cache(shUnit) + 1223);
   locals.t0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t2;
@@ -25472,7 +25551,7 @@ static SHLegacyValue _183_tryFunctionToStr(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25506,7 +25585,7 @@ L1:
 L2:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 0);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1220);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1224);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t3.raw) goto L4;
 else goto L3;
 
@@ -25577,7 +25656,7 @@ static SHLegacyValue _184_isDocumentDotAll(SHRuntime *shr) {
   struct {
     SHLocals head;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =0;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25601,7 +25680,7 @@ static SHLegacyValue _185_isDocumentDotAll_1_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25634,13 +25713,13 @@ L1:
 
 L2:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 1));
+  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 1));
   if(_sh_ljs_get_bool(locals.t0)) goto L4;
   goto L3;
 
 L3:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 258));
+  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(locals.t0)) goto L4;
   goto L19;
 
@@ -25652,7 +25731,7 @@ L4:
 L5:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t1, 7);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1221);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1225);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t5.raw) goto L7;
 else goto L6;
 
@@ -25722,9 +25801,8 @@ L15:
   frame[4] = _sh_ljs_undefined();
   frame[3] = locals.t3;
   frame[2] = _sh_ljs_undefined();
-  locals.t2 = _sh_ljs_call(shr, frame, 1);
-  locals.t1 = _sh_ljs_null();
-  locals.t0 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t2, &locals.t1));
+  locals.t1 = _sh_ljs_call(shr, frame, 1);
+  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 257));
   goto L16;
 L16:
   ;
@@ -25775,7 +25853,7 @@ static SHLegacyValue _186_isCallable(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25816,13 +25894,13 @@ L2:
 
 L3:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 383));
+  locals.t0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(locals.t0)) goto L4;
   goto L5;
 
 L4:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 253));
+  locals.t0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 258));
   if(_sh_ljs_get_bool(locals.t0)) goto L12;
   goto L5;
 
@@ -25923,7 +26001,7 @@ static SHLegacyValue _187_isCallable_1_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -25961,13 +26039,13 @@ L2:
 
 L3:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L5;
 
 L4:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 258));
   if(_sh_ljs_get_bool(np0)) goto L17;
   goto L5;
 
@@ -25990,7 +26068,7 @@ L6:
 L7:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 7);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1222);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1226);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t3.raw) goto L9;
 else goto L8;
 
@@ -26026,8 +26104,8 @@ L11:
 
 L12:
   ;
-  locals.t3 = _sh_ljs_create_regexp(shr, shUnit, get_symbols(shUnit)[499], get_symbols(shUnit)[245], 5);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[498] /*test*/, get_read_prop_cache(shUnit) + 1223);
+  locals.t3 = _sh_ljs_create_regexp(shr, shUnit, get_symbols(shUnit)[500], get_symbols(shUnit)[245], 5);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[499] /*test*/, get_read_prop_cache(shUnit) + 1227);
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t3;
   frame[1] = locals.t4;
@@ -26087,7 +26165,7 @@ static SHLegacyValue _188_IsExtensible(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26102,7 +26180,7 @@ L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 30);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -26121,13 +26199,13 @@ L2:
 
 L3:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L4;
   goto L5;
 
 L4:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   goto L5;
 L5:
   ;
@@ -26162,7 +26240,7 @@ static SHLegacyValue _189_IsExtensible_1_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26174,7 +26252,7 @@ static SHLegacyValue _189_IsExtensible_1_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t0, 30);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L1;
 
@@ -26193,13 +26271,13 @@ L2:
 
 L3:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 383));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np1)) goto L4;
   goto L5;
 
 L4:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 253));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 258));
   goto L5;
 L5:
   ;
@@ -26220,7 +26298,7 @@ static SHLegacyValue _190__20_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26285,7 +26363,7 @@ static SHLegacyValue _191_assert_1_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26302,7 +26380,7 @@ L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_param(frame, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1224);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1228);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t3;
@@ -26314,10 +26392,10 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1225);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1229);
   locals.t1 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 53);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -26328,25 +26406,25 @@ L2:
 
 L3:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 4));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 4));
   if(_sh_ljs_get_bool(np1)) goto L13;
   goto L4;
 
 L4:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 32));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 32));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L5;
 
 L5:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 16));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L6;
 
 L6:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[500] /*null*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*null*/);
   np1 = _sh_ljs_null();
   np1 = _sh_ljs_bool(locals.t0.raw == np1.raw);
   if(_sh_ljs_get_bool(np1)) goto L14;
@@ -26354,17 +26432,17 @@ L6:
 
 L7:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*undefined*/);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 1));
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*undefined*/);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 1));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L8;
 
 L8:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1226);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1227);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1228);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1229);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1230);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1231);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1232);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1233);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t4.raw) goto L10;
 else goto L9;
 
@@ -26390,7 +26468,7 @@ L11:
   goto L14;
 L12:
   ;
-  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1230);
+  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1234);
   frame[4] = _sh_ljs_undefined();
   frame[2] = _sh_ljs_undefined();
   frame[1] = locals.t0;
@@ -26398,16 +26476,16 @@ L12:
   goto L14;
 L13:
   ;
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[489] /*\"*/);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[490] /*\"*/);
   locals.t0 = _sh_ljs_add_rjs_inline(shr, &locals.t3, &locals.t0);
   locals.t1 = _sh_string_concat(shr, 2, &locals.t0, &locals.t3);
   goto L14;
 L14:
   ;
   // PhiInst
-  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*Side channel does no...*/);
+  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[503] /*Side channel does no...*/);
   frame[1] = _sh_ljs_add_rjs_inline(shr, &locals.t0, &locals.t1);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1231, &shUnit->object_literal_class_cache[239]);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1235, &shUnit->object_literal_class_cache[241]);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -26435,7 +26513,7 @@ static SHLegacyValue _192_delete(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26451,7 +26529,6 @@ static SHLegacyValue _192_delete(SHRuntime *shr) {
   locals.t9 = _sh_ljs_undefined();
   SHLegacyValue np0 = _sh_ljs_undefined();
   SHLegacyValue np1 = _sh_ljs_undefined();
-  SHLegacyValue np2 = _sh_ljs_undefined();
 
 L0:
   ;
@@ -26463,7 +26540,7 @@ L0:
 
 L1:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1232);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1236);
   goto L2;
 L2:
   ;
@@ -26476,9 +26553,8 @@ L2:
 
 L3:
   ;
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1233);
-  np2 = _sh_ljs_null();
-  np1 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t7, &np2));
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1237);
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 257));
   locals.t3 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(np1)) goto L4;
   goto L7;
@@ -26487,8 +26563,8 @@ L4:
   ;
   // PhiInst
   // PhiInst
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1234);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1235);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1238);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1239);
   np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, locals.t9));
   locals.t4 = locals.t7;
   locals.t5 = locals.t8;
@@ -26497,7 +26573,7 @@ L4:
 
 L5:
   ;
-  np1 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t6, &np2));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t6, 257));
   locals.t7 = locals.t6;
   locals.t8 = locals.t4;
   locals.t3 = _sh_ljs_undefined();
@@ -26556,7 +26632,7 @@ static SHLegacyValue _193_get_3_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26571,7 +26647,6 @@ static SHLegacyValue _193_get_3_(SHRuntime *shr) {
   locals.t8 = _sh_ljs_undefined();
   SHLegacyValue np0 = _sh_ljs_undefined();
   SHLegacyValue np1 = _sh_ljs_undefined();
-  SHLegacyValue np2 = _sh_ljs_undefined();
 
 L0:
   ;
@@ -26583,9 +26658,8 @@ L0:
 
 L1:
   ;
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1236);
-  np1 = _sh_ljs_null();
-  np0 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t7, &np1));
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1240);
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 257));
   locals.t6 = locals.t3;
   locals.t2 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(np0)) goto L2;
@@ -26595,8 +26669,8 @@ L2:
   ;
   // PhiInst
   // PhiInst
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1237);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1238);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1241);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1242);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, locals.t8));
   locals.t1 = locals.t7;
   locals.t4 = locals.t6;
@@ -26605,7 +26679,7 @@ L2:
 
 L3:
   ;
-  np0 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t5, &np1));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t5, 257));
   locals.t7 = locals.t5;
   locals.t6 = locals.t1;
   locals.t2 = _sh_ljs_undefined();
@@ -26615,7 +26689,7 @@ L3:
 L4:
   ;
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t4, get_symbols(shUnit)[15] /*next*/, &locals.t5, get_write_prop_cache(shUnit) + 193);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1239);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1243);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[15] /*next*/, &locals.t4, get_write_prop_cache(shUnit) + 194);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[15] /*next*/, &locals.t1, get_write_prop_cache(shUnit) + 195);
   locals.t2 = locals.t1;
@@ -26629,7 +26703,7 @@ L5:
 
 L6:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1240);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1244);
   goto L7;
 L7:
   ;
@@ -26655,7 +26729,7 @@ static SHLegacyValue _194_has(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26670,7 +26744,6 @@ static SHLegacyValue _194_has(SHRuntime *shr) {
   SHLegacyValue np0 = _sh_ljs_undefined();
   SHLegacyValue np1 = _sh_ljs_undefined();
   SHLegacyValue np2 = _sh_ljs_undefined();
-  SHLegacyValue np3 = _sh_ljs_undefined();
 
 L0:
   ;
@@ -26682,9 +26755,8 @@ L0:
 
 L1:
   ;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1241);
-  np3 = _sh_ljs_null();
-  np1 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t6, &np3));
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1245);
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t6, 257));
   locals.t5 = locals.t2;
   locals.t0 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(np1)) goto L2;
@@ -26694,8 +26766,8 @@ L2:
   ;
   // PhiInst
   // PhiInst
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1242);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1243);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1246);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1247);
   np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, locals.t7));
   locals.t1 = locals.t6;
   locals.t3 = locals.t5;
@@ -26704,7 +26776,7 @@ L2:
 
 L3:
   ;
-  np1 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t4, &np3));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 257));
   locals.t6 = locals.t4;
   locals.t5 = locals.t1;
   locals.t0 = _sh_ljs_undefined();
@@ -26714,7 +26786,7 @@ L3:
 L4:
   ;
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[15] /*next*/, &locals.t4, get_write_prop_cache(shUnit) + 196);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1244);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1248);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[15] /*next*/, &locals.t3, get_write_prop_cache(shUnit) + 197);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[15] /*next*/, &locals.t1, get_write_prop_cache(shUnit) + 198);
   locals.t0 = locals.t1;
@@ -26744,7 +26816,7 @@ static SHLegacyValue _195_set_2_(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26758,7 +26830,6 @@ static SHLegacyValue _195_set_2_(SHRuntime *shr) {
   locals.t7 = _sh_ljs_undefined();
   SHLegacyValue np0 = _sh_ljs_undefined();
   SHLegacyValue np1 = _sh_ljs_undefined();
-  SHLegacyValue np2 = _sh_ljs_undefined();
 
 L0:
   ;
@@ -26776,10 +26847,9 @@ L2:
   ;
   // PhiInst
   locals.t4 = _sh_ljs_param(frame, 1);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1245);
-  np2 = _sh_ljs_null();
-  np1 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t7, &np2));
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1249);
   np0 = _sh_ljs_undefined();
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t7, 257));
   locals.t6 = locals.t3;
   locals.t1 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(np1)) goto L3;
@@ -26789,8 +26859,8 @@ L3:
   ;
   // PhiInst
   // PhiInst
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1246);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1247);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1250);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1251);
   np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t0, locals.t4));
   locals.t0 = locals.t7;
   locals.t2 = locals.t6;
@@ -26799,7 +26869,7 @@ L3:
 
 L4:
   ;
-  np1 = _sh_ljs_bool(!_sh_ljs_equal_rjs_inline(shr, &locals.t5, &np2));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t5, 257));
   locals.t7 = locals.t5;
   locals.t6 = locals.t0;
   locals.t1 = _sh_ljs_undefined();
@@ -26809,7 +26879,7 @@ L4:
 L5:
   ;
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[15] /*next*/, &locals.t5, get_write_prop_cache(shUnit) + 199);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1248);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1252);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[15] /*next*/, &locals.t2, get_write_prop_cache(shUnit) + 200);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[15] /*next*/, &locals.t0, get_write_prop_cache(shUnit) + 201);
   locals.t1 = locals.t0;
@@ -26825,7 +26895,7 @@ L7:
   ;
   locals.t2 = _sh_ljs_new_object_with_buffer(shr, shUnit, 74, 31);
   _sh_prstore(shr, &locals.t2, 0, &locals.t4);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1249);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1253);
   _sh_prstore(shr, &locals.t2, 1, &locals.t4);
   _sh_prstore(shr, &locals.t2, 2, &locals.t0);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[15] /*next*/, &locals.t2, get_write_prop_cache(shUnit) + 202);
@@ -26847,7 +26917,7 @@ static SHLegacyValue _196_getSideChannelMap(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26881,7 +26951,7 @@ static SHLegacyValue _197_getSideChannelWeakMap(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26918,7 +26988,7 @@ static SHLegacyValue _198_assert_2_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -26935,7 +27005,7 @@ L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_param(frame, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 2);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1250);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1254);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t3;
@@ -26947,10 +27017,10 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1251);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1255);
   locals.t1 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 53);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -26961,25 +27031,25 @@ L2:
 
 L3:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 4));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 4));
   if(_sh_ljs_get_bool(np1)) goto L13;
   goto L4;
 
 L4:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 32));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 32));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L5;
 
 L5:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 16));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L6;
 
 L6:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[500] /*null*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*null*/);
   np1 = _sh_ljs_null();
   np1 = _sh_ljs_bool(locals.t0.raw == np1.raw);
   if(_sh_ljs_get_bool(np1)) goto L14;
@@ -26987,17 +27057,17 @@ L6:
 
 L7:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*undefined*/);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 1));
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*undefined*/);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 1));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L8;
 
 L8:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1252);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1253);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1254);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1255);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1256);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1257);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1258);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1259);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t4.raw) goto L10;
 else goto L9;
 
@@ -27023,7 +27093,7 @@ L11:
   goto L14;
 L12:
   ;
-  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1256);
+  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1260);
   frame[4] = _sh_ljs_undefined();
   frame[2] = _sh_ljs_undefined();
   frame[1] = locals.t0;
@@ -27031,16 +27101,16 @@ L12:
   goto L14;
 L13:
   ;
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[489] /*\"*/);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[490] /*\"*/);
   locals.t0 = _sh_ljs_add_rjs_inline(shr, &locals.t3, &locals.t0);
   locals.t1 = _sh_string_concat(shr, 2, &locals.t0, &locals.t3);
   goto L14;
 L14:
   ;
   // PhiInst
-  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*Side channel does no...*/);
+  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[503] /*Side channel does no...*/);
   frame[1] = _sh_ljs_add_rjs_inline(shr, &locals.t0, &locals.t1);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1257, &shUnit->object_literal_class_cache[240]);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1261, &shUnit->object_literal_class_cache[242]);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -27062,7 +27132,7 @@ static SHLegacyValue _199_delete_1_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27084,7 +27154,7 @@ L1:
   ;
   frame[1] = _sh_ljs_param(frame, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[9] /*delete*/, get_read_prop_cache(shUnit) + 1258);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[9] /*delete*/, get_read_prop_cache(shUnit) + 1262);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t2;
@@ -27105,7 +27175,7 @@ static SHLegacyValue _200_get_4_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27125,7 +27195,7 @@ L0:
 L1:
   ;
   frame[1] = _sh_ljs_param(frame, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1259);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1263);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t3;
@@ -27146,7 +27216,7 @@ static SHLegacyValue _201_has_1_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27168,7 +27238,7 @@ L1:
   ;
   frame[1] = _sh_ljs_param(frame, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1260);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1264);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t2;
@@ -27189,7 +27259,7 @@ static SHLegacyValue _202_set_3_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27220,7 +27290,7 @@ L2:
   // PhiInst
   frame[2] = _sh_ljs_param(frame, 1);
   frame[1] = _sh_ljs_param(frame, 2);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1261);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1265);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
@@ -27237,7 +27307,7 @@ static SHLegacyValue _203_assert_3_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27255,27 +27325,27 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L3;
 
 L3:
   ;
   locals.t1 = _sh_ljs_param(frame, 2);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 507));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 4));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L4;
 
 L4:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1262);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1266);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t2;
@@ -27288,11 +27358,11 @@ L4:
 L5:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1263);
-  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[487] /*`*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1267);
+  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[488] /*`*/);
   locals.t3 = _sh_ljs_add_rjs_inline(shr, &locals.t0, &locals.t1);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1264, &shUnit->object_literal_class_cache[243]);
-  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[503] /*` is not present on ...*/);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1268, &shUnit->object_literal_class_cache[245]);
+  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[504] /*` is not present on ...*/);
   frame[2] = _sh_string_concat(shr, 2, &locals.t3, &locals.t0);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
@@ -27309,9 +27379,9 @@ L6:
 L7:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1265);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1266, &shUnit->object_literal_class_cache[242]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[504] /*`slot` must be a str...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1269);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1270, &shUnit->object_literal_class_cache[244]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`slot` must be a str...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -27322,9 +27392,9 @@ L7:
 L8:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1267);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1268, &shUnit->object_literal_class_cache[241]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`O` is not an object*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1271);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1272, &shUnit->object_literal_class_cache[243]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[506] /*`O` is not an object*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -27341,7 +27411,7 @@ static SHLegacyValue _204_get_5_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27359,27 +27429,27 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L3;
 
 L3:
   ;
   locals.t3 = _sh_ljs_param(frame, 2);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 507));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 4));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L4;
 
 L4:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t1 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1269);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1273);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t1;
@@ -27391,7 +27461,7 @@ L4:
 
 L5:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[506] /*$*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[507] /*$*/);
   locals.t1 = _sh_ljs_add_rjs_inline(shr, &locals.t1, &locals.t3);
   locals.t0 = _sh_ljs_get_by_val_rjs(shr,&locals.t2, &locals.t1);
   goto L6;
@@ -27404,9 +27474,9 @@ L6:
 L7:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1270);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1271, &shUnit->object_literal_class_cache[245]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[504] /*`slot` must be a str...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1274);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1275, &shUnit->object_literal_class_cache[247]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`slot` must be a str...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -27417,9 +27487,9 @@ L7:
 L8:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1272);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1273, &shUnit->object_literal_class_cache[244]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`O` is not an object*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1276);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1277, &shUnit->object_literal_class_cache[246]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[506] /*`O` is not an object*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -27437,7 +27507,7 @@ static SHLegacyValue _205_has_2_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27457,27 +27527,27 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L3;
 
 L3:
   ;
   locals.t4 = _sh_ljs_param(frame, 2);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 507));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t4, 4));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L4;
 
 L4:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_load_from_env(locals.t1, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1274);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1278);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t2;
@@ -27492,7 +27562,7 @@ L5:
   ;
   locals.t1 = _sh_ljs_get_env(shr, locals.t1, 1);
   frame[4] = _sh_ljs_load_from_env(locals.t1, 17);
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[506] /*$*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[507] /*$*/);
   frame[1] = _sh_ljs_add_rjs_inline(shr, &locals.t1, &locals.t4);
   frame[5] = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
@@ -27508,9 +27578,9 @@ L6:
 L7:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1275);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1276, &shUnit->object_literal_class_cache[247]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[504] /*`slot` must be a str...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1279);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1280, &shUnit->object_literal_class_cache[249]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`slot` must be a str...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -27521,9 +27591,9 @@ L7:
 L8:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1277);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1278, &shUnit->object_literal_class_cache[246]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`O` is not an object*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1281);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1282, &shUnit->object_literal_class_cache[248]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[506] /*`O` is not an object*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -27542,7 +27612,7 @@ static SHLegacyValue _206_set_4_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27562,27 +27632,27 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t5, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t5, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t5, 128));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L3;
 
 L3:
   ;
   locals.t3 = _sh_ljs_param(frame, 2);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 507));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t3, 4));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L4;
 
 L4:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t4 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1279);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1283);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t4;
@@ -27594,7 +27664,7 @@ L4:
 L5:
   ;
   locals.t0 = _sh_ljs_new_object(shr);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1280);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1284);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t4;
   frame[2] = locals.t5;
@@ -27606,7 +27676,7 @@ L6:
   ;
   // PhiInst
   locals.t1 = _sh_ljs_param(frame, 3);
-  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[506] /*$*/);
+  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[507] /*$*/);
   locals.t0 = _sh_ljs_add_rjs_inline(shr, &locals.t0, &locals.t3);
   _sh_ljs_put_by_val_strict_rjs(shr,&locals.t2, &locals.t0, &locals.t1);
   _sh_leave(shr, &locals.head, frame);
@@ -27615,9 +27685,9 @@ L6:
 L7:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1281);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1282, &shUnit->object_literal_class_cache[249]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[504] /*`slot` must be a str...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1285);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1286, &shUnit->object_literal_class_cache[251]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`slot` must be a str...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -27628,9 +27698,9 @@ L7:
 L8:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1283);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1284, &shUnit->object_literal_class_cache[248]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[505] /*`O` is not an object*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1287);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1288, &shUnit->object_literal_class_cache[250]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[506] /*`O` is not an object*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -27645,7 +27715,7 @@ static SHLegacyValue _207__21_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 9);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27656,7 +27726,7 @@ static SHLegacyValue _207__21_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t1 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[310] /*?*/, get_read_prop_cache(shUnit) + 1285);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[310] /*?*/, get_read_prop_cache(shUnit) + 1289);
   np0 = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
   frame[1] = locals.t1;
@@ -27679,7 +27749,7 @@ static SHLegacyValue _208__22_(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27716,7 +27786,7 @@ L1:
   locals.t1 = _sh_ljs_load_from_env(locals.t2, 2);
   locals.t0 = _sh_ljs_get_env(shr, locals.t2, 1);
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 55);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1286);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1290);
   locals.t7 = _sh_ljs_load_from_env(locals.t2, 0);
   locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[216] /*[[GeneratorState]]*/);
   locals.t1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t9, locals.t1));
@@ -27725,7 +27795,7 @@ L1:
 
 L2:
   ;
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[507] /*SUSPENDED-YIELD*/);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[508] /*SUSPENDED-YIELD*/);
   frame[6] = _sh_ljs_undefined();
   frame[5] = locals.t4;
   frame[4] = locals.t5;
@@ -27734,7 +27804,7 @@ L2:
   locals.t1 = _sh_ljs_call(shr, frame, 3);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 52);
   locals.t8 = locals.t8;
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(locals.t1)) goto L4;
   goto L3;
 
@@ -27766,7 +27836,7 @@ L6:
   frame[2] = locals.t3;
   locals.t1 = _sh_ljs_call(shr, frame, 3);
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 55);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1287);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1291);
   frame[1] = _sh_ljs_null();
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[214] /*[[GeneratorContext]]*/);
   frame[6] = _sh_ljs_undefined();
@@ -27774,7 +27844,7 @@ L6:
   frame[3] = locals.t7;
   locals.t1 = _sh_ljs_call(shr, frame, 3);
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 52);
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(locals.t0)) goto L8;
   goto L7;
 
@@ -27801,7 +27871,7 @@ L10:
   locals.t0 = _sh_get_clear_thrown_value(shr);
   locals.t1 = _sh_ljs_get_env(shr, locals.t2, 1);
   locals.t7 = _sh_ljs_load_from_env(locals.t1, 55);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1288);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1292);
   locals.t5 = _sh_ljs_load_from_env(locals.t2, 0);
   frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[420] /*COMPLETED*/);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[216] /*[[GeneratorState]]*/);
@@ -27810,7 +27880,7 @@ L10:
   frame[3] = locals.t5;
   locals.t2 = _sh_ljs_call(shr, frame, 3);
   locals.t4 = _sh_ljs_load_from_env(locals.t1, 55);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1289);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1293);
   frame[1] = _sh_ljs_null();
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[214] /*[[GeneratorContext]]*/);
   frame[6] = _sh_ljs_undefined();
@@ -27840,7 +27910,7 @@ static SHLegacyValue _209_usingIterator(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27868,7 +27938,7 @@ static SHLegacyValue _210_usingIterator_1_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27887,7 +27957,7 @@ L0:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
-// InternalBytecode.js:4220:22
+// InternalBytecode.js:4228:22
 static SHLegacyValue _211_closeIfAbrupt(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -27898,7 +27968,7 @@ static SHLegacyValue _211_closeIfAbrupt(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -27923,9 +27993,9 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1290);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1291, &shUnit->object_literal_class_cache[250]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[508] /*`abruptCompletion` m...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1294);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1295, &shUnit->object_literal_class_cache[252]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[509] /*`abruptCompletion` m...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -27945,7 +28015,7 @@ L2:
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4232:16
+// InternalBytecode.js:4240:16
 static SHLegacyValue _212_closure(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -27954,7 +28024,7 @@ static SHLegacyValue _212_closure(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28023,7 +28093,7 @@ L6:
   frame[2] = _sh_ljs_double(0);
   frame[1] = locals.t2;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1292);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1296);
   if(_sh_ljs_to_boolean(locals.t2)) goto L8;
   goto L7;
 
@@ -28038,7 +28108,7 @@ L8:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
-// InternalBytecode.js:4407:22
+// InternalBytecode.js:4415:22
 static SHLegacyValue _213_closeIfAbrupt_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28049,7 +28119,7 @@ static SHLegacyValue _213_closeIfAbrupt_1_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28074,9 +28144,9 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1293);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1294, &shUnit->object_literal_class_cache[251]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[508] /*`abruptCompletion` m...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1297);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1298, &shUnit->object_literal_class_cache[253]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[509] /*`abruptCompletion` m...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -28096,7 +28166,7 @@ L2:
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4419:16
+// InternalBytecode.js:4427:16
 static SHLegacyValue _214_closure_1_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28111,7 +28181,7 @@ static SHLegacyValue _214_closure_1_(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28144,7 +28214,7 @@ L1:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t4;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1295);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1299);
   if(_sh_ljs_to_boolean(locals.t4)) goto L15;
   goto L2;
 
@@ -28172,7 +28242,7 @@ L4:
   frame[1] = locals.t4;
   locals.t4 = _sh_ljs_call(shr, frame, 3);
   locals.t7 = _sh_ljs_load_from_env(locals.t2, 32);
-  locals.t7 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 128));
+  locals.t7 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 128));
   if(_sh_ljs_get_bool(locals.t7)) goto L6;
   goto L5;
 
@@ -28271,7 +28341,7 @@ L_catch:
       goto L13;
   }
 }
-// InternalBytecode.js:4600:22
+// InternalBytecode.js:4608:22
 static SHLegacyValue _215_closeIfAbrupt_2_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28285,7 +28355,7 @@ static SHLegacyValue _215_closeIfAbrupt_2_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28315,9 +28385,9 @@ L0:
 L1:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1296);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1297, &shUnit->object_literal_class_cache[252]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[508] /*`abruptCompletion` m...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1300);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1301, &shUnit->object_literal_class_cache[254]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[509] /*`abruptCompletion` m...*/);
   frame[5] = locals.t4;
   frame[4] = locals.t4;
   frame[3] = locals.t3;
@@ -28404,7 +28474,7 @@ L_catch:
       goto L7;
   }
 }
-// InternalBytecode.js:4623:16
+// InternalBytecode.js:4631:16
 static SHLegacyValue _216_closure_2_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28418,7 +28488,7 @@ static SHLegacyValue _216_closure_2_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28457,7 +28527,7 @@ L1:
   frame[6] = _sh_ljs_undefined();
   frame[3] = locals.t4;
   locals.t8 = _sh_ljs_call(shr, frame, 1);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1298);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1302);
   if(_sh_ljs_to_boolean(locals.t4)) goto L18;
   goto L2;
 
@@ -28583,7 +28653,7 @@ L13:
 L14:
   ;
   locals.t4 = _sh_ljs_load_from_env(locals.t1, 3);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1299);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1303);
   if(_sh_ljs_to_boolean(locals.t4)) goto L16;
   goto L15;
 
@@ -28644,7 +28714,7 @@ L_catch:
       goto L13;
   }
 }
-// InternalBytecode.js:4817:22
+// InternalBytecode.js:4825:22
 static SHLegacyValue _217_closeIfAbrupt_3_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28655,7 +28725,7 @@ static SHLegacyValue _217_closeIfAbrupt_3_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28680,9 +28750,9 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1300);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1301, &shUnit->object_literal_class_cache[253]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[508] /*`abruptCompletion` m...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1304);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1305, &shUnit->object_literal_class_cache[255]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[509] /*`abruptCompletion` m...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -28702,7 +28772,7 @@ L2:
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:4829:16
+// InternalBytecode.js:4837:16
 static SHLegacyValue _218_closure_3_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28715,7 +28785,7 @@ static SHLegacyValue _218_closure_3_(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28742,7 +28812,7 @@ L0:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t1;
   locals.t7 = _sh_ljs_call(shr, frame, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1302);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1306);
   if(_sh_ljs_to_boolean(locals.t1)) goto L8;
   goto L1;
 
@@ -28836,7 +28906,7 @@ L_catch:
       goto L6;
   }
 }
-// InternalBytecode.js:5110:22
+// InternalBytecode.js:5126:22
 static SHLegacyValue _219_closeIfAbrupt_4_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28847,7 +28917,7 @@ static SHLegacyValue _219_closeIfAbrupt_4_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28872,9 +28942,9 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1303);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1304, &shUnit->object_literal_class_cache[254]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[508] /*`abruptCompletion` m...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1307);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1308, &shUnit->object_literal_class_cache[256]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[509] /*`abruptCompletion` m...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -28894,7 +28964,7 @@ L2:
   _sh_leave(shr, &locals.head, frame);
   return np0;
 }
-// InternalBytecode.js:5122:16
+// InternalBytecode.js:5138:16
 static SHLegacyValue _220_closure_4_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -28910,7 +28980,7 @@ static SHLegacyValue _220_closure_4_(SHRuntime *shr) {
     SHLegacyValue t9;
     SHLegacyValue t10;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =11;
   SHUnit *shUnit = shr->units[unit_index];
@@ -28959,7 +29029,7 @@ L3:
   frame[4] = _sh_ljs_double(0);
   frame[3] = locals.t1;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1305);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1309);
   if(_sh_ljs_to_boolean(locals.t1)) goto L5;
   goto L4;
 
@@ -28981,7 +29051,7 @@ L6:
   locals.t1 = _sh_ljs_load_from_env(locals.t3, 0);
   locals.t0 = _sh_ljs_load_from_env(locals.t4, 57);
   locals.t7 = _sh_ljs_load_from_env(locals.t3, 1);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L7;
 
@@ -28993,8 +29063,8 @@ L7:
 L8:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t4, 56);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1306, &shUnit->object_literal_class_cache[255]);
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t0, &locals.t0, get_read_prop_cache(shUnit) + 1310, &shUnit->object_literal_class_cache[257]);
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L10;
   goto L9;
 
@@ -29012,7 +29082,7 @@ L10:
 
 L11:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1307);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1311);
   locals.t5 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 75);
   np0 = _sh_ljs_instance_of_rjs(shr, &locals.t5, &locals.t8);
   if(_sh_ljs_get_bool(np0)) goto L13;
@@ -29020,7 +29090,7 @@ L11:
 
 L12:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1308);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1312);
   locals.t6 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 76);
   frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[383] /*normal*/);
   np0 = _sh_ljs_undefined();
@@ -29034,7 +29104,7 @@ L12:
 L13:
   ;
   locals.t9 = _sh_ljs_load_from_env(locals.t4, 55);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1309);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1313);
   frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[383] /*normal*/);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   np0 = _sh_ljs_undefined();
@@ -29042,7 +29112,7 @@ L13:
   frame[4] = locals.t9;
   frame[3] = locals.t5;
   locals.t6 = _sh_ljs_call(shr, frame, 3);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1310);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1314);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t9;
@@ -29059,7 +29129,7 @@ L14:
 L15:
   ;
   locals.t6 = _sh_ljs_load_from_env(locals.t4, 55);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1311);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1315);
   frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[383] /*normal*/);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[382] /*[[Type]]*/);
   np0 = _sh_ljs_undefined();
@@ -29067,7 +29137,7 @@ L15:
   frame[4] = locals.t6;
   frame[3] = locals.t3;
   locals.t4 = _sh_ljs_call(shr, frame, 3);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1312);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1316);
   frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[208] /*[[Value]]*/);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t6;
@@ -29089,7 +29159,7 @@ L16:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
-// InternalBytecode.js:5367:3
+// InternalBytecode.js:5385:3
 static SHLegacyValue _221_twosum(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -29097,7 +29167,7 @@ static SHLegacyValue _221_twosum(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29118,7 +29188,7 @@ L0:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
-// InternalBytecode.js:5606:16
+// InternalBytecode.js:5624:16
 static SHLegacyValue _222_closure_5_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -29129,7 +29199,7 @@ static SHLegacyValue _222_closure_5_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29148,7 +29218,7 @@ L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t3 = _sh_ljs_load_from_env(locals.t0, 2);
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 0);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1313);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1317);
   np0 = _sh_ljs_bool(_sh_ljs_greater_equal_rjs_inline(shr, &locals.t3, &locals.t1));
   if(_sh_ljs_get_bool(np0)) goto L20;
   goto L1;
@@ -29165,14 +29235,14 @@ L2:
   ;
   locals.t1 = _sh_ljs_get_env(shr, locals.t0, 1);
   frame[4] = _sh_ljs_load_from_env(locals.t1, 82);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[229] /*[[OpenMethod]]*/, get_read_prop_cache(shUnit) + 1314);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[230] /*[[Iterable]]*/, get_read_prop_cache(shUnit) + 1315);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[229] /*[[OpenMethod]]*/, get_read_prop_cache(shUnit) + 1318);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[230] /*[[Iterable]]*/, get_read_prop_cache(shUnit) + 1319);
   np1 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
   locals.t3 = _sh_ljs_call(shr, frame, 2);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 29);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L4;
   goto L3;
 
@@ -29190,13 +29260,13 @@ L4:
 
 L5:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np2)) goto L7;
   goto L6;
 
 L6:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 258));
+  np2 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 258));
   goto L7;
 L7:
   ;
@@ -29212,9 +29282,9 @@ L8:
 L9:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1316);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1317, &shUnit->object_literal_class_cache[256]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[509] /*`Iterator.concat` it...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1320);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1321, &shUnit->object_literal_class_cache[258]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[510] /*`Iterator.concat` it...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -29225,7 +29295,7 @@ L9:
 L10:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 84);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L11;
 
@@ -29237,7 +29307,7 @@ L11:
 L12:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 79);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L13;
 
@@ -29248,7 +29318,7 @@ L13:
 
 L14:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1318);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1322);
   locals.t2 = _sh_ljs_new_object_with_buffer(shr, shUnit, 39, 6);
   _sh_prstore(shr, &locals.t2, 0, &locals.t3);
   _sh_prstore(shr, &locals.t2, 1, &locals.t1);
@@ -29277,7 +29347,7 @@ L16:
   frame[3] = _sh_ljs_double(0);
   locals.t1 = _sh_ljs_call(shr, frame, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 3);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1319);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[219] /*[[Done]]*/, get_read_prop_cache(shUnit) + 1323);
   if(_sh_ljs_to_boolean(locals.t2)) goto L18;
   goto L17;
 
@@ -29313,7 +29383,7 @@ L20:
   _sh_leave(shr, &locals.head, frame);
   return locals.t0;
 }
-// InternalBytecode.js:5635:22
+// InternalBytecode.js:5653:22
 static SHLegacyValue _223_closeIfAbrupt_5_(SHRuntime *shr) {
   struct {
     SHLocals head;
@@ -29324,7 +29394,7 @@ static SHLegacyValue _223_closeIfAbrupt_5_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29349,9 +29419,9 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1320);
-  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1321, &shUnit->object_literal_class_cache[257]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[508] /*`abruptCompletion` m...*/);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1324);
+  locals.t4 = _sh_ljs_create_this(shr, &locals.t5, &locals.t5, get_read_prop_cache(shUnit) + 1325, &shUnit->object_literal_class_cache[259]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[509] /*`abruptCompletion` m...*/);
   frame[5] = locals.t5;
   frame[4] = locals.t5;
   frame[3] = locals.t4;
@@ -29362,12 +29432,12 @@ L1:
 L2:
   ;
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 0);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1322);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1326);
   _sh_ljs_store_to_env(shr, locals.t1,locals.t3, 2);
   np0 = _sh_ljs_bool(false);
   _sh_ljs_store_to_env(shr, locals.t1,np0, 4);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 5);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1323);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1327);
   np1 = _sh_ljs_double(0);
   np0 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t1, &np1));
   if(_sh_ljs_get_bool(np0)) goto L3;
@@ -29375,7 +29445,7 @@ L2:
 
 L3:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[358] /*slice*/, get_read_prop_cache(shUnit) + 1324);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[358] /*slice*/, get_read_prop_cache(shUnit) + 1328);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
@@ -29403,7 +29473,7 @@ static SHLegacyValue _224__24_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 14);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29442,7 +29512,7 @@ static SHLegacyValue _225__25_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 14);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29480,7 +29550,7 @@ static SHLegacyValue _226_closeIterator(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29504,16 +29574,16 @@ L0:
 L1:
   ;
   locals.t2 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_load_from_env(locals.t2, 0);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1325);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1329);
   locals.t1 = locals.t3;
-  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(locals.t3)) goto L2;
   goto L5;
 
 L2:
   ;
   locals.t1 = locals.t1;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1326);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1330);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t3.raw) goto L4;
 else goto L3;
 
@@ -29575,7 +29645,7 @@ static SHLegacyValue _227_handleResult(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29605,20 +29675,20 @@ L0:
 
 L1:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  locals.t0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(locals.t0)) goto L2;
   goto L3;
 
 L2:
   ;
-  locals.t0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  locals.t0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(locals.t0)) goto L13;
   goto L3;
 
 L3:
   ;
-  locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1327);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1328);
+  locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1331);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1332);
   if(_sh_ljs_to_boolean(locals.t4)) goto L12;
   goto L4;
 
@@ -29632,7 +29702,7 @@ L5:
   ;
   locals.t5 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t6 = _sh_ljs_load_from_env(locals.t5, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1329);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1333);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t6;
   frame[2] = locals.t2;
@@ -29643,7 +29713,7 @@ L5:
 L6:
   ;
   locals.t7 = locals.t1;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1330);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1334);
   locals.t5 = _sh_ljs_undefined();
   if(_sh_ljs_get_bool(locals.t4)) goto L7;
   goto L8;
@@ -29687,12 +29757,12 @@ L12:
   ;
   locals.t0 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1331);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1335);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t1;
   frame[2] = locals.t2;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1332);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1336);
   frame[2] = _sh_ljs_create_closure(shr, NULL, _274__46_, &s_function_info_table[274], shUnit);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t2;
@@ -29704,9 +29774,9 @@ L12:
 L13:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1333);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1334, &shUnit->object_literal_class_cache[258]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[510] /*iterator result is n...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1337);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1338, &shUnit->object_literal_class_cache[260]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[511] /*iterator result is n...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -29739,7 +29809,7 @@ static SHLegacyValue _228_next_2_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29765,7 +29835,7 @@ L1:
   ;
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 2);
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1335);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1339);
   locals.t4 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t2;
@@ -29790,7 +29860,7 @@ L3:
   frame[2] = _sh_get_clear_thrown_value(shr);
   locals.t0 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1336);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1340);
   locals.t0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t2;
@@ -29828,7 +29898,7 @@ static SHLegacyValue _229_return_2_(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -29873,9 +29943,9 @@ L1:
   locals.t2 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t8, &locals.t5));
   locals.t6 = _sh_ljs_get_arguments_prop_by_val_strict(shr, frame, &locals.t5, &locals.t7);
   locals.t8 = _sh_ljs_load_from_env(locals.t0, 0);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1337);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1341);
   locals.t4 = locals.t7;
-  locals.t7 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t7, 128));
+  locals.t7 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t7, 128));
   if(_sh_ljs_get_bool(locals.t7)) goto L3;
   goto L2;
 
@@ -29890,7 +29960,7 @@ L3:
   ;
   locals.t2 = locals.t2;
   locals.t7 = locals.t4;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1338);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1342);
   if(_sh_ljs_to_boolean(locals.t2)) goto L8;
   goto L4;
 
@@ -29974,7 +30044,7 @@ L15:
   frame[2] = _sh_get_clear_thrown_value(shr);
   locals.t0 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1339);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1343);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t1;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
@@ -30010,7 +30080,7 @@ static SHLegacyValue _230_throw(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30045,9 +30115,9 @@ L0:
 L1:
   ;
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 0);
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[231] /*throw*/, get_read_prop_cache(shUnit) + 1340);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[231] /*throw*/, get_read_prop_cache(shUnit) + 1344);
   locals.t4 = locals.t6;
-  locals.t6 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 383));
+  locals.t6 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(locals.t6)) goto L7;
   goto L2;
 
@@ -30056,7 +30126,7 @@ L2:
   locals.t6 = _sh_ljs_param(frame, 1);
   locals.t8 = _sh_ljs_load_from_env(locals.t0, 2);
   locals.t4 = locals.t4;
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1341);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1345);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t7.raw) goto L4;
 else goto L3;
 
@@ -30097,16 +30167,16 @@ L6:
 
 L7:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1342);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1346);
   locals.t2 = locals.t4;
-  locals.t4 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t4, 128));
+  locals.t4 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t4, 128));
   if(_sh_ljs_get_bool(locals.t4)) goto L8;
   goto L14;
 
 L8:
   ;
   locals.t2 = locals.t2;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1343);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1347);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t4.raw) goto L10;
 else goto L9;
 
@@ -30137,23 +30207,23 @@ L11:
 L12:
   ;
   locals.t2 = locals.t1;
-  locals.t2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  locals.t2 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(locals.t2)) goto L13;
   goto L14;
 
 L13:
   ;
   locals.t1 = locals.t1;
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  locals.t1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(locals.t1)) goto L15;
   goto L14;
 
 L14:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1344);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1345, &shUnit->object_literal_class_cache[259]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[511] /*The iterator does no...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1348);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1349, &shUnit->object_literal_class_cache[261]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[512] /*The iterator does no...*/);
   frame[5] = locals.t4;
   frame[4] = locals.t4;
   frame[3] = locals.t2;
@@ -30164,9 +30234,9 @@ L14:
 L15:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1346);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1347, &shUnit->object_literal_class_cache[260]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[512] /*iterator.return() di...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1350);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1351, &shUnit->object_literal_class_cache[262]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[513] /*iterator.return() di...*/);
   frame[5] = locals.t4;
   frame[4] = locals.t4;
   frame[3] = locals.t2;
@@ -30180,7 +30250,7 @@ L16:
   frame[2] = _sh_get_clear_thrown_value(shr);
   locals.t0 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1348);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1352);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t1;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
@@ -30214,7 +30284,7 @@ static SHLegacyValue _231_resume_1_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30250,7 +30320,7 @@ L1:
   frame[3] = locals.t4;
   locals.t3 = _sh_ljs_call(shr, frame, 1);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t3, 1);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1349);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1353);
   locals.t6 = locals.t5;
   _sh_ljs_store_to_env(shr, locals.t2,locals.t5, 2);
   locals.t4 = _sh_ljs_get_env(shr, locals.t1, 1);
@@ -30258,7 +30328,7 @@ L1:
   locals.t3 = _sh_ljs_instance_of_rjs(shr, &locals.t5, &locals.t3);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t3, 3);
   locals.t5 = _sh_ljs_load_from_env(locals.t4, 0);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1350);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1354);
   locals.t6 = locals.t6;
   if(_sh_ljs_get_bool(locals.t3)) goto L3;
   goto L2;
@@ -30269,7 +30339,7 @@ L2:
   goto L4;
 L3:
   ;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1351);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1355);
   goto L4;
 L4:
   ;
@@ -30279,7 +30349,7 @@ L4:
   frame[3] = locals.t5;
   frame[2] = locals.t3;
   locals.t5 = _sh_ljs_call(shr, frame, 1);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1352);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1356);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t1, _278__50_, &s_function_info_table[278], shUnit);
   frame[2] = _sh_ljs_create_closure(shr, &locals.t2, _277__49_, &s_function_info_table[277], shUnit);
   frame[5] = _sh_ljs_undefined();
@@ -30328,7 +30398,7 @@ static SHLegacyValue _232_conclude(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30361,7 +30431,7 @@ L2:
 
 L3:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1353);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1357);
   locals.t1 = _sh_ljs_new_object_with_buffer(shr, shUnit, 42, 350);
   _sh_prstore(shr, &locals.t1, 0, &locals.t4);
   np0 = _sh_ljs_undefined();
@@ -30372,7 +30442,7 @@ L3:
   goto L6;
 L4:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1354);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[187] /*reject*/, get_read_prop_cache(shUnit) + 1358);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
@@ -30381,7 +30451,7 @@ L4:
   goto L6;
 L5:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1355);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1359);
   locals.t1 = _sh_ljs_new_object_with_buffer(shr, shUnit, 42, 23);
   _sh_prstore(shr, &locals.t1, 0, &locals.t4);
   np0 = _sh_ljs_undefined();
@@ -30393,7 +30463,7 @@ L5:
 L6:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1356);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[15] /*next*/, get_read_prop_cache(shUnit) + 1360);
   _sh_ljs_store_to_env(shr, locals.t0,locals.t1, 1);
   if(_sh_ljs_to_boolean(locals.t1)) goto L8;
   goto L7;
@@ -30406,9 +30476,9 @@ L7:
 L8:
   ;
   frame[4] = _sh_ljs_load_from_env(locals.t0, 3);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1357);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1361);
   locals.t0 = _sh_ljs_load_from_env(locals.t0, 1);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[240] /*arg*/, get_read_prop_cache(shUnit) + 1358);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[240] /*arg*/, get_read_prop_cache(shUnit) + 1362);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = _sh_ljs_undefined();
@@ -30428,7 +30498,7 @@ static SHLegacyValue _233__26_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30445,7 +30515,7 @@ L0:
   _sh_ljs_store_to_env(shr, locals.t0,locals.t2, 1);
   locals.t1 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 0);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1359, &shUnit->object_literal_class_cache[261]);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1363, &shUnit->object_literal_class_cache[263]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t0, _279__51_, &s_function_info_table[279], shUnit);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
@@ -30466,7 +30536,7 @@ static SHLegacyValue _234__27_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30488,7 +30558,7 @@ L0:
   locals.t3 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_get_env(shr, locals.t3, 1);
   locals.t0 = _sh_ljs_load_from_env(locals.t2, 2);
   locals.t3 = _sh_ljs_load_from_env(locals.t3, 0);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[289] /*apply*/, get_read_prop_cache(shUnit) + 1360);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[289] /*apply*/, get_read_prop_cache(shUnit) + 1364);
   if (_sh_ljs_get_builtin_closure(shr, 75).raw == locals.t5.raw) goto L2;
 else goto L1;
 
@@ -30515,7 +30585,7 @@ L2:
 L3:
   ;
   // PhiInst
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1361);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1365);
   locals.t0 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t0, 79);
   locals.t2 = _sh_ljs_create_environment(shr, &locals.t2, 5);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t1, 0);
@@ -30526,9 +30596,9 @@ L3:
   locals.t3 = _sh_ljs_create_closure(shr, &locals.t2, _232_conclude, &s_function_info_table[232], shUnit);
   _sh_ljs_store_to_env(shr, locals.t2,locals.t3, 4);
   locals.t2 = _sh_ljs_create_closure(shr, &locals.t2, _233__26_, &s_function_info_table[233], shUnit);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[454] /*_invoke*/, &locals.t2, get_write_prop_cache(shUnit) + 206);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1362);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[455] /*_invoke*/, &locals.t2, get_write_prop_cache(shUnit) + 206);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1366);
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L4;
   goto L5;
 
@@ -30550,7 +30620,7 @@ static SHLegacyValue _235_getMethod(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30563,15 +30633,14 @@ static SHLegacyValue _235_getMethod(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1363);
-  np0 = _sh_ljs_null();
-  np0 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t0, &np0));
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1367);
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 257));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L1;
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L3;
   goto L2;
 
@@ -30583,9 +30652,9 @@ L2:
 L3:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1364);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1365, &shUnit->object_literal_class_cache[262]);
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[513] /* is not a function*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1368);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1369, &shUnit->object_literal_class_cache[264]);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[514] /* is not a function*/);
   locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[16] /*return*/);
   frame[1] = _sh_string_concat(shr, 2, &locals.t0, &locals.t3);
   frame[4] = locals.t2;
@@ -30612,7 +30681,7 @@ static SHLegacyValue _236_closeSyncIteratorFromRejectedValue(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30657,7 +30726,7 @@ L2:
 L3:
   ;
   locals.t0 = locals.t0;
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1366);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1370);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t3.raw) goto L5;
 else goto L4;
 
@@ -30731,7 +30800,7 @@ static SHLegacyValue _237_wrapSyncResult(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30762,13 +30831,13 @@ L0:
 
 L1:
   ;
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 253));
+  locals.t1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t6, 258));
   if(_sh_ljs_get_bool(locals.t1)) goto L2;
   goto L3;
 
 L2:
   ;
-  locals.t1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t6, 383));
+  locals.t1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t6, 128));
   if(_sh_ljs_get_bool(locals.t1)) goto L13;
   goto L3;
 
@@ -30776,9 +30845,9 @@ L3:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t5 = _sh_ljs_create_environment(shr, NULL, 1);
   locals.t4 = _sh_ljs_param(frame, 2);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1367);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1371);
   _sh_ljs_store_to_env(shr, locals.t5,locals.t3, 0);
-  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1368);
+  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1372);
   tryState = 1;
   goto L4;
 
@@ -30786,7 +30855,7 @@ L4:
   ;
   locals.t6 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t7 = _sh_ljs_load_from_env(locals.t6, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1369);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1373);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t7;
   frame[2] = locals.t8;
@@ -30808,7 +30877,7 @@ L6:
 L7:
   ;
   locals.t8 = locals.t0;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1370);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1374);
   frame[1] = _sh_ljs_load_from_env(locals.t1, 5);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t8;
@@ -30821,7 +30890,7 @@ L7:
 L8:
   ;
   locals.t5 = locals.t0;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1371);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1375);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t5;
   frame[2] = locals.t6;
@@ -30858,9 +30927,9 @@ L12:
 L13:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1372);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1373, &shUnit->object_literal_class_cache[263]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[514] /*iterator.next() did ...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1376);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1377, &shUnit->object_literal_class_cache[265]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[515] /*iterator.next() did ...*/);
   frame[5] = locals.t2;
   frame[4] = locals.t2;
   frame[3] = locals.t1;
@@ -30888,7 +30957,7 @@ static SHLegacyValue _238__28_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30912,7 +30981,7 @@ static SHLegacyValue _239__29_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -30942,7 +31011,7 @@ L1:
   _sh_ljs_store_to_env(shr, locals.t1,np0, 3);
   locals.t3 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t6 = _sh_ljs_load_from_env(locals.t3, 0);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1374, &shUnit->object_literal_class_cache[264]);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1378, &shUnit->object_literal_class_cache[266]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t2, _281__52_, &s_function_info_table[281], shUnit);
   frame[4] = locals.t6;
   frame[3] = locals.t6;
@@ -30952,11 +31021,11 @@ L1:
   _sh_ljs_store_to_env(shr, locals.t2,locals.t4, 1);
   locals.t2 = _sh_ljs_new_object_with_buffer(shr, shUnit, 78, 7);
   locals.t3 = _sh_ljs_load_from_env(locals.t3, 1);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1375);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1379);
   locals.t3 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t3, 80);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[0] /*value*/, &locals.t4, get_write_prop_cache(shUnit) + 208);
   np0 = _sh_ljs_double(1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[453] /*kind*/, &np0, get_write_prop_cache(shUnit) + 209);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[454] /*kind*/, &np0, get_write_prop_cache(shUnit) + 209);
   _sh_prstore_object(shr, &locals.t2, 1, &locals.t3);
   _sh_leave(shr, &locals.head, frame);
   return locals.t2;
@@ -30980,7 +31049,7 @@ static SHLegacyValue _240__30_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31010,7 +31079,7 @@ L1:
   _sh_ljs_store_to_env(shr, locals.t1,np0, 3);
   locals.t3 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t6 = _sh_ljs_load_from_env(locals.t3, 0);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1376, &shUnit->object_literal_class_cache[265]);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1380, &shUnit->object_literal_class_cache[267]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t2, _281__52_, &s_function_info_table[281], shUnit);
   frame[4] = locals.t6;
   frame[3] = locals.t6;
@@ -31020,11 +31089,11 @@ L1:
   _sh_ljs_store_to_env(shr, locals.t2,locals.t4, 1);
   locals.t2 = _sh_ljs_new_object_with_buffer(shr, shUnit, 78, 7);
   locals.t3 = _sh_ljs_load_from_env(locals.t3, 1);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1377);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1381);
   locals.t3 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t3, 81);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[0] /*value*/, &locals.t4, get_write_prop_cache(shUnit) + 210);
   np0 = _sh_ljs_double(1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[453] /*kind*/, &np0, get_write_prop_cache(shUnit) + 211);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[454] /*kind*/, &np0, get_write_prop_cache(shUnit) + 211);
   _sh_prstore_object(shr, &locals.t2, 1, &locals.t3);
   _sh_leave(shr, &locals.head, frame);
   return locals.t2;
@@ -31047,7 +31116,7 @@ static SHLegacyValue _241__31_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31077,7 +31146,7 @@ L1:
   _sh_ljs_store_to_env(shr, locals.t1,np0, 3);
   locals.t3 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t6 = _sh_ljs_load_from_env(locals.t3, 0);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1378, &shUnit->object_literal_class_cache[266]);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1382, &shUnit->object_literal_class_cache[268]);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t2, _281__52_, &s_function_info_table[281], shUnit);
   frame[4] = locals.t6;
   frame[3] = locals.t6;
@@ -31087,11 +31156,11 @@ L1:
   _sh_ljs_store_to_env(shr, locals.t2,locals.t4, 1);
   locals.t2 = _sh_ljs_new_object_with_buffer(shr, shUnit, 78, 7);
   locals.t3 = _sh_ljs_load_from_env(locals.t3, 1);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1379);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1383);
   locals.t3 = _sh_ljs_new_object_with_parent(shr, shUnit, &locals.t3, 82);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[0] /*value*/, &locals.t4, get_write_prop_cache(shUnit) + 212);
   np0 = _sh_ljs_double(1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[453] /*kind*/, &np0, get_write_prop_cache(shUnit) + 213);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[454] /*kind*/, &np0, get_write_prop_cache(shUnit) + 213);
   _sh_prstore_object(shr, &locals.t2, 1, &locals.t3);
   _sh_leave(shr, &locals.head, frame);
   return locals.t2;
@@ -31111,7 +31180,7 @@ static SHLegacyValue _242__32_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31150,9 +31219,9 @@ L2:
 L3:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1380);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1381, &shUnit->object_literal_class_cache[268]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[515] /*Promise capability r...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1384);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1385, &shUnit->object_literal_class_cache[270]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[516] /*Promise capability r...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -31163,9 +31232,9 @@ L3:
 L4:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1382);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1383, &shUnit->object_literal_class_cache[267]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[516] /*Promise capability r...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1386);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1387, &shUnit->object_literal_class_cache[269]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[517] /*Promise capability r...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -31187,7 +31256,7 @@ static SHLegacyValue _243__33_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31209,7 +31278,7 @@ static SHLegacyValue _243__33_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_load_from_env(locals.t0, 0);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1384);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1388);
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 1);
   np1 = _sh_ljs_double(1);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, np1));
@@ -31218,19 +31287,19 @@ L0:
 
 L1:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[476] /*onRejected*/, get_read_prop_cache(shUnit) + 1385);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[477] /*onRejected*/, get_read_prop_cache(shUnit) + 1389);
   locals.t1 = locals.t5;
   goto L3;
 L2:
   ;
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[475] /*onFulfilled*/, get_read_prop_cache(shUnit) + 1386);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[476] /*onFulfilled*/, get_read_prop_cache(shUnit) + 1390);
   locals.t1 = locals.t5;
   goto L3;
 L3:
   ;
   // PhiInst
   // PhiInst
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1387);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1391);
   np0 = _sh_ljs_null();
   np2 = _sh_ljs_bool(locals.t6.raw == np0.raw);
   if(_sh_ljs_get_bool(np2)) goto L17;
@@ -31246,7 +31315,7 @@ L4:
 L5:
   ;
   frame[4] = _sh_ljs_load_from_env(locals.t3, 6);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1388);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1392);
   np2 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = _sh_ljs_double(0);
@@ -31270,16 +31339,16 @@ L7:
   ;
   locals.t8 = _sh_ljs_load_from_env(locals.t3, 3);
   np4 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[458] /*_y*/, &np4, get_write_prop_cache(shUnit) + 214);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[459] /*_z*/, &locals.t8, get_write_prop_cache(shUnit) + 215);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[459] /*_y*/, &np4, get_write_prop_cache(shUnit) + 214);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[460] /*_z*/, &locals.t8, get_write_prop_cache(shUnit) + 215);
   locals.t7 = _sh_ljs_load_from_env(locals.t3, 10);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1389);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1393);
   if(_sh_ljs_to_boolean(locals.t5)) goto L8;
   goto L9;
 
 L8:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1390);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1394);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t7;
   frame[2] = locals.t6;
@@ -31301,25 +31370,25 @@ L10:
 
 L11:
   ;
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1391);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1395);
   np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t5, np1));
   if(_sh_ljs_get_bool(np1)) goto L15;
   goto L12;
 
 L12:
   ;
-  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1392);
+  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1396);
   np1 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[458] /*_y*/, &np1, get_write_prop_cache(shUnit) + 216);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[459] /*_z*/, &locals.t8, get_write_prop_cache(shUnit) + 217);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[459] /*_y*/, &np1, get_write_prop_cache(shUnit) + 216);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t6, get_symbols(shUnit)[460] /*_z*/, &locals.t8, get_write_prop_cache(shUnit) + 217);
   locals.t7 = _sh_ljs_load_from_env(locals.t3, 10);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1393);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1397);
   if(_sh_ljs_to_boolean(locals.t5)) goto L13;
   goto L14;
 
 L13:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1394);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1398);
   np1 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t7;
@@ -31339,7 +31408,7 @@ L14:
 L15:
   ;
   frame[4] = _sh_ljs_load_from_env(locals.t3, 13);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1395);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1399);
   frame[3] = _sh_ljs_double(0);
   np1 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
@@ -31362,7 +31431,7 @@ L18:
   ;
   locals.t0 = _sh_ljs_get_env(shr, locals.t0, 1);
   frame[4] = _sh_ljs_load_from_env(locals.t0, 6);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[459] /*_z*/, get_read_prop_cache(shUnit) + 1396);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[460] /*_z*/, get_read_prop_cache(shUnit) + 1400);
   np1 = _sh_ljs_double(0);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
@@ -31376,9 +31445,9 @@ L18:
 
 L19:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[477] /*errorPromise*/, get_read_prop_cache(shUnit) + 1397);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[478] /*errorPromise*/, get_read_prop_cache(shUnit) + 1401);
   locals.t4 = _sh_ljs_load_from_env(locals.t0, 3);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1398);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1402);
   np2 = _sh_ljs_bool(!_sh_ljs_strict_equal_inline(locals.t2, np1));
   if(_sh_ljs_get_bool(np2)) goto L23;
   goto L20;
@@ -31386,16 +31455,16 @@ L19:
 L20:
   ;
   np2 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np2, get_write_prop_cache(shUnit) + 218);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 219);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np2, get_write_prop_cache(shUnit) + 218);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 219);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 10);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1399);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1403);
   if(_sh_ljs_to_boolean(locals.t2)) goto L21;
   goto L22;
 
 L21:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1400);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1404);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
   frame[2] = locals.t1;
@@ -31424,7 +31493,7 @@ static SHLegacyValue _244__34_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31473,7 +31542,7 @@ static SHLegacyValue _245__35_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31501,16 +31570,16 @@ L1:
   locals.t0 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 0);
   np0 = _sh_ljs_double(2);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[458] /*_y*/, &np0, get_write_prop_cache(shUnit) + 220);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 221);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[459] /*_y*/, &np0, get_write_prop_cache(shUnit) + 220);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t1, get_symbols(shUnit)[460] /*_z*/, &locals.t4, get_write_prop_cache(shUnit) + 221);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 10);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1401);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1405);
   if(_sh_ljs_to_boolean(locals.t2)) goto L2;
   goto L3;
 
 L2:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1402);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[259] /*_C*/, get_read_prop_cache(shUnit) + 1406);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t3;
@@ -31548,7 +31617,7 @@ static SHLegacyValue _246_onUnhandled(SHRuntime *shr) {
     SHLegacyValue t6;
     SHLegacyValue t7;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =8;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31566,7 +31635,7 @@ L0:
   ;
   locals.t6 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t5 = _sh_ljs_param(frame, 1);
   locals.t4 = _sh_ljs_load_from_env(locals.t6, 0);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[517] /*allRejections*/, get_read_prop_cache(shUnit) + 1403);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[518] /*allRejections*/, get_read_prop_cache(shUnit) + 1407);
   if(_sh_ljs_to_boolean(locals.t0)) goto L4;
   goto L1;
 
@@ -31574,8 +31643,8 @@ L1:
   ;
   locals.t0 = _sh_ljs_load_from_env(locals.t6, 3);
   locals.t0 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t5);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1404);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[518] /*whitelist*/, get_read_prop_cache(shUnit) + 1405);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1408);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[519] /*whitelist*/, get_read_prop_cache(shUnit) + 1409);
   if(_sh_ljs_to_boolean(locals.t2)) goto L3;
   goto L2;
 
@@ -31589,7 +31658,7 @@ L3:
   // PhiInst
   locals.t0 = _sh_ljs_create_environment(shr, NULL, 1);
   _sh_ljs_store_to_env(shr, locals.t0,locals.t1, 0);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[26] /*some*/, get_read_prop_cache(shUnit) + 1406);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[26] /*some*/, get_read_prop_cache(shUnit) + 1410);
   np0 = _sh_ljs_undefined();
   frame[3] = _sh_ljs_create_closure(shr, &locals.t0, _250__39_, &s_function_info_table[250], shUnit);
   frame[6] = _sh_ljs_undefined();
@@ -31607,7 +31676,7 @@ L4:
   locals.t3 = _sh_ljs_inc_rjs_inline(shr, &locals.t1);
   _sh_ljs_store_to_env(shr, locals.t6,locals.t3, 2);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[236] /*displayId*/, &locals.t1, get_write_prop_cache(shUnit) + 222);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[519] /*onUnhandled*/, get_read_prop_cache(shUnit) + 1407);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[520] /*onUnhandled*/, get_read_prop_cache(shUnit) + 1411);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t5);
   np0 = _sh_ljs_bool(true);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t2, get_symbols(shUnit)[239] /*logged*/, &np0, get_write_prop_cache(shUnit) + 223);
@@ -31617,16 +31686,16 @@ L4:
 L5:
   ;
   locals.t1 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t5);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1408);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1412);
   locals.t1 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t5);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1409);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1413);
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[520] /*console*/, get_read_prop_cache(shUnit) + 1410);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[521] /*warn*/, get_read_prop_cache(shUnit) + 1411);
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[522] /*Possible Unhandled P...*/);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[521] /*console*/, get_read_prop_cache(shUnit) + 1414);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[522] /*warn*/, get_read_prop_cache(shUnit) + 1415);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[523] /*Possible Unhandled P...*/);
   locals.t7 = _sh_ljs_add_rjs_inline(shr, &locals.t1, &locals.t7);
   np0 = _sh_ljs_undefined();
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[523] /*):*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[524] /*):*/);
   frame[3] = _sh_string_concat(shr, 2, &locals.t7, &locals.t1);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t6;
@@ -31637,7 +31706,7 @@ L5:
 
 L6:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[524] /*stack*/, get_read_prop_cache(shUnit) + 1412);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[525] /*stack*/, get_read_prop_cache(shUnit) + 1416);
   if(_sh_ljs_to_boolean(locals.t2)) goto L8;
   goto L7;
 
@@ -31654,12 +31723,12 @@ L9:
   ;
   // PhiInst
   locals.t3 = _sh_ljs_add_empty_string_rjs(shr, &locals.t1);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[525] /*split*/, get_read_prop_cache(shUnit) + 1413);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[526] /*\n*/);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[526] /*split*/, get_read_prop_cache(shUnit) + 1417);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[527] /*\n*/);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t3;
   locals.t3 = _sh_ljs_call(shr, frame, 1);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[23] /*forEach*/, get_read_prop_cache(shUnit) + 1414);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[23] /*forEach*/, get_read_prop_cache(shUnit) + 1418);
   frame[3] = _sh_ljs_create_closure(shr, NULL, _249__38_, &s_function_info_table[249], shUnit);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t3;
@@ -31667,13 +31736,13 @@ L9:
   goto L11;
 L10:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[519] /*onUnhandled*/, get_read_prop_cache(shUnit) + 1415);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[520] /*onUnhandled*/, get_read_prop_cache(shUnit) + 1419);
   locals.t1 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t5);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1416);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1420);
   locals.t1 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t5);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1417);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1421);
   locals.t0 = _sh_ljs_get_by_val_rjs(shr,&locals.t0, &locals.t5);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1418);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1422);
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
@@ -31699,7 +31768,7 @@ static SHLegacyValue _247__36_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31717,7 +31786,7 @@ static SHLegacyValue _247__36_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_param(frame, 1);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[458] /*_y*/, get_read_prop_cache(shUnit) + 1419);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[459] /*_y*/, get_read_prop_cache(shUnit) + 1423);
   np0 = _sh_ljs_double(2);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t1, np0));
   if(_sh_ljs_get_bool(np0)) goto L1;
@@ -31726,26 +31795,26 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t1 = _sh_ljs_load_from_env(locals.t3, 3);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[527] /*_E*/, get_read_prop_cache(shUnit) + 1420);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[528] /*_E*/, get_read_prop_cache(shUnit) + 1424);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
   if(_sh_ljs_to_boolean(locals.t2)) goto L2;
   goto L10;
 
 L2:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[527] /*_E*/, get_read_prop_cache(shUnit) + 1421);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[528] /*_E*/, get_read_prop_cache(shUnit) + 1425);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[239] /*logged*/, get_read_prop_cache(shUnit) + 1422);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[239] /*logged*/, get_read_prop_cache(shUnit) + 1426);
   if(_sh_ljs_to_boolean(locals.t2)) goto L4;
   goto L3;
 
 L3:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  frame[5] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[528] /*clearTimeout*/, get_read_prop_cache(shUnit) + 1423);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[527] /*_E*/, get_read_prop_cache(shUnit) + 1424);
+  frame[5] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[529] /*clearTimeout*/, get_read_prop_cache(shUnit) + 1427);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[528] /*_E*/, get_read_prop_cache(shUnit) + 1428);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[238] /*timeout*/, get_read_prop_cache(shUnit) + 1425);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[238] /*timeout*/, get_read_prop_cache(shUnit) + 1429);
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
@@ -31753,48 +31822,48 @@ L3:
   goto L9;
 L4:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[527] /*_E*/, get_read_prop_cache(shUnit) + 1426);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[528] /*_E*/, get_read_prop_cache(shUnit) + 1430);
   locals.t4 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[239] /*logged*/, get_read_prop_cache(shUnit) + 1427);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[239] /*logged*/, get_read_prop_cache(shUnit) + 1431);
   if(_sh_ljs_to_boolean(locals.t4)) goto L5;
   goto L9;
 
 L5:
   ;
   locals.t6 = _sh_ljs_load_from_env(locals.t3, 0);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[529] /*onHandled*/, get_read_prop_cache(shUnit) + 1428);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[530] /*onHandled*/, get_read_prop_cache(shUnit) + 1432);
   if(_sh_ljs_to_boolean(locals.t3)) goto L8;
   goto L6;
 
 L6:
   ;
   locals.t3 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[519] /*onUnhandled*/, get_read_prop_cache(shUnit) + 1429);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[520] /*onUnhandled*/, get_read_prop_cache(shUnit) + 1433);
   if(_sh_ljs_to_boolean(locals.t3)) goto L9;
   goto L7;
 
 L7:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[520] /*console*/, get_read_prop_cache(shUnit) + 1430);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[521] /*warn*/, get_read_prop_cache(shUnit) + 1431);
+  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[521] /*console*/, get_read_prop_cache(shUnit) + 1434);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[522] /*warn*/, get_read_prop_cache(shUnit) + 1435);
   locals.t4 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1432);
-  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[530] /*Promise Rejection Ha...*/);
+  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1436);
+  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[531] /*Promise Rejection Ha...*/);
   locals.t8 = _sh_ljs_add_rjs_inline(shr, &locals.t4, &locals.t8);
   np0 = _sh_ljs_undefined();
-  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[523] /*):*/);
+  locals.t4 = _sh_ljs_get_string(shr, get_symbols(shUnit)[524] /*):*/);
   frame[3] = _sh_string_concat(shr, 2, &locals.t8, &locals.t4);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t7;
   locals.t4 = _sh_ljs_call(shr, frame, 1);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[520] /*console*/, get_read_prop_cache(shUnit) + 1433);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[521] /*warn*/, get_read_prop_cache(shUnit) + 1434);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[521] /*console*/, get_read_prop_cache(shUnit) + 1437);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[522] /*warn*/, get_read_prop_cache(shUnit) + 1438);
   locals.t3 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1435);
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[531] /*  This means you can...*/);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1439);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[532] /*  This means you can...*/);
   locals.t7 = _sh_ljs_add_rjs_inline(shr, &locals.t3, &locals.t7);
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[486] /*.*/);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[487] /*.*/);
   frame[3] = _sh_string_concat(shr, 2, &locals.t7, &locals.t3);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t5;
@@ -31802,13 +31871,13 @@ L7:
   goto L9;
 L8:
   ;
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[529] /*onHandled*/, get_read_prop_cache(shUnit) + 1436);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[530] /*onHandled*/, get_read_prop_cache(shUnit) + 1440);
   locals.t3 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1437);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[236] /*displayId*/, get_read_prop_cache(shUnit) + 1441);
   locals.t3 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1438);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[237] /*error*/, get_read_prop_cache(shUnit) + 1442);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t2);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1439);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[232] /*promise*/, get_read_prop_cache(shUnit) + 1443);
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t6;
@@ -31816,7 +31885,7 @@ L8:
   goto L9;
 L9:
   ;
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[527] /*_E*/, get_read_prop_cache(shUnit) + 1440);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[528] /*_E*/, get_read_prop_cache(shUnit) + 1444);
   np0 = _sh_ljs_del_by_val_strict(shr, &locals.t1, &locals.t0);
   goto L10;
 L10:
@@ -31839,7 +31908,7 @@ static SHLegacyValue _248__37_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31859,7 +31928,7 @@ static SHLegacyValue _248__37_(SHRuntime *shr) {
 L0:
   ;
   locals.t3 = _sh_ljs_param(frame, 1);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[462] /*_x*/, get_read_prop_cache(shUnit) + 1441);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[463] /*_x*/, get_read_prop_cache(shUnit) + 1445);
   np0 = _sh_ljs_double(0);
   np0 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t0, np0));
   if(_sh_ljs_get_bool(np0)) goto L1;
@@ -31872,17 +31941,17 @@ L1:
   locals.t0 = _sh_ljs_to_numeric_rjs(shr, &locals.t0);
   locals.t1 = _sh_ljs_inc_rjs_inline(shr, &locals.t0);
   _sh_ljs_store_to_env(shr, locals.t5,locals.t1, 1);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[527] /*_E*/, &locals.t0, get_write_prop_cache(shUnit) + 224);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t3, get_symbols(shUnit)[528] /*_E*/, &locals.t0, get_write_prop_cache(shUnit) + 224);
   locals.t2 = _sh_ljs_load_from_env(locals.t5, 3);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[527] /*_E*/, get_read_prop_cache(shUnit) + 1442);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[528] /*_E*/, get_read_prop_cache(shUnit) + 1446);
   locals.t0 = _sh_ljs_new_object_with_buffer(shr, shUnit, 83, 352);
   _sh_prstore(shr, &locals.t0, 1, &locals.t6);
   _sh_prstore(shr, &locals.t0, 2, &locals.t3);
   locals.t4 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[532] /*setTimeout*/, get_read_prop_cache(shUnit) + 1443);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[533] /*setTimeout*/, get_read_prop_cache(shUnit) + 1447);
   locals.t8 = _sh_ljs_load_from_env(locals.t5, 4);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[291] /*bind*/, get_read_prop_cache(shUnit) + 1444);
-  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[527] /*_E*/, get_read_prop_cache(shUnit) + 1445);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[291] /*bind*/, get_read_prop_cache(shUnit) + 1448);
+  frame[1] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[528] /*_E*/, get_read_prop_cache(shUnit) + 1449);
   frame[2] = _sh_ljs_null();
   np1 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
@@ -31892,7 +31961,7 @@ L1:
   locals.t7 = _sh_ljs_load_from_env(locals.t5, 24);
   locals.t5 = _sh_ljs_create_environment(shr, NULL, 1);
   _sh_ljs_store_to_env(shr, locals.t5,locals.t6, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[26] /*some*/, get_read_prop_cache(shUnit) + 1446);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[26] /*some*/, get_read_prop_cache(shUnit) + 1450);
   frame[2] = _sh_ljs_create_closure(shr, &locals.t5, _250__39_, &s_function_info_table[250], shUnit);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t7;
@@ -31932,7 +32001,7 @@ static SHLegacyValue _249__38_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31945,9 +32014,9 @@ static SHLegacyValue _249__38_(SHRuntime *shr) {
 L0:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[520] /*console*/, get_read_prop_cache(shUnit) + 1447);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[521] /*warn*/, get_read_prop_cache(shUnit) + 1448);
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[533] /*  */);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[521] /*console*/, get_read_prop_cache(shUnit) + 1451);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[522] /*warn*/, get_read_prop_cache(shUnit) + 1452);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[534] /*  */);
   locals.t0 = _sh_ljs_param(frame, 1);
   frame[1] = _sh_ljs_add_rjs_inline(shr, &locals.t3, &locals.t0);
   np0 = _sh_ljs_undefined();
@@ -31964,7 +32033,7 @@ static SHLegacyValue _250__39_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -31987,7 +32056,7 @@ static SHLegacyValue _251__40_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32020,7 +32089,7 @@ static SHLegacyValue _252_decrementAndResolve(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32059,14 +32128,14 @@ L2:
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 2);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 6);
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1449);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[534] /*create*/, get_read_prop_cache(shUnit) + 1450);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1453);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[535] /*create*/, get_read_prop_cache(shUnit) + 1454);
   frame[3] = _sh_ljs_null();
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1451);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1455);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t4));
   np2 = _sh_ljs_double(1);
   np3 = _sh_ljs_double(0);
@@ -32076,13 +32145,13 @@ L2:
 L3:
   ;
   // PhiInst
-  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1452);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1453);
+  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1456);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1457);
   locals.t4 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1454);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1458);
   locals.t4 = _sh_ljs_new_object_with_buffer(shr, shUnit, 1, 354);
   locals.t8 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1455);
+  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1459);
   _sh_prstore(shr, &locals.t4, 0, &locals.t8);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t7;
@@ -32090,7 +32159,7 @@ L3:
   frame[1] = locals.t4;
   locals.t4 = _sh_ljs_call(shr, frame, 3);
   np3 = _sh_ljs_double(_sh_ljs_get_double(np3) + _sh_ljs_get_double(np2));
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1456);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1460);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t4));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
@@ -32117,7 +32186,7 @@ static SHLegacyValue _253__41_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32142,7 +32211,7 @@ L0:
   np0 = _sh_ljs_param(frame, 3);
   _sh_ljs_store_to_env(shr, locals.t0,np0, 2);
   locals.t5 = _sh_ljs_load_from_env(locals.t1, 4);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1457);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1461);
   locals.t4 = _sh_ljs_load_from_env(locals.t1, 1);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 0);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t2, &locals.t6);
@@ -32171,7 +32240,7 @@ L2:
 L3:
   ;
   // PhiInst
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1458);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1462);
   frame[1] = _sh_ljs_load_from_env(locals.t1, 3);
   np0 = _sh_ljs_undefined();
   frame[2] = _sh_ljs_create_closure(shr, &locals.t0, _284__55_, &s_function_info_table[284], shUnit);
@@ -32187,7 +32256,7 @@ static SHLegacyValue _254_makeResolveElement(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32219,7 +32288,7 @@ static SHLegacyValue _255_decrementAndResolve_1_(SHRuntime *shr) {
     SHLegacyValue t7;
     SHLegacyValue t8;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =9;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32258,14 +32327,14 @@ L2:
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 2);
   locals.t3 = _sh_ljs_load_from_env(locals.t0, 5);
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1459);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[534] /*create*/, get_read_prop_cache(shUnit) + 1460);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1463);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[535] /*create*/, get_read_prop_cache(shUnit) + 1464);
   frame[3] = _sh_ljs_null();
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t4;
   locals.t0 = _sh_ljs_call(shr, frame, 1);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1461);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1465);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t4));
   np2 = _sh_ljs_double(1);
   np3 = _sh_ljs_double(0);
@@ -32275,13 +32344,13 @@ L2:
 L3:
   ;
   // PhiInst
-  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1462);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1463);
+  locals.t7 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1466);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1467);
   locals.t4 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1464);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1468);
   locals.t4 = _sh_ljs_new_object_with_buffer(shr, shUnit, 1, 354);
   locals.t8 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1465);
+  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1469);
   _sh_prstore(shr, &locals.t4, 0, &locals.t8);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t7;
@@ -32289,7 +32358,7 @@ L3:
   frame[1] = locals.t4;
   locals.t4 = _sh_ljs_call(shr, frame, 3);
   np3 = _sh_ljs_double(_sh_ljs_get_double(np3) + _sh_ljs_get_double(np2));
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1466);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1470);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t4));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
@@ -32315,7 +32384,7 @@ static SHLegacyValue _256__42_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32339,7 +32408,7 @@ L0:
   np0 = _sh_ljs_param(frame, 3);
   _sh_ljs_store_to_env(shr, locals.t0,np0, 2);
   locals.t4 = _sh_ljs_load_from_env(locals.t1, 3);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1467);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1471);
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 0);
   locals.t1 = _sh_ljs_get_by_val_rjs(shr,&locals.t1, &locals.t5);
@@ -32368,7 +32437,7 @@ L2:
 L3:
   ;
   // PhiInst
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1468);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1472);
   np0 = _sh_ljs_undefined();
   frame[1] = _sh_ljs_create_closure(shr, &locals.t0, _287__58_, &s_function_info_table[287], shUnit);
   frame[2] = _sh_ljs_create_closure(shr, &locals.t0, _286__57_, &s_function_info_table[286], shUnit);
@@ -32386,7 +32455,7 @@ static SHLegacyValue _257_makeSettledPair(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32416,7 +32485,7 @@ static SHLegacyValue _258_makeRejectElement(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32443,7 +32512,7 @@ static SHLegacyValue _259__43_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32461,7 +32530,7 @@ L0:
   locals.t2 = _sh_ljs_param(frame, 1);
   _sh_ljs_store_to_env(shr, locals.t0,locals.t2, 0);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 1);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1469);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1473);
   frame[3] = _sh_ljs_load_from_env(locals.t1, 0);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
@@ -32471,7 +32540,7 @@ L0:
   frame[3] = locals.t2;
   frame[2] = locals.t3;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1470);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1474);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t0, _291__62_, &s_function_info_table[291], shUnit);
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t2;
@@ -32488,7 +32557,7 @@ static SHLegacyValue _260__44_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32506,7 +32575,7 @@ L0:
   locals.t2 = _sh_ljs_param(frame, 1);
   _sh_ljs_store_to_env(shr, locals.t0,locals.t2, 0);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 1);
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1471);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1475);
   frame[3] = _sh_ljs_load_from_env(locals.t1, 0);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
@@ -32516,7 +32585,7 @@ L0:
   frame[3] = locals.t2;
   frame[2] = locals.t3;
   locals.t2 = _sh_ljs_call(shr, frame, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1472);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1476);
   frame[1] = _sh_ljs_create_closure(shr, &locals.t0, _292__63_, &s_function_info_table[292], shUnit);
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t2;
@@ -32536,7 +32605,7 @@ static SHLegacyValue _261__45_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32552,7 +32621,7 @@ static SHLegacyValue _261__45_(SHRuntime *shr) {
 L0:
   ;
   locals.t3 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_load_from_env(locals.t3, 0);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1473);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1477);
   locals.t0 = _sh_ljs_param(frame, 3);
   if(_sh_ljs_to_boolean(locals.t0)) goto L4;
   goto L1;
@@ -32577,7 +32646,7 @@ L4:
   locals.t3 = _sh_ljs_get_env(shr, locals.t3, 1);
   frame[5] = _sh_ljs_load_from_env(locals.t3, 5);
   frame[2] = _sh_ljs_load_from_env(locals.t3, 9);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[535] /*$1*/);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[536] /*$1*/);
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
@@ -32602,7 +32671,7 @@ static SHLegacyValue _262_assert_4_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32619,7 +32688,7 @@ L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_param(frame, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 1);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1474);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1478);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t3;
@@ -32631,10 +32700,10 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1475);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1479);
   locals.t1 = _sh_ljs_get_env(shr, locals.t1, 2);
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 53);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -32645,25 +32714,25 @@ L2:
 
 L3:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 4));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 4));
   if(_sh_ljs_get_bool(np1)) goto L13;
   goto L4;
 
 L4:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 32));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 32));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L5;
 
 L5:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 16));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L6;
 
 L6:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[500] /*null*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*null*/);
   np1 = _sh_ljs_null();
   np1 = _sh_ljs_bool(locals.t0.raw == np1.raw);
   if(_sh_ljs_get_bool(np1)) goto L14;
@@ -32671,17 +32740,17 @@ L6:
 
 L7:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*undefined*/);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 1));
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*undefined*/);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 1));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L8;
 
 L8:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1476);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1477);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1478);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1479);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1480);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1481);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1482);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1483);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t4.raw) goto L10;
 else goto L9;
 
@@ -32707,7 +32776,7 @@ L11:
   goto L14;
 L12:
   ;
-  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1480);
+  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1484);
   frame[4] = _sh_ljs_undefined();
   frame[2] = _sh_ljs_undefined();
   frame[1] = locals.t0;
@@ -32715,16 +32784,16 @@ L12:
   goto L14;
 L13:
   ;
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[489] /*\"*/);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[490] /*\"*/);
   locals.t0 = _sh_ljs_add_rjs_inline(shr, &locals.t3, &locals.t0);
   locals.t1 = _sh_string_concat(shr, 2, &locals.t0, &locals.t3);
   goto L14;
 L14:
   ;
   // PhiInst
-  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*Side channel does no...*/);
+  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[503] /*Side channel does no...*/);
   frame[1] = _sh_ljs_add_rjs_inline(shr, &locals.t0, &locals.t1);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1481, &shUnit->object_literal_class_cache[269]);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1485, &shUnit->object_literal_class_cache[271]);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -32747,7 +32816,7 @@ static SHLegacyValue _263_delete_2_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32808,7 +32877,7 @@ static SHLegacyValue _264_get_6_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32849,7 +32918,7 @@ static SHLegacyValue _265_has_3_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32892,7 +32961,7 @@ static SHLegacyValue _266_set_5_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32912,7 +32981,7 @@ L1:
   ;
   locals.t1 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 0);
-  locals.t2 = _sh_ljs_create_this(shr, &locals.t1, &locals.t1, get_read_prop_cache(shUnit) + 1482, &shUnit->object_literal_class_cache[270]);
+  locals.t2 = _sh_ljs_create_this(shr, &locals.t1, &locals.t1, get_read_prop_cache(shUnit) + 1486, &shUnit->object_literal_class_cache[272]);
   frame[6] = locals.t1;
   frame[5] = locals.t1;
   frame[4] = locals.t2;
@@ -32947,7 +33016,7 @@ static SHLegacyValue _267_assert_5_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -32964,7 +33033,7 @@ L0:
   ;
   locals.t1 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_param(frame, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 2);
-  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1483);
+  frame[3] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1487);
   np0 = _sh_ljs_undefined();
   frame[4] = _sh_ljs_undefined();
   frame[2] = locals.t3;
@@ -32976,10 +33045,10 @@ L0:
 L1:
   ;
   locals.t3 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1484);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1488);
   locals.t1 = _sh_ljs_get_env(shr, locals.t1, 2);
   locals.t1 = _sh_ljs_load_from_env(locals.t1, 53);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 128));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L2;
 
@@ -32990,25 +33059,25 @@ L2:
 
 L3:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 4));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 4));
   if(_sh_ljs_get_bool(np1)) goto L13;
   goto L4;
 
 L4:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 32));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 32));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L5;
 
 L5:
   ;
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 16));
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 16));
   if(_sh_ljs_get_bool(np1)) goto L12;
   goto L6;
 
 L6:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[500] /*null*/);
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*null*/);
   np1 = _sh_ljs_null();
   np1 = _sh_ljs_bool(locals.t0.raw == np1.raw);
   if(_sh_ljs_get_bool(np1)) goto L14;
@@ -33016,17 +33085,17 @@ L6:
 
 L7:
   ;
-  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[501] /*undefined*/);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 1));
+  locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*undefined*/);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 1));
   if(_sh_ljs_get_bool(np1)) goto L14;
   goto L8;
 
 L8:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1485);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1486);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1487);
-  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1488);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1489);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[158] /*prototype*/, get_read_prop_cache(shUnit) + 1490);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[183] /*toString*/, get_read_prop_cache(shUnit) + 1491);
+  locals.t4 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1492);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t4.raw) goto L10;
 else goto L9;
 
@@ -33052,7 +33121,7 @@ L11:
   goto L14;
 L12:
   ;
-  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1489);
+  frame[3] = _sh_ljs_try_get_by_id_rjs(shr,&locals.t3, get_symbols(shUnit)[194] /*String*/, get_read_prop_cache(shUnit) + 1493);
   frame[4] = _sh_ljs_undefined();
   frame[2] = _sh_ljs_undefined();
   frame[1] = locals.t0;
@@ -33060,16 +33129,16 @@ L12:
   goto L14;
 L13:
   ;
-  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[489] /*\"*/);
+  locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[490] /*\"*/);
   locals.t0 = _sh_ljs_add_rjs_inline(shr, &locals.t3, &locals.t0);
   locals.t1 = _sh_string_concat(shr, 2, &locals.t0, &locals.t3);
   goto L14;
 L14:
   ;
   // PhiInst
-  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[502] /*Side channel does no...*/);
+  locals.t0 = _sh_ljs_get_string(shr, get_symbols(shUnit)[503] /*Side channel does no...*/);
   frame[1] = _sh_ljs_add_rjs_inline(shr, &locals.t0, &locals.t1);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1490, &shUnit->object_literal_class_cache[271]);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1494, &shUnit->object_literal_class_cache[273]);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -33092,7 +33161,7 @@ static SHLegacyValue _268_delete_3_(SHRuntime *shr) {
     SHLegacyValue t3;
     SHLegacyValue t4;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =5;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33118,13 +33187,13 @@ L1:
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 258));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L3;
 
 L3:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L7;
   goto L4;
 
@@ -33143,7 +33212,7 @@ L5:
 
 L6:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[9] /*delete*/, get_read_prop_cache(shUnit) + 1491);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[9] /*delete*/, get_read_prop_cache(shUnit) + 1495);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t4;
@@ -33187,7 +33256,7 @@ static SHLegacyValue _269_get_7_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33214,13 +33283,13 @@ L1:
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 258));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
 L3:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L5;
 
@@ -33239,7 +33308,7 @@ L5:
 
 L6:
   ;
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1492);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[10] /*get*/, get_read_prop_cache(shUnit) + 1496);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t5;
@@ -33275,7 +33344,7 @@ static SHLegacyValue _270_has_4_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33302,13 +33371,13 @@ L1:
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 258));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
 L3:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L5;
 
@@ -33329,7 +33398,7 @@ L5:
 L6:
   ;
   locals.t5 = _sh_ljs_load_from_env(locals.t4, 1);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1493);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[11] /*has*/, get_read_prop_cache(shUnit) + 1497);
   np0 = _sh_ljs_undefined();
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t5;
@@ -33366,7 +33435,7 @@ static SHLegacyValue _271_set_6_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33395,13 +33464,13 @@ L1:
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 258));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 258));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L3;
 
 L3:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t3, 128));
+  np0 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t3, 128));
   if(_sh_ljs_get_bool(np0)) goto L8;
   goto L4;
 
@@ -33431,7 +33500,7 @@ L6:
 L7:
   ;
   // PhiInst
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1494);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[12] /*set*/, get_read_prop_cache(shUnit) + 1498);
   np0 = _sh_ljs_undefined();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t6;
@@ -33447,7 +33516,7 @@ L8:
 
 L9:
   ;
-  locals.t6 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1495, &shUnit->object_literal_class_cache[272]);
+  locals.t6 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1499, &shUnit->object_literal_class_cache[274]);
   frame[6] = locals.t4;
   frame[5] = locals.t4;
   frame[4] = locals.t6;
@@ -33483,7 +33552,7 @@ static SHLegacyValue _272_next_3_(SHRuntime *shr) {
     SHLegacyValue t2;
     SHLegacyValue t3;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =4;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33502,7 +33571,7 @@ L0:
   _sh_ljs_store_to_env(shr, locals.t2,np0, 0);
   locals.t0 = _sh_ljs_new_object_with_buffer(shr, shUnit, 78, 6);
   locals.t1 = _sh_ljs_load_from_env(locals.t2, 1);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1496);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1500);
   np0 = _sh_ljs_bool(_sh_ljs_greater_equal_rjs_inline(shr, &np0, &locals.t3));
   _sh_prstore_bool(shr, &locals.t0, 0, &np0);
   np0 = _sh_ljs_load_from_env(locals.t2, 0);
@@ -33523,7 +33592,7 @@ static SHLegacyValue _273_next_4_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33541,7 +33610,7 @@ L0:
   ;
   locals.t3 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t2 = _sh_ljs_get_env(shr, locals.t3, 1);
   locals.t6 = _sh_ljs_load_from_env(locals.t2, 0);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[223] /*AdvanceStringIndex*/, get_read_prop_cache(shUnit) + 1497);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[223] /*AdvanceStringIndex*/, get_read_prop_cache(shUnit) + 1501);
   frame[5] = _sh_ljs_load_from_env(locals.t2, 3);
   locals.t0 = _sh_ljs_load_from_env(locals.t2, 1);
   np1 = _sh_ljs_undefined();
@@ -33563,7 +33632,7 @@ L0:
   frame[1] = locals.t1;
   locals.t2 = _sh_ljs_call(shr, frame, 3);
   _sh_ljs_store_to_env(shr, locals.t3,locals.t1, 0);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1498);
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1502);
   np0 = _sh_ljs_bool(_sh_ljs_greater_rjs_inline(shr, &locals.t1, &locals.t0));
   locals.t0 = _sh_ljs_new_object_with_buffer(shr, shUnit, 78, 6);
   _sh_prstore_bool(shr, &locals.t0, 0, &np0);
@@ -33589,7 +33658,7 @@ static SHLegacyValue _274__46_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33611,7 +33680,7 @@ static SHLegacyValue _275__47_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33632,7 +33701,7 @@ static SHLegacyValue _276__48_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 9);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33666,7 +33735,7 @@ static SHLegacyValue _277__49_(SHRuntime *shr) {
     SHLegacyValue t9;
     SHLegacyValue t10;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =11;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33716,7 +33785,7 @@ L3:
   ;
   // PhiInst
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 2);
-  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[453] /*kind*/, get_read_prop_cache(shUnit) + 1499);
+  locals.t3 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[454] /*kind*/, get_read_prop_cache(shUnit) + 1503);
   if(_sh_ljs_to_boolean(locals.t3)) goto L5;
   goto L4;
 
@@ -33747,20 +33816,20 @@ L6:
 
 L7:
   ;
-  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 253));
+  locals.t3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 258));
   if(_sh_ljs_get_bool(locals.t3)) goto L8;
   goto L9;
 
 L8:
   ;
-  locals.t3 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  locals.t3 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   if(_sh_ljs_get_bool(locals.t3)) goto L16;
   goto L9;
 
 L9:
   ;
-  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1500);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1501);
+  locals.t6 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1504);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1505);
   tryState = 0;
   goto L10;
 
@@ -33784,7 +33853,7 @@ L11:
   frame[3] = locals.t9;
   frame[2] = locals.t3;
   locals.t3 = _sh_ljs_call(shr, frame, 1);
-  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1502);
+  locals.t8 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1506);
   goto L12;
 L12:
   ;
@@ -33792,7 +33861,7 @@ L12:
   locals.t3 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t7 = _sh_ljs_load_from_env(locals.t3, 4);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 1);
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1503);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[226] /*done*/, get_read_prop_cache(shUnit) + 1507);
   locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[383] /*normal*/);
   if(_sh_ljs_to_boolean(locals.t9)) goto L13;
   goto L14;
@@ -33834,9 +33903,9 @@ L15:
 L16:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1504);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1505, &shUnit->object_literal_class_cache[273]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[514] /*iterator.next() did ...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1508);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1509, &shUnit->object_literal_class_cache[275]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[515] /*iterator.next() did ...*/);
   frame[5] = locals.t4;
   frame[4] = locals.t4;
   frame[3] = locals.t3;
@@ -33880,7 +33949,7 @@ static SHLegacyValue _278__50_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33913,7 +33982,7 @@ static SHLegacyValue _279__51_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -33971,7 +34040,7 @@ static SHLegacyValue _280_onFulfilled(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34003,7 +34072,7 @@ static SHLegacyValue _281__52_(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 11);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34035,26 +34104,25 @@ L1:
   locals.t5 = _sh_ljs_load_from_env(locals.t3, 1);
   locals.t6 = _sh_ljs_load_from_env(locals.t0, 0);
   locals.t2 = _sh_ljs_get_by_val_rjs(shr,&locals.t6, &locals.t4);
-  np0 = _sh_ljs_null();
-  np2 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t2, &np0));
-  np1 = _sh_ljs_undefined();
+  np0 = _sh_ljs_undefined();
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t2, 257));
   locals.t1 = _sh_ljs_undefined();
-  if(_sh_ljs_get_bool(np2)) goto L4;
+  if(_sh_ljs_get_bool(np1)) goto L4;
   goto L2;
 
 L2:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t2, 383));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t2, 128));
   locals.t1 = locals.t2;
-  if(_sh_ljs_get_bool(np2)) goto L3;
+  if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
 
 L3:
   ;
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1506);
-  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 1507, &shUnit->object_literal_class_cache[278]);
-  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[513] /* is not a function*/);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1510);
+  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 1511, &shUnit->object_literal_class_cache[280]);
+  locals.t2 = _sh_ljs_get_string(shr, get_symbols(shUnit)[514] /* is not a function*/);
   frame[2] = _sh_string_concat(shr, 2, &locals.t4, &locals.t2);
   frame[5] = locals.t8;
   frame[4] = locals.t8;
@@ -34066,13 +34134,13 @@ L3:
 L4:
   ;
   // PhiInst
-  np2 = _sh_ljs_bool(locals.t1.raw == np1.raw);
-  if(_sh_ljs_get_bool(np2)) goto L9;
+  np1 = _sh_ljs_bool(locals.t1.raw == np0.raw);
+  if(_sh_ljs_get_bool(np1)) goto L9;
   goto L5;
 
 L5:
   ;
-  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1508);
+  locals.t2 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t1,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1512);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t2.raw) goto L7;
 else goto L6;
 
@@ -34100,26 +34168,26 @@ L8:
 L9:
   ;
   locals.t1 = _sh_ljs_get_string(shr, get_symbols(shUnit)[231] /*throw*/);
-  np2 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, locals.t1));
-  if(_sh_ljs_get_bool(np2)) goto L13;
+  np1 = _sh_ljs_bool(_sh_ljs_strict_equal_inline(locals.t4, locals.t1));
+  if(_sh_ljs_get_bool(np1)) goto L13;
   goto L10;
 
 L10:
   ;
-  np2 = _sh_ljs_load_from_env(locals.t0, 1);
-  if(_sh_ljs_to_boolean(np2)) goto L12;
+  np1 = _sh_ljs_load_from_env(locals.t0, 1);
+  if(_sh_ljs_to_boolean(np1)) goto L12;
   goto L11;
 
 L11:
   ;
   locals.t1 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t7 = _sh_ljs_load_from_env(locals.t1, 0);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1509);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t7,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1513);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t7;
   frame[2] = locals.t5;
   locals.t8 = _sh_ljs_call(shr, frame, 1);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1510);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1514);
   frame[2] = _sh_ljs_create_closure(shr, NULL, _283__54_, &s_function_info_table[283], shUnit);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t8;
@@ -34133,25 +34201,25 @@ L12:
   goto L22;
 L13:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1511);
-  np2 = _sh_ljs_bool(_sh_ljs_equal_rjs_inline(shr, &locals.t1, &np0));
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[16] /*return*/, get_read_prop_cache(shUnit) + 1515);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t1, 257));
   locals.t5 = _sh_ljs_undefined();
-  if(_sh_ljs_get_bool(np2)) goto L16;
+  if(_sh_ljs_get_bool(np1)) goto L16;
   goto L14;
 
 L14:
   ;
-  np2 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  np1 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   locals.t5 = locals.t1;
-  if(_sh_ljs_get_bool(np2)) goto L15;
+  if(_sh_ljs_get_bool(np1)) goto L15;
   goto L16;
 
 L15:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1512);
-  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 1513, &shUnit->object_literal_class_cache[277]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[536] /*return is not a func...*/);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1516);
+  locals.t7 = _sh_ljs_create_this(shr, &locals.t8, &locals.t8, get_read_prop_cache(shUnit) + 1517, &shUnit->object_literal_class_cache[279]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[537] /*return is not a func...*/);
   frame[5] = locals.t8;
   frame[4] = locals.t8;
   frame[3] = locals.t7;
@@ -34162,22 +34230,22 @@ L15:
 L16:
   ;
   // PhiInst
-  np2 = _sh_ljs_bool(locals.t5.raw == np1.raw);
-  if(_sh_ljs_get_bool(np2)) goto L31;
+  np1 = _sh_ljs_bool(locals.t5.raw == np0.raw);
+  if(_sh_ljs_get_bool(np1)) goto L31;
   goto L17;
 
 L17:
   ;
-  np2 = _sh_ljs_load_from_env(locals.t0, 1);
-  if(_sh_ljs_to_boolean(np2)) goto L23;
+  np1 = _sh_ljs_load_from_env(locals.t0, 1);
+  if(_sh_ljs_to_boolean(np1)) goto L23;
   goto L18;
 
 L18:
   ;
   locals.t1 = _sh_ljs_get_env(shr, locals.t0, 1);
   locals.t8 = _sh_ljs_load_from_env(locals.t1, 0);
-  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1514);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1515);
+  locals.t7 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[188] /*resolve*/, get_read_prop_cache(shUnit) + 1518);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1519);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t1.raw) goto L20;
 else goto L19;
 
@@ -34204,7 +34272,7 @@ L21:
   frame[3] = locals.t8;
   frame[2] = locals.t1;
   locals.t8 = _sh_ljs_call(shr, frame, 1);
-  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1516);
+  frame[4] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[185] /*then*/, get_read_prop_cache(shUnit) + 1520);
   frame[2] = _sh_ljs_create_closure(shr, NULL, _282__53_, &s_function_info_table[282], shUnit);
   frame[5] = _sh_ljs_undefined();
   frame[3] = locals.t8;
@@ -34216,7 +34284,7 @@ L22:
   goto L36;
 L23:
   ;
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1517);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1521);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t1.raw) goto L25;
 else goto L24;
 
@@ -34238,28 +34306,29 @@ L25:
 L26:
   ;
   // PhiInst
+  np0 = _sh_ljs_null();
   np0 = _sh_ljs_bool(locals.t1.raw == np0.raw);
   if(_sh_ljs_get_bool(np0)) goto L30;
   goto L27;
 
 L27:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 258));
   if(_sh_ljs_get_bool(np0)) goto L28;
   goto L29;
 
 L28:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t1, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t1, 128));
   if(_sh_ljs_get_bool(np0)) goto L30;
   goto L29;
 
 L29:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1518);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1519, &shUnit->object_literal_class_cache[274]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[537] /*yield* delegate must...*/);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1522);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1523, &shUnit->object_literal_class_cache[276]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[538] /*yield* delegate must...*/);
   frame[5] = locals.t6;
   frame[4] = locals.t6;
   frame[3] = locals.t5;
@@ -34270,9 +34339,9 @@ L29:
 L30:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1520);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1521, &shUnit->object_literal_class_cache[275]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[512] /*iterator.return() di...*/);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1524);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1525, &shUnit->object_literal_class_cache[277]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[513] /*iterator.return() di...*/);
   frame[5] = locals.t6;
   frame[4] = locals.t6;
   frame[3] = locals.t5;
@@ -34283,9 +34352,9 @@ L30:
 L31:
   ;
   locals.t1 = _sh_ljs_get_global_object(shr);
-  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1522);
-  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1523, &shUnit->object_literal_class_cache[276]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[537] /*yield* delegate must...*/);
+  locals.t6 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t1, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1526);
+  locals.t5 = _sh_ljs_create_this(shr, &locals.t6, &locals.t6, get_read_prop_cache(shUnit) + 1527, &shUnit->object_literal_class_cache[278]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[538] /*yield* delegate must...*/);
   frame[5] = locals.t6;
   frame[4] = locals.t6;
   frame[3] = locals.t5;
@@ -34296,7 +34365,7 @@ L31:
 L32:
   ;
   locals.t6 = _sh_ljs_load_from_env(locals.t0, 2);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1524);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t6,get_symbols(shUnit)[288] /*call*/, get_read_prop_cache(shUnit) + 1528);
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 0);
   locals.t3 = _sh_ljs_load_from_env(locals.t3, 1);
   if (_sh_ljs_get_builtin_closure(shr, 76).raw == locals.t1.raw) goto L34;
@@ -34365,7 +34434,7 @@ static SHLegacyValue _282__53_(SHRuntime *shr) {
     SHLegacyValue t1;
     SHLegacyValue t2;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 10);
   locals.head.count =3;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34384,22 +34453,22 @@ L0:
 
 L1:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 253));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 258));
   if(_sh_ljs_get_bool(np0)) goto L2;
   goto L3;
 
 L2:
   ;
-  np0 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 383));
+  np0 = _sh_ljs_bool(!_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np0)) goto L4;
   goto L3;
 
 L3:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1525);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1526, &shUnit->object_literal_class_cache[280]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[537] /*yield* delegate must...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1529);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1530, &shUnit->object_literal_class_cache[282]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[538] /*yield* delegate must...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -34410,9 +34479,9 @@ L3:
 L4:
   ;
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1527);
-  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1528, &shUnit->object_literal_class_cache[279]);
-  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[512] /*iterator.return() di...*/);
+  locals.t2 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[198] /*TypeError*/, get_read_prop_cache(shUnit) + 1531);
+  locals.t1 = _sh_ljs_create_this(shr, &locals.t2, &locals.t2, get_read_prop_cache(shUnit) + 1532, &shUnit->object_literal_class_cache[281]);
+  frame[1] = _sh_ljs_get_string(shr, get_symbols(shUnit)[513] /*iterator.return() di...*/);
   frame[4] = locals.t2;
   frame[3] = locals.t2;
   frame[2] = locals.t1;
@@ -34427,7 +34496,7 @@ static SHLegacyValue _283__54_(SHRuntime *shr) {
     SHLegacyValue t0;
     SHLegacyValue t1;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =2;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34457,7 +34526,7 @@ static SHLegacyValue _284__55_(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34481,7 +34550,7 @@ static SHLegacyValue _284__55_(SHRuntime *shr) {
 L0:
   ;
   locals.t8 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t8, 0);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1529);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1533);
   if(_sh_ljs_to_boolean(locals.t1)) goto L6;
   goto L1;
 
@@ -34491,8 +34560,8 @@ L1:
   np0 = _sh_ljs_bool(true);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[0] /*value*/, &np0, get_write_prop_cache(shUnit) + 226);
   locals.t4 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1530);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1531);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1534);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1535);
   locals.t1 = _sh_ljs_get_env(shr, locals.t8, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 6);
   frame[2] = _sh_ljs_load_from_env(locals.t8, 2);
@@ -34520,13 +34589,13 @@ L1:
 L2:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 2);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1532);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[534] /*create*/, get_read_prop_cache(shUnit) + 1533);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1536);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[535] /*create*/, get_read_prop_cache(shUnit) + 1537);
   frame[3] = _sh_ljs_null();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t5;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1534);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1538);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t5));
   np2 = _sh_ljs_double(1);
   np3 = _sh_ljs_double(0);
@@ -34536,13 +34605,13 @@ L2:
 L3:
   ;
   // PhiInst
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1535);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1536);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1539);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1540);
   locals.t5 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1537);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1541);
   locals.t5 = _sh_ljs_new_object_with_buffer(shr, shUnit, 1, 354);
   locals.t9 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1538);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1542);
   _sh_prstore(shr, &locals.t5, 0, &locals.t9);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t8;
@@ -34550,7 +34619,7 @@ L3:
   frame[1] = locals.t5;
   locals.t5 = _sh_ljs_call(shr, frame, 3);
   np3 = _sh_ljs_double(_sh_ljs_get_double(np3) + _sh_ljs_get_double(np2));
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1539);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1543);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t5));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
@@ -34586,7 +34655,7 @@ static SHLegacyValue _285__56_(SHRuntime *shr) {
     SHLegacyValue t4;
     SHLegacyValue t5;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =6;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34614,8 +34683,8 @@ L1:
   np0 = _sh_ljs_bool(true);
   _sh_ljs_store_to_env(shr, locals.t2,np0, 1);
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1540);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1541);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1544);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1545);
   locals.t0 = _sh_ljs_get_env(shr, locals.t2, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 2);
   frame[2] = _sh_ljs_load_from_env(locals.t2, 0);
@@ -34669,7 +34738,7 @@ static SHLegacyValue _286__57_(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34693,7 +34762,7 @@ static SHLegacyValue _286__57_(SHRuntime *shr) {
 L0:
   ;
   locals.t7 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t7, 0);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1542);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1546);
   if(_sh_ljs_to_boolean(locals.t1)) goto L6;
   goto L1;
 
@@ -34703,8 +34772,8 @@ L1:
   np0 = _sh_ljs_bool(true);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[0] /*value*/, &np0, get_write_prop_cache(shUnit) + 227);
   locals.t4 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1543);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1544);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1547);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1548);
   locals.t1 = _sh_ljs_get_env(shr, locals.t7, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 5);
   frame[2] = _sh_ljs_load_from_env(locals.t7, 2);
@@ -34734,13 +34803,13 @@ L1:
 L2:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 2);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1545);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[534] /*create*/, get_read_prop_cache(shUnit) + 1546);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1549);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[535] /*create*/, get_read_prop_cache(shUnit) + 1550);
   frame[3] = _sh_ljs_null();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t5;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1547);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1551);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t5));
   np2 = _sh_ljs_double(1);
   np3 = _sh_ljs_double(0);
@@ -34750,13 +34819,13 @@ L2:
 L3:
   ;
   // PhiInst
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1548);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1549);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1552);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1553);
   locals.t5 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1550);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1554);
   locals.t5 = _sh_ljs_new_object_with_buffer(shr, shUnit, 1, 354);
   locals.t9 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1551);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1555);
   _sh_prstore(shr, &locals.t5, 0, &locals.t9);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t8;
@@ -34764,7 +34833,7 @@ L3:
   frame[1] = locals.t5;
   locals.t5 = _sh_ljs_call(shr, frame, 3);
   np3 = _sh_ljs_double(_sh_ljs_get_double(np3) + _sh_ljs_get_double(np2));
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1552);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1556);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t5));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
@@ -34804,7 +34873,7 @@ static SHLegacyValue _287__58_(SHRuntime *shr) {
     SHLegacyValue t8;
     SHLegacyValue t9;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =10;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34828,7 +34897,7 @@ static SHLegacyValue _287__58_(SHRuntime *shr) {
 L0:
   ;
   locals.t7 = _sh_ljs_get_env_from_closure(shr, frame[-7]);  locals.t0 = _sh_ljs_load_from_env(locals.t7, 0);
-  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1553);
+  locals.t1 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t0,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1557);
   if(_sh_ljs_to_boolean(locals.t1)) goto L6;
   goto L1;
 
@@ -34838,8 +34907,8 @@ L1:
   np0 = _sh_ljs_bool(true);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[0] /*value*/, &np0, get_write_prop_cache(shUnit) + 228);
   locals.t4 = _sh_ljs_get_global_object(shr);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1554);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1555);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1558);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1559);
   locals.t1 = _sh_ljs_get_env(shr, locals.t7, 1);
   locals.t3 = _sh_ljs_load_from_env(locals.t1, 5);
   frame[2] = _sh_ljs_load_from_env(locals.t7, 2);
@@ -34869,13 +34938,13 @@ L1:
 L2:
   ;
   locals.t2 = _sh_ljs_load_from_env(locals.t1, 2);
-  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1556);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[534] /*create*/, get_read_prop_cache(shUnit) + 1557);
+  locals.t5 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1560);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[535] /*create*/, get_read_prop_cache(shUnit) + 1561);
   frame[3] = _sh_ljs_null();
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t5;
   locals.t1 = _sh_ljs_call(shr, frame, 1);
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1558);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1562);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t5));
   np2 = _sh_ljs_double(1);
   np3 = _sh_ljs_double(0);
@@ -34885,13 +34954,13 @@ L2:
 L3:
   ;
   // PhiInst
-  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1559);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1560);
+  locals.t8 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t4, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1563);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t8,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1564);
   locals.t5 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1561);
+  frame[2] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t5,get_symbols(shUnit)[233] /*key*/, get_read_prop_cache(shUnit) + 1565);
   locals.t5 = _sh_ljs_new_object_with_buffer(shr, shUnit, 1, 354);
   locals.t9 = _sh_ljs_get_by_val_rjs(shr,&locals.t3, &np3);
-  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1562);
+  locals.t9 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t9,get_symbols(shUnit)[0] /*value*/, get_read_prop_cache(shUnit) + 1566);
   _sh_prstore(shr, &locals.t5, 0, &locals.t9);
   frame[6] = _sh_ljs_undefined();
   frame[4] = locals.t8;
@@ -34899,7 +34968,7 @@ L3:
   frame[1] = locals.t5;
   locals.t5 = _sh_ljs_call(shr, frame, 3);
   np3 = _sh_ljs_double(_sh_ljs_get_double(np3) + _sh_ljs_get_double(np2));
-  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1563);
+  locals.t5 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t3,get_symbols(shUnit)[319] /*length*/, get_read_prop_cache(shUnit) + 1567);
   np1 = _sh_ljs_bool(_sh_ljs_less_rjs_inline(shr, &np3, &locals.t5));
   if(_sh_ljs_get_bool(np1)) goto L3;
   goto L4;
@@ -34936,7 +35005,7 @@ static SHLegacyValue _288__59_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -34965,8 +35034,8 @@ L1:
   np0 = _sh_ljs_bool(true);
   _sh_ljs_store_to_env(shr, locals.t2,np0, 1);
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1564);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1565);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1568);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1569);
   locals.t0 = _sh_ljs_get_env(shr, locals.t2, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 1);
   frame[2] = _sh_ljs_load_from_env(locals.t2, 0);
@@ -35019,7 +35088,7 @@ static SHLegacyValue _289__60_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -35048,8 +35117,8 @@ L1:
   np0 = _sh_ljs_bool(true);
   _sh_ljs_store_to_env(shr, locals.t2,np0, 1);
   locals.t0 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1566);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1567);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t0, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1570);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1571);
   locals.t0 = _sh_ljs_get_env(shr, locals.t2, 1);
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 1);
   frame[2] = _sh_ljs_load_from_env(locals.t2, 0);
@@ -35102,7 +35171,7 @@ static SHLegacyValue _290__61_(SHRuntime *shr) {
     SHLegacyValue t5;
     SHLegacyValue t6;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 12);
   locals.head.count =7;
   SHUnit *shUnit = shr->units[unit_index];
@@ -35131,8 +35200,8 @@ L1:
   np0 = _sh_ljs_bool(true);
   _sh_ljs_store_to_env(shr, locals.t1,np0, 1);
   locals.t2 = _sh_ljs_get_global_object(shr);
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1568);
-  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1569);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[182] /*Object*/, get_read_prop_cache(shUnit) + 1572);
+  frame[5] = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t4,get_symbols(shUnit)[261] /*defineProperty*/, get_read_prop_cache(shUnit) + 1573);
   locals.t0 = _sh_ljs_get_env(shr, locals.t1, 1);
   locals.t5 = _sh_ljs_load_from_env(locals.t0, 1);
   frame[2] = _sh_ljs_load_from_env(locals.t1, 0);
@@ -35155,16 +35224,16 @@ L1:
 L2:
   ;
   locals.t1 = _sh_ljs_load_from_env(locals.t0, 0);
-  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1570);
-  np1 = _sh_ljs_bool(_sh_ljs_typeof_is(locals.t0, 128));
+  locals.t0 = _sh_ljs_get_by_id_rjs_inline(shr,&locals.t2,get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1574);
+  np1 = _sh_ljs_bool(_sh_ljs_typeof_is_inline(locals.t0, 128));
   if(_sh_ljs_get_bool(np1)) goto L4;
   goto L3;
 
 L3:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[168] /*Error*/, get_read_prop_cache(shUnit) + 1571);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1572, &shUnit->object_literal_class_cache[281]);
-  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[466] /*All promises were re...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[168] /*Error*/, get_read_prop_cache(shUnit) + 1575);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1576, &shUnit->object_literal_class_cache[283]);
+  frame[3] = _sh_ljs_get_string(shr, get_symbols(shUnit)[467] /*All promises were re...*/);
   frame[6] = locals.t4;
   frame[5] = locals.t4;
   frame[4] = locals.t3;
@@ -35172,13 +35241,13 @@ L3:
   locals.t0 = _sh_ljs_is_object(locals.t0) ? locals.t0 : locals.t3;
   locals.t3 = _sh_ljs_get_string(shr, get_symbols(shUnit)[339] /*AggregateError*/);
   _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[325] /*name*/, &locals.t3, get_write_prop_cache(shUnit) + 229);
-  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[467] /*errors*/, &locals.t5, get_write_prop_cache(shUnit) + 230);
+  _sh_ljs_put_by_id_strict_rjs(shr, shUnit, &locals.t0, get_symbols(shUnit)[468] /*errors*/, &locals.t5, get_write_prop_cache(shUnit) + 230);
   goto L5;
 L4:
   ;
-  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1573);
-  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1574, &shUnit->object_literal_class_cache[282]);
-  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[466] /*All promises were re...*/);
+  locals.t4 = _sh_ljs_try_get_by_id_rjs(shr,&locals.t2, get_symbols(shUnit)[339] /*AggregateError*/, get_read_prop_cache(shUnit) + 1577);
+  locals.t3 = _sh_ljs_create_this(shr, &locals.t4, &locals.t4, get_read_prop_cache(shUnit) + 1578, &shUnit->object_literal_class_cache[284]);
+  frame[2] = _sh_ljs_get_string(shr, get_symbols(shUnit)[467] /*All promises were re...*/);
   frame[6] = locals.t4;
   frame[5] = locals.t4;
   frame[4] = locals.t3;
@@ -35212,7 +35281,7 @@ static SHLegacyValue _291__62_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -35232,7 +35301,7 @@ static SHLegacyValue _292__63_(SHRuntime *shr) {
     SHLocals head;
     SHLegacyValue t0;
   } locals;
-  _sh_check_native_stack_overflow(shr);
+  _sh_check_native_stack_overflow_inline(shr, &locals);
   SHLegacyValue *frame = _sh_enter(shr, &locals.head, 1);
   locals.head.count =1;
   SHUnit *shUnit = shr->units[unit_index];
@@ -35531,6 +35600,8 @@ static const SHShapeTableEntry s_obj_shape_table[] = {
   { .key_buffer_offset = 0, .num_props = 0 },
   { .key_buffer_offset = 0, .num_props = 0 },
   { .key_buffer_offset = 0, .num_props = 0 },
+  { .key_buffer_offset = 0, .num_props = 0 },
+  { .key_buffer_offset = 0, .num_props = 0 },
 };
 static unsigned char s_regexp_storage[747] = {3,0,6,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,68,0,0,0,4,0,34,0,0,0,0,1,0,0,0,255,255,255,255,1,63,0,0,0,19,4,0,0,0,1,37,0,0,0,37,0,0,0,46,0,0,0,46,0,0,0,91,0,0,0,91,0,0,0,93,0,0,0,93,0,0,0,18,118,1,0,0,17,54,1,0,0,4,0,9,91,17,193,0,0,0,4,4,23,0,0,34,1,0,0,0,0,0,0,0,1,0,0,0,1,107,0,0,0,9,45,34,2,0,0,0,1,0,0,0,255,255,255,255,1,131,0,0,0,19,0,0,0,0,2,30,4,0,0,0,0,0,0,0,1,0,0,0,1,0,1,0,1,4,185,0,0,0,9,46,34,3,0,0,0,1,0,0,0,255,255,255,255,1,180,0,0,0,19,0,0,0,0,2,31,131,0,0,0,24,0,0,18,47,1,0,0,23,1,0,19,2,0,0,0,0,34,0,0,0,34,0,0,0,39,0,0,0,39,0,0,0,24,1,0,23,2,0,30,5,0,0,0,0,0,0,0,255,255,255,255,3,0,3,0,0,4,41,1,0,0,17,33,1,0,0,4,4,29,1,1,0,3,0,3,0,14,1,0,0,25,1,0,0,19,1,0,0,0,1,92,0,0,0,92,0,0,0,18,36,1,0,0,9,92,7,31,224,0,0,0,24,2,0,25,1,0,9,93,18,118,1,0,0,29,0,1,4,3,0,3,0,118,1,0,0,17,80,1,0,0,4,4,9,46,18,84,1,0,0,9,91,9,93,17,98,1,0,0,4,4,9,46,18,117,1,0,0,17,114,1,0,0,4,4,9,91,9,93,18,117,1,0,0,9,37,3,0,0,1,0,1,0,2,4,5,92,0,0,0,0,0,0,0,0,0,0,0,16,0,0,0,0,9,92,30,0,0,0,0,0,0,0,0,1,0,0,0,0,0,1,0,1,4,38,0,0,0,23,0,0,9,92,24,0,0,31,2,0,0,0,0,0,0,1,0,0,6,3,0,0,62,0,0,1,0,0,0,0,0,0,0,8,0,0,0,1,34,0,0,0,0,0,0,0,0,255,255,255,255,1,25,0,0,0,19,0,0,0,0,4,12,5,99,108,97,115,115,27,0,0,0,0,2,0,2,4,3,0,0,62,0,0,1,0,0,0,0,0,0,0,0,0,0,0,17,37,0,0,0,6,4,1,34,0,0,0,0,1,0,0,0,255,255,255,255,1,32,0,0,0,19,0,0,0,0,4,18,62,0,0,0,34,1,0,0,0,1,0,0,0,255,255,255,255,1,61,0,0,0,19,0,0,0,0,4,3,0,0,0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,34,0,0,0,0,0,0,0,0,1,0,0,0,1,21,0,0,0,9,37,34,1,0,0,0,0,0,0,0,255,255,255,255,1,53,0,0,0,19,1,0,0,0,1,37,0,0,0,37,0,0,0,34,2,0,0,0,0,0,0,0,1,0,0,0,1,73,0,0,0,9,37,3,0,0,0,0,0,0,6,5,91,0,0,0,0,0,0,0,0,0,0,0,8,0,0,0,0,1,12,12,91,111,98,106,101,99,116,32,72,84,77,76,0,};
 static const SHRegExpTableEntry s_regexp_table[] = {
@@ -35547,92 +35618,92 @@ static const SHSrcLoc s_source_locations[] = {
 };
 
 static SHNativeFuncInfo s_function_info_table[] = {
-  { .name_index = 538, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 539, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 540, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 287, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 540, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 541, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 541, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 542, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 542, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 542, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 542, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 543, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 543, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 543, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 543, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 544, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 294, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 295, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 544, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 545, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 545, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 546, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 547, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 548, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 548, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 549, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 550, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 551, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 550, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 551, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 552, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 553, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 210, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 211, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 553, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 554, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 555, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 556, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 557, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 558, .arg_count = 6, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 559, .arg_count = 5, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 560, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 557, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 558, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 559, .arg_count = 6, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 560, .arg_count = 5, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 561, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 562, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 563, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 192, .arg_count = 4, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 563, .arg_count = 4, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 564, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 565, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 566, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 567, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 568, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 569, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 564, .arg_count = 4, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 565, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 566, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 567, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 568, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 569, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 570, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 571, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 572, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 8, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 572, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 573, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 574, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 575, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 576, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 577, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 574, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 575, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 576, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 577, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 578, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 579, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 579, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 580, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 280, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 580, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 581, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 582, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 583, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 584, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 585, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 277, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 312, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 23, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 585, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 586, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 587, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 588, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 589, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 590, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 591, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 589, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 590, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 591, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 592, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 224, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 593, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 594, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 224, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 594, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 595, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 313, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 596, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 313, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 597, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 598, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 598, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 599, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 600, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 223, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 600, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 601, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 601, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 602, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 603, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 604, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 604, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 605, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 14, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 13, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 10, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
@@ -35668,16 +35739,16 @@ static SHNativeFuncInfo s_function_info_table[] = {
   { .name_index = 16, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 29, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 29, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 318, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 318, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 30, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 30, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 605, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 606, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 607, .arg_count = 5, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 608, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 606, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 607, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 608, .arg_count = 5, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 609, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 610, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 611, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 610, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 611, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 612, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 5, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 6, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 7, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
@@ -35685,21 +35756,21 @@ static SHNativeFuncInfo s_function_info_table[] = {
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 612, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 613, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 614, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 615, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 548, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 616, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 617, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 618, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 188, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 613, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 614, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 615, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 616, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 549, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 617, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 618, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 619, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 188, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 620, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 621, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 621, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 622, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 623, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 624, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 625, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 4, .arg_count = 1, .prohibit_invoke = 0, .kind = 0 },
   { .name_index = 188, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 249, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
@@ -35714,37 +35785,37 @@ static SHNativeFuncInfo s_function_info_table[] = {
   { .name_index = 185, .arg_count = 2, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 256, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 257, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
-  { .name_index = 625, .arg_count = 3, .prohibit_invoke = 0, .kind = 0 },
+  { .name_index = 626, .arg_count = 3, .prohibit_invoke = 0, .kind = 0 },
   { .name_index = 245, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 626, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 627, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 627, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 627, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 628, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 629, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 630, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 628, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 629, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 630, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 631, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 632, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 10, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 632, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 633, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 634, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 634, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 635, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 635, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 635, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 636, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 636, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 637, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 637, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 8, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 9, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 10, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 11, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 12, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 637, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 638, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 639, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 8, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 9, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 10, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
@@ -35756,35 +35827,35 @@ static SHNativeFuncInfo s_function_info_table[] = {
   { .name_index = 12, .arg_count = 3, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 639, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 639, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 640, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 641, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 640, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 641, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 640, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 641, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 640, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 641, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 640, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 641, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 642, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 641, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 640, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 640, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 640, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 641, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 642, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 641, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 642, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 641, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 642, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 641, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 642, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 641, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 642, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 643, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 642, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 641, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 643, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 644, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 644, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 645, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 15, .arg_count = 0, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 16, .arg_count = 0, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 231, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
-  { .name_index = 607, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 645, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 608, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 646, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 646, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 647, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 648, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 647, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 648, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 649, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
@@ -35793,19 +35864,19 @@ static SHNativeFuncInfo s_function_info_table[] = {
   { .name_index = 245, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
-  { .name_index = 519, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 520, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 649, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 245, .arg_count = 3, .prohibit_invoke = 1, .kind = 0 },
-  { .name_index = 650, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 649, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 650, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 3, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 651, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 650, .arg_count = 0, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 245, .arg_count = 3, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 652, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 653, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 1, .kind = 0 },
   { .name_index = 245, .arg_count = 4, .prohibit_invoke = 2, .kind = 0 },
@@ -35827,7 +35898,7 @@ static SHNativeFuncInfo s_function_info_table[] = {
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 2, .prohibit_invoke = 2, .kind = 0 },
-  { .name_index = 475, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
+  { .name_index = 476, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
   { .name_index = 245, .arg_count = 1, .prohibit_invoke = 2, .kind = 0 },
@@ -36266,6 +36337,7 @@ static const char s_ascii_pool[] = {
   'g', 'e', 'n', 'e', 'r', 'a', 't', 'o', 'r', ' ', 'i', 's', ' ', 'e', 'x', 'e', 'c', 'u', 't', 'i', 'n', 'g', '\0',
   '`', 't', 'h', 'i', 's', '`', ' ', 'v', 'a', 'l', 'u', 'e', ' ', 'm', 'u', 's', 't', ' ', 'b', 'e', ' ', 'a', 'n', ' ', 'O', 'b', 'j', 'e', 'c', 't', '\0',
   '`', 'l', 'i', 'm', 'i', 't', '`', ' ', 'm', 'u', 's', 't', ' ', 'b', 'e', ' ', 'a', ' ', 'n', 'o', 'n', '-', 'N', 'a', 'N', ' ', 'n', 'u', 'm', 'b', 'e', 'r', '\0',
+  '`', 'l', 'i', 'm', 'i', 't', '`', ' ', 'm', 'u', 's', 't', ' ', 'b', 'e', ' ', '<', '=', ' ', '2', '*', '*', '5', '3', ' ', '-', ' ', '1', '\0',
   '`', 'l', 'i', 'm', 'i', 't', '`', ' ', 'm', 'u', 's', 't', ' ', 'b', 'e', ' ', 'a', ' ', '>', '=', ' ', '0', '\0',
   '`', 'd', 'r', 'o', 'p', '`', ' ', 'i', 's', ' ', 'n', 'o', 't', ' ', 'a', ' ', 'c', 'o', 'n', 's', 't', 'r', 'u', 'c', 't', 'o', 'r', '\0',
   '`', 'p', 'r', 'e', 'd', 'i', 'c', 'a', 't', 'e', '`', ' ', 'm', 'u', 's', 't', ' ', 'b', 'e', ' ', 'a', ' ', 'f', 'u', 'n', 'c', 't', 'i', 'o', 'n', '\0',
@@ -36498,19 +36570,19 @@ static const char s_ascii_pool[] = {
 };
 static const char16_t s_u16_pool[] = {
 };
-static const uint32_t s_strings[] = {0,5,3746588989,6,8,926659704,15,10,3747843760,26,12,2719569475,39,7,2634051974,47,19,1674727128,67,20,2367468437,88,23,1179292893,112,6,488052074,119,6,3695758819,126,3,3425294037,130,3,423443865,134,3,3139454919,138,11,2127663999,150,8,4243290870,159,4,3324119240,164,6,1152458971,171,15,4169922079,187,4,4267602998,192,5,3725536061,198,6,1819577477,205,4,1698277816,210,7,2042965773,218,7,706269937,226,3,1513730174,230,6,229177066,237,4,3531571397,242,4,171886225,247,7,2716620090,255,4,3941611110,260,6,3415079525,267,16,3088244744,284,7,3010061913,292,13,556092584,306,24,1878263354,331,32,1054937885,364,9,46271019,374,8,2198109806,383,15,905604847,399,16,1555448579,416,9,3976011531,426,10,4109072506,437,6,1116508330,444,11,850259511,456,20,1416243661,477,11,1802664934,489,20,3704094988,510,7,2435537204,518,6,696432002,525,11,2184950296,537,14,738140123,552,14,3310914911,567,14,1147849776,582,22,4015300019,605,10,4009027386,616,11,3929358792,628,12,3914605838,641,12,2263104555,654,10,2708407685,665,7,3379380957,673,19,3372033268,693,6,138074668,700,5,3378617531,706,22,2674549140,729,6,2964906280,736,8,1561836726,745,8,2311990168,754,33,2866171181,788,12,510268371,801,10,731547539,812,9,2533702509,822,7,1437233438,830,12,3690573483,843,16,2872537676,860,9,2378910831,870,8,55746632,879,5,818695264,885,22,1040017094,908,19,66160348,928,8,2429928781,937,25,3025624325,963,8,1798397576,972,13,959099146,986,16,2189462708,1003,12,557355337,1016,11,1364116716,1028,12,3293480074,1041,19,1711135626,1061,13,1726244783,1075,13,4120557364,1089,10,2870641888,1100,9,1921086784,1110,9,1421943134,1120,9,3403555493,1130,25,2270764204,1156,26,1935412198,1183,23,2725551378,1207,23,2422400237,1231,10,3152506940,1242,12,630185158,1255,10,2719868240,1266,10,3278452026,1277,10,1800310788,1288,12,1994770243,1301,11,2774174180,1313,24,604831939,1338,22,124644236,1361,16,4115934170,1378,20,4183882521,1399,20,2493292795,1420,17,3913745520,1438,19,3946971750,1458,24,4080423103,1483,16,644394630,1500,25,874505604,1526,18,74628463,1545,19,3466700306,1565,15,556881273,1581,16,2294949586,1598,20,25466203,1619,23,1446280954,1643,23,2378239209,1667,19,1789539835,1687,11,3103397568,1699,20,2929177815,1720,20,3321648916,1741,21,828391157,1763,21,677275418,1785,11,576736491,1797,15,1184508727,1813,14,9180744,1828,17,2771423488,1846,17,3230761556,1864,19,1076779949,1884,18,1112301029,1903,18,646688880,1922,19,966805306,1942,13,934554895,1956,16,1551028965,1973,17,1976581233,1991,21,3777955638,2013,25,2430486432,2039,17,1235875960,2057,14,3232851460,2072,28,18267123,2101,17,313435553,2119,17,2934832984,2137,22,1133982767,2160,21,3949535634,2182,20,2271448429,2203,21,1024675351,2225,28,4190914524,2254,22,705648182,2277,22,4117873727,2300,19,283936481,2320,18,704837455,2339,18,3485076286,2358,11,1772137962,2370,9,2155634493,2380,5,3111565995,2386,7,1696643977,2394,4,2536968949,2399,6,544535830,2406,13,748851444,2420,22,684727583,2443,7,3327810063,2451,8,3335095098,2460,4,3442766438,2465,5,2432869328,2471,9,1210253475,2481,12,762224095,2494,12,2777981550,2507,8,2092642114,2516,17,3999665016,2534,9,46903488,2544,10,2311531431,2555,10,2024505036,2566,4,2535253447,2571,5,2509167362,2577,9,2366981053,2587,3,1559219837,2591,6,2833134064,2598,6,2518018554,2605,8,503420192,2614,7,4132478529,2622,4,1067223058,2627,3,1484695221,2631,6,791754528,2638,7,2997109761,2646,10,2253555253,2657,14,1533351871,2672,6,1321166915,2679,3,4222544791,2683,17,3902210234,2701,6,3375710952,2708,6,4220271922,2715,11,3293214554,2727,10,1287211851,2738,9,2467505850,2748,10,487979691,2759,17,1300493605,2777,11,3256947023,2789,11,213352376,2801,8,4132484274,2810,7,1329531754,2818,7,3385249984,2826,16,302306385,2843,14,1055331460,2858,9,3726544751,2868,12,3198475858,2881,20,2855150773,2902,16,2724849125,2919,7,896674034,2927,7,888224649,2935,20,639917464,2956,18,2939117937,2975,18,79555408,2994,12,1717470958,3007,14,2221643374,3022,8,3510909690,3031,13,3735416651,3045,17,908834931,3063,23,3403614257,3087,18,2853096904,3106,9,3739345503,3116,7,423659722,3124,4,3042174909,3129,23,3649453396,3153,8,108508791,3162,14,2980019167,3177,12,356434622,3190,5,3780107318,3196,7,2284502330,3204,3,3564125220,3208,2,109352175,3211,2,113598336,3214,9,1990918618,3224,5,750956762,3230,7,3828983647,3238,6,2909871477,3245,3,1518188748,3249,6,137603819,3256,9,944900463,3266,6,2212311218,3273,8,1953324483,3282,0,0,3283,14,2243688185,3298,14,3113447470,3313,14,3337617455,3328,8,4132925115,3337,15,1333391087,3353,10,3464973563,3364,4,5337861,3369,3,1482649512,3373,13,863419624,3387,3,4239679241,3391,5,2349391986,3397,7,2244725219,3405,2,100572439,3408,2,100571398,3411,2,100590837,3414,14,4185130826,3429,11,3083134524,3441,10,4077459857,3452,19,3594038766,3472,21,2209526259,3494,24,3597320197,3519,18,930156484,3538,17,813950943,3556,26,4290904518,3583,31,4021023317,3615,10,4035978515,3626,17,2763724327,3644,13,2821245583,3658,19,2467803129,3678,6,790268339,3685,28,1699915671,3714,5,3944228216,3720,4,471344224,3725,3,1486442693,3729,5,1110891740,3735,3,1513641974,3739,3,1570986701,3743,3,4256347419,3747,5,1273644193,3753,4,941175263,3758,24,2794690239,3783,23,242053176,3807,4,2730800004,3812,5,3820442164,3818,7,3950107211,3826,4,2278826651,3831,14,53604847,3846,14,403688404,3861,30,1153133283,3892,23,1741604253,3916,19,400458307,3936,26,1234726259,3963,21,995903673,3985,7,1398931944,3993,17,1910231252,4011,17,1624552327,4029,17,865348658,4047,20,1861856813,4068,18,3076636676,4087,21,3402445661,4109,21,3206661780,4131,21,2321613479,4153,24,4190750126,4178,4,1717131175,4183,1,65487,4185,1,34353,4187,8,3628279366,4196,9,1225462013,4206,16,267736874,4223,8,522131334,4232,17,3262066452,4250,30,1968781712,4281,10,2219994423,4292,6,363462486,4299,22,1694164306,4322,9,2610475812,4332,4,2858926271,4337,16,1271593432,4354,23,1015738076,4378,4,3891058614,4383,29,2185678664,4413,107,3249598129,4521,39,2974035934,4561,57,678136031,4619,53,262479348,4673,55,2226158541,4729,40,4004884559,4770,38,1536708870,4809,21,300671817,4831,17,1671150051,4849,22,3189934537,4872,7,2471355310,4880,11,895795951,4892,14,1728043389,4907,7,207209267,4915,6,1873126728,4922,13,1015134768,4936,14,2273708753,4951,9,2105308943,4961,18,1648710319,4980,9,2295010907,4990,18,3521532176,5009,4,3054102323,5014,12,121476383,5027,20,3258336527,5048,10,2175756752,5059,8,379171502,5068,5,2984463783,5074,7,262235417,5082,17,2069967191,5100,6,554150397,5107,7,1923150118,5115,5,377550857,5121,4,2969054549,5126,97,2319722348,5224,1,104982,5226,7,688491971,5234,11,3583908372,5246,15,441775356,5262,26,133567466,5289,26,2196721772,5316,32,3427773228,5349,23,1663338886,5373,8,4255764759,5382,41,1555993370,5424,103,228293620,5528,64,2299679661,5593,39,2334409857,5633,25,2488675280,5659,25,1284153338,5685,66,762098981,5752,80,3243665441,5833,37,1574304876,5871,30,3248722704,5902,92,326460391,5995,106,2577165149,6102,8,479608509,6111,6,307260515,6118,38,3609956878,6157,11,4165137894,6169,40,3465245934,6210,6,424594660,6217,9,1152526429,6227,8,831659732,6236,9,1160544001,6246,52,4002954570,6299,41,2200121338,6341,37,2175102652,6379,35,2511876306,6415,4,4040556065,6420,12,2465678045,6433,17,2539567953,6451,15,872028560,6467,20,3880621810,6488,15,1794213477,6504,24,3801490789,6529,15,3720958492,6545,23,1883032774,6569,27,3143317988,6597,94,1902633228,6692,71,3639531949,6764,43,2707612836,6808,45,1888858638,6854,63,373991037,6918,38,2566192589,6957,15,2116898005,6973,22,71867819,6996,17,1554370149,7014,25,2349186696,7040,21,2767866983,7062,26,107545302,7089,93,4041600019,7183,52,2511680865,7236,9,3703308841,7246,9,2267706495,7256,22,85242660,7279,30,2992504513,7310,32,1888809710,7343,22,1546019012,7366,27,2554933446,7394,30,3173369605,7425,28,3645208812,7454,29,1658124786,7484,27,3128953021,7512,27,671957066,7540,30,2332020440,7571,23,3258028495,7595,30,3122396128,7626,26,424154506,7653,28,1473994451,7682,46,2845103204,7729,29,2056256727,7759,27,3128825890,7787,27,2928871491,7815,30,2246960383,7846,12,2203085388,7859,26,144934911,7886,75,3011921308,7962,36,1052948893,7999,2,110457430,8002,31,4072135948,8034,8,2112672889,8043,4,1059174534,8048,36,3731351567,8085,54,1739744476,8140,55,3486055132,8196,38,3237316478,8235,4,2973449445,8240,7,3759477840,8248,20,3020443222,8269,51,681677306,8321,36,3989108483,8358,2,100515455,8361,2,100512320,8364,12,2212380668,8377,10,1229246461,8388,2,100514414,8391,2,100569400,8394,41,894118662,8436,48,4209146217,8485,26,1232416702,8512,6,928643800,8519,36,782060066,8556,53,2855776815,8610,7,1737291904,8618,33,329263810,8652,60,407325493,8713,35,1398456048,8749,44,622510765,8794,11,1970132078,8806,10,2854218314,8817,12,3605950904,8830,46,967975531,8877,6,3181578967,8884,11,4059047220,8896,1,38517,8898,16,306730663,8915,10,3272367429,8926,52,82583491,8979,13,583953825,8993,1,47822,8995,1,99937,8997,1,40535,8999,1,35330,9001,19,820627571,9021,43,1268017502,9065,52,3030709592,9118,46,3761819334,9165,46,2996231126,9212,82,179683935,9295,41,3638131723,9337,41,3473331933,9379,4,285259436,9384,14,3842559616,9399,4,2089954621,9404,9,3628476847,9414,30,3650504927,9445,23,2494211624,9469,23,2032186226,9493,20,756674971,9514,1,37476,9516,15,1501709568,9532,46,1894752824,9579,58,3965370932,9638,32,501787976,9671,47,2686218620,9719,42,2625692365,9762,18,3907313834,9781,40,2485457497,9822,42,3965576562,9865,43,3669463542,9909,13,1008305134,9923,9,2487426948,9933,11,1104438444,9945,7,1654270973,9953,4,627472850,9958,42,4167723518,10001,2,43385656,10004,5,2203018044,10010,5,247753208,10016,1,10410,10018,2,100589796,10021,12,3511480930,10034,9,3808346256,10044,31,1919300581,10076,109,14529873,10186,10,1342918903,10197,2,33662025,10200,6,1359218182,10207,2,37997839,10210,24,3118065760,10235,43,1554017021,10279,6,615793799,10286,22,2721975001,10309,13,786228756,10323,10,4244173634,10334,8,328101472,10343,18,125424989,10362,18,2089003746,10381,16,1591261352,10398,15,99134595,10414,18,1515900723,10433,8,3276084208,10442,11,1553450906,10454,9,4110629126,10464,9,404935193,10474,20,1891075142,10495,19,3618814475,10515,22,2811064740,10538,22,776570399,10561,20,3460793644,10582,34,1132154467,10617,17,2076295489,10635,34,2414940806,10670,25,2124715243,10696,18,2771666957,10715,25,1837316932,10741,36,3621320646,10778,8,2113224296,10787,22,3301495304,10810,7,57933841,10818,18,107215551,10837,16,392057940,10854,4,1424770276,10859,5,1723969364,10865,14,2639419141,10880,16,823979119,10897,15,3199046596,10913,13,504253861,10927,16,3122374010,10944,17,3387253245,10962,15,3161987955,10978,21,1737310267,11000,16,3385406796,11017,8,3959165970,11026,11,310902035,11038,14,2793490099,11053,8,3325152574,11062,19,3564720291,11082,16,1350159978,11099,12,563530489,11112,12,2101333557,11125,17,1149178257,11143,14,3070884837,11158,25,1435242682,11184,3,3484387590,11188,4,2414062265,11193,4,424111909,11198,20,2947377757,11219,17,1502902534,11237,18,2706926653,11256,19,1401612967,11276,29,4288887047,11306,11,4084661714,11318,8,2023127568,11327,17,4061229062,11345,22,4178830645,11368,19,3520733602,11388,14,1203763293,11403,11,1771426267,11415,7,2941985980,11423,6,3495776129,11430,5,3523850417,11436,18,1864688759,11455,13,366164765,11469,14,1149839469,11484,4,4186823275,11489,7,102970703,11497,10,2484263137,11508,10,3675471664,11519,12,221560524,11532,20,699128289,11553,6,597231068,11560,11,1740260062,11572,10,2368319815,11583,6,2922793891,11590,12,1758558674,11603,17,2291069085,11621,6,2482873441,11628,7,907545636,11636,9,1820049068,11646,1,105991,11648,14,18479684,11663,12,3269463565,11676,16,1911663991,11693,12,1582774172,11706,18,1438793270,11725,16,578201801,11742,16,4249833218,11759,10,56832309,11770,12,3174889912,11783,17,2070821984,11801,21,1091742522,11823,13,3464342172,11837,13,3784906285,11851,7,1765373970,11859,6,214117762,11866,13,3061456671,11880,12,3377181847,11893,8,2302639210,11902,9,2079895557,11912,34,4197887885,11947,14,1157200414,11962,19,2422886173,11982,18,2078397288,12001,15,663812517,12017,17,3329151951,};
+static const uint32_t s_strings[] = {0,5,3746588989,6,8,926659704,15,10,3747843760,26,12,2719569475,39,7,2634051974,47,19,1674727128,67,20,2367468437,88,23,1179292893,112,6,488052074,119,6,3695758819,126,3,3425294037,130,3,423443865,134,3,3139454919,138,11,2127663999,150,8,4243290870,159,4,3324119240,164,6,1152458971,171,15,4169922079,187,4,4267602998,192,5,3725536061,198,6,1819577477,205,4,1698277816,210,7,2042965773,218,7,706269937,226,3,1513730174,230,6,229177066,237,4,3531571397,242,4,171886225,247,7,2716620090,255,4,3941611110,260,6,3415079525,267,16,3088244744,284,7,3010061913,292,13,556092584,306,24,1878263354,331,32,1054937885,364,9,46271019,374,8,2198109806,383,15,905604847,399,16,1555448579,416,9,3976011531,426,10,4109072506,437,6,1116508330,444,11,850259511,456,20,1416243661,477,11,1802664934,489,20,3704094988,510,7,2435537204,518,6,696432002,525,11,2184950296,537,14,738140123,552,14,3310914911,567,14,1147849776,582,22,4015300019,605,10,4009027386,616,11,3929358792,628,12,3914605838,641,12,2263104555,654,10,2708407685,665,7,3379380957,673,19,3372033268,693,6,138074668,700,5,3378617531,706,22,2674549140,729,6,2964906280,736,8,1561836726,745,8,2311990168,754,33,2866171181,788,12,510268371,801,10,731547539,812,9,2533702509,822,7,1437233438,830,12,3690573483,843,16,2872537676,860,9,2378910831,870,8,55746632,879,5,818695264,885,22,1040017094,908,19,66160348,928,8,2429928781,937,25,3025624325,963,8,1798397576,972,13,959099146,986,16,2189462708,1003,12,557355337,1016,11,1364116716,1028,12,3293480074,1041,19,1711135626,1061,13,1726244783,1075,13,4120557364,1089,10,2870641888,1100,9,1921086784,1110,9,1421943134,1120,9,3403555493,1130,25,2270764204,1156,26,1935412198,1183,23,2725551378,1207,23,2422400237,1231,10,3152506940,1242,12,630185158,1255,10,2719868240,1266,10,3278452026,1277,10,1800310788,1288,12,1994770243,1301,11,2774174180,1313,24,604831939,1338,22,124644236,1361,16,4115934170,1378,20,4183882521,1399,20,2493292795,1420,17,3913745520,1438,19,3946971750,1458,24,4080423103,1483,16,644394630,1500,25,874505604,1526,18,74628463,1545,19,3466700306,1565,15,556881273,1581,16,2294949586,1598,20,25466203,1619,23,1446280954,1643,23,2378239209,1667,19,1789539835,1687,11,3103397568,1699,20,2929177815,1720,20,3321648916,1741,21,828391157,1763,21,677275418,1785,11,576736491,1797,15,1184508727,1813,14,9180744,1828,17,2771423488,1846,17,3230761556,1864,19,1076779949,1884,18,1112301029,1903,18,646688880,1922,19,966805306,1942,13,934554895,1956,16,1551028965,1973,17,1976581233,1991,21,3777955638,2013,25,2430486432,2039,17,1235875960,2057,14,3232851460,2072,28,18267123,2101,17,313435553,2119,17,2934832984,2137,22,1133982767,2160,21,3949535634,2182,20,2271448429,2203,21,1024675351,2225,28,4190914524,2254,22,705648182,2277,22,4117873727,2300,19,283936481,2320,18,704837455,2339,18,3485076286,2358,11,1772137962,2370,9,2155634493,2380,5,3111565995,2386,7,1696643977,2394,4,2536968949,2399,6,544535830,2406,13,748851444,2420,22,684727583,2443,7,3327810063,2451,8,3335095098,2460,4,3442766438,2465,5,2432869328,2471,9,1210253475,2481,12,762224095,2494,12,2777981550,2507,8,2092642114,2516,17,3999665016,2534,9,46903488,2544,10,2311531431,2555,10,2024505036,2566,4,2535253447,2571,5,2509167362,2577,9,2366981053,2587,3,1559219837,2591,6,2833134064,2598,6,2518018554,2605,8,503420192,2614,7,4132478529,2622,4,1067223058,2627,3,1484695221,2631,6,791754528,2638,7,2997109761,2646,10,2253555253,2657,14,1533351871,2672,6,1321166915,2679,3,4222544791,2683,17,3902210234,2701,6,3375710952,2708,6,4220271922,2715,11,3293214554,2727,10,1287211851,2738,9,2467505850,2748,10,487979691,2759,17,1300493605,2777,11,3256947023,2789,11,213352376,2801,8,4132484274,2810,7,1329531754,2818,7,3385249984,2826,16,302306385,2843,14,1055331460,2858,9,3726544751,2868,12,3198475858,2881,20,2855150773,2902,16,2724849125,2919,7,896674034,2927,7,888224649,2935,20,639917464,2956,18,2939117937,2975,18,79555408,2994,12,1717470958,3007,14,2221643374,3022,8,3510909690,3031,13,3735416651,3045,17,908834931,3063,23,3403614257,3087,18,2853096904,3106,9,3739345503,3116,7,423659722,3124,4,3042174909,3129,23,3649453396,3153,8,108508791,3162,14,2980019167,3177,12,356434622,3190,5,3780107318,3196,7,2284502330,3204,3,3564125220,3208,2,109352175,3211,2,113598336,3214,9,1990918618,3224,5,750956762,3230,7,3828983647,3238,6,2909871477,3245,3,1518188748,3249,6,137603819,3256,9,944900463,3266,6,2212311218,3273,8,1953324483,3282,0,0,3283,14,2243688185,3298,14,3113447470,3313,14,3337617455,3328,8,4132925115,3337,15,1333391087,3353,10,3464973563,3364,4,5337861,3369,3,1482649512,3373,13,863419624,3387,3,4239679241,3391,5,2349391986,3397,7,2244725219,3405,2,100572439,3408,2,100571398,3411,2,100590837,3414,14,4185130826,3429,11,3083134524,3441,10,4077459857,3452,19,3594038766,3472,21,2209526259,3494,24,3597320197,3519,18,930156484,3538,17,813950943,3556,26,4290904518,3583,31,4021023317,3615,10,4035978515,3626,17,2763724327,3644,13,2821245583,3658,19,2467803129,3678,6,790268339,3685,28,1699915671,3714,5,3944228216,3720,4,471344224,3725,3,1486442693,3729,5,1110891740,3735,3,1513641974,3739,3,1570986701,3743,3,4256347419,3747,5,1273644193,3753,4,941175263,3758,24,2794690239,3783,23,242053176,3807,4,2730800004,3812,5,3820442164,3818,7,3950107211,3826,4,2278826651,3831,14,53604847,3846,14,403688404,3861,30,1153133283,3892,23,1741604253,3916,19,400458307,3936,26,1234726259,3963,21,995903673,3985,7,1398931944,3993,17,1910231252,4011,17,1624552327,4029,17,865348658,4047,20,1861856813,4068,18,3076636676,4087,21,3402445661,4109,21,3206661780,4131,21,2321613479,4153,24,4190750126,4178,4,1717131175,4183,1,65487,4185,1,34353,4187,8,3628279366,4196,9,1225462013,4206,16,267736874,4223,8,522131334,4232,17,3262066452,4250,30,1968781712,4281,10,2219994423,4292,6,363462486,4299,22,1694164306,4322,9,2610475812,4332,4,2858926271,4337,16,1271593432,4354,23,1015738076,4378,4,3891058614,4383,29,2185678664,4413,107,3249598129,4521,39,2974035934,4561,57,678136031,4619,53,262479348,4673,55,2226158541,4729,40,4004884559,4770,38,1536708870,4809,21,300671817,4831,17,1671150051,4849,22,3189934537,4872,7,2471355310,4880,11,895795951,4892,14,1728043389,4907,7,207209267,4915,6,1873126728,4922,13,1015134768,4936,14,2273708753,4951,9,2105308943,4961,18,1648710319,4980,9,2295010907,4990,18,3521532176,5009,4,3054102323,5014,12,121476383,5027,20,3258336527,5048,10,2175756752,5059,8,379171502,5068,5,2984463783,5074,7,262235417,5082,17,2069967191,5100,6,554150397,5107,7,1923150118,5115,5,377550857,5121,4,2969054549,5126,97,2319722348,5224,1,104982,5226,7,688491971,5234,11,3583908372,5246,15,441775356,5262,26,133567466,5289,26,2196721772,5316,32,3427773228,5349,23,1663338886,5373,8,4255764759,5382,41,1555993370,5424,103,228293620,5528,64,2299679661,5593,39,2334409857,5633,25,2488675280,5659,25,1284153338,5685,66,762098981,5752,80,3243665441,5833,37,1574304876,5871,30,3248722704,5902,92,326460391,5995,106,2577165149,6102,8,479608509,6111,6,307260515,6118,38,3609956878,6157,11,4165137894,6169,40,3465245934,6210,6,424594660,6217,9,1152526429,6227,8,831659732,6236,9,1160544001,6246,52,4002954570,6299,41,2200121338,6341,37,2175102652,6379,35,2511876306,6415,4,4040556065,6420,12,2465678045,6433,17,2539567953,6451,15,872028560,6467,20,3880621810,6488,15,1794213477,6504,24,3801490789,6529,15,3720958492,6545,23,1883032774,6569,27,3143317988,6597,94,1902633228,6692,71,3639531949,6764,43,2707612836,6808,45,1888858638,6854,63,373991037,6918,38,2566192589,6957,15,2116898005,6973,22,71867819,6996,17,1554370149,7014,25,2349186696,7040,21,2767866983,7062,26,107545302,7089,93,4041600019,7183,52,2511680865,7236,9,3703308841,7246,9,2267706495,7256,22,85242660,7279,30,2992504513,7310,32,1888809710,7343,28,224569214,7372,22,1546019012,7395,27,2554933446,7423,30,3173369605,7454,28,3645208812,7483,29,1658124786,7513,27,3128953021,7541,27,671957066,7569,30,2332020440,7600,23,3258028495,7624,30,3122396128,7655,26,424154506,7682,28,1473994451,7711,46,2845103204,7758,29,2056256727,7788,27,3128825890,7816,27,2928871491,7844,30,2246960383,7875,12,2203085388,7888,26,144934911,7915,75,3011921308,7991,36,1052948893,8028,2,110457430,8031,31,4072135948,8063,8,2112672889,8072,4,1059174534,8077,36,3731351567,8114,54,1739744476,8169,55,3486055132,8225,38,3237316478,8264,4,2973449445,8269,7,3759477840,8277,20,3020443222,8298,51,681677306,8350,36,3989108483,8387,2,100515455,8390,2,100512320,8393,12,2212380668,8406,10,1229246461,8417,2,100514414,8420,2,100569400,8423,41,894118662,8465,48,4209146217,8514,26,1232416702,8541,6,928643800,8548,36,782060066,8585,53,2855776815,8639,7,1737291904,8647,33,329263810,8681,60,407325493,8742,35,1398456048,8778,44,622510765,8823,11,1970132078,8835,10,2854218314,8846,12,3605950904,8859,46,967975531,8906,6,3181578967,8913,11,4059047220,8925,1,38517,8927,16,306730663,8944,10,3272367429,8955,52,82583491,9008,13,583953825,9022,1,47822,9024,1,99937,9026,1,40535,9028,1,35330,9030,19,820627571,9050,43,1268017502,9094,52,3030709592,9147,46,3761819334,9194,46,2996231126,9241,82,179683935,9324,41,3638131723,9366,41,3473331933,9408,4,285259436,9413,14,3842559616,9428,4,2089954621,9433,9,3628476847,9443,30,3650504927,9474,23,2494211624,9498,23,2032186226,9522,20,756674971,9543,1,37476,9545,15,1501709568,9561,46,1894752824,9608,58,3965370932,9667,32,501787976,9700,47,2686218620,9748,42,2625692365,9791,18,3907313834,9810,40,2485457497,9851,42,3965576562,9894,43,3669463542,9938,13,1008305134,9952,9,2487426948,9962,11,1104438444,9974,7,1654270973,9982,4,627472850,9987,42,4167723518,10030,2,43385656,10033,5,2203018044,10039,5,247753208,10045,1,10410,10047,2,100589796,10050,12,3511480930,10063,9,3808346256,10073,31,1919300581,10105,109,14529873,10215,10,1342918903,10226,2,33662025,10229,6,1359218182,10236,2,37997839,10239,24,3118065760,10264,43,1554017021,10308,6,615793799,10315,22,2721975001,10338,13,786228756,10352,10,4244173634,10363,8,328101472,10372,18,125424989,10391,18,2089003746,10410,16,1591261352,10427,15,99134595,10443,18,1515900723,10462,8,3276084208,10471,11,1553450906,10483,9,4110629126,10493,9,404935193,10503,20,1891075142,10524,19,3618814475,10544,22,2811064740,10567,22,776570399,10590,20,3460793644,10611,34,1132154467,10646,17,2076295489,10664,34,2414940806,10699,25,2124715243,10725,18,2771666957,10744,25,1837316932,10770,36,3621320646,10807,8,2113224296,10816,22,3301495304,10839,7,57933841,10847,18,107215551,10866,16,392057940,10883,4,1424770276,10888,5,1723969364,10894,14,2639419141,10909,16,823979119,10926,15,3199046596,10942,13,504253861,10956,16,3122374010,10973,17,3387253245,10991,15,3161987955,11007,21,1737310267,11029,16,3385406796,11046,8,3959165970,11055,11,310902035,11067,14,2793490099,11082,8,3325152574,11091,19,3564720291,11111,16,1350159978,11128,12,563530489,11141,12,2101333557,11154,17,1149178257,11172,14,3070884837,11187,25,1435242682,11213,3,3484387590,11217,4,2414062265,11222,4,424111909,11227,20,2947377757,11248,17,1502902534,11266,18,2706926653,11285,19,1401612967,11305,29,4288887047,11335,11,4084661714,11347,8,2023127568,11356,17,4061229062,11374,22,4178830645,11397,19,3520733602,11417,14,1203763293,11432,11,1771426267,11444,7,2941985980,11452,6,3495776129,11459,5,3523850417,11465,18,1864688759,11484,13,366164765,11498,14,1149839469,11513,4,4186823275,11518,7,102970703,11526,10,2484263137,11537,10,3675471664,11548,12,221560524,11561,20,699128289,11582,6,597231068,11589,11,1740260062,11601,10,2368319815,11612,6,2922793891,11619,12,1758558674,11632,17,2291069085,11650,6,2482873441,11657,7,907545636,11665,9,1820049068,11675,1,105991,11677,14,18479684,11692,12,3269463565,11705,16,1911663991,11722,12,1582774172,11735,18,1438793270,11754,16,578201801,11771,16,4249833218,11788,10,56832309,11799,12,3174889912,11812,17,2070821984,11830,21,1091742522,11852,13,3464342172,11866,13,3784906285,11880,7,1765373970,11888,6,214117762,11895,13,3061456671,11909,12,3377181847,11922,8,2302639210,11931,9,2079895557,11941,34,4197887885,11976,14,1157200414,11991,19,2422886173,12011,18,2078397288,12030,15,663812517,12046,17,3329151951,};
 #define CREATE_THIS_UNIT sh_export_internal_unit
 struct UnitData {
   SHUnit unit;
-  SHSymbolID symbol_data[653];
+  SHSymbolID symbol_data[654];
   SHWritePropertyCacheEntry write_prop_cache_data[231];
-  SHReadPropertyCacheEntry read_prop_cache_data[1575];
+  SHReadPropertyCacheEntry read_prop_cache_data[1579];
   SHPrivateNameCacheEntry private_name_cache_data[0];
-  SHCompressedPointer object_literal_class_cache[283];
+  SHCompressedPointer object_literal_class_cache[285];
 };
 SHUnit *CREATE_THIS_UNIT(void) {
   struct UnitData *unit_data = calloc(sizeof(struct UnitData), 1);
-  *unit_data = (struct UnitData){.unit = {.index = &unit_index,.num_symbols =653, .num_write_prop_cache_entries = 231, .num_read_prop_cache_entries = 1575, .ascii_pool = s_ascii_pool, .u16_pool = s_u16_pool,.strings = s_strings, .symbols = unit_data->symbol_data,.write_prop_cache = unit_data->write_prop_cache_data,.read_prop_cache = unit_data->read_prop_cache_data, .private_name_cache = unit_data->private_name_cache_data, .obj_key_buffer = s_obj_key_buffer, .obj_key_buffer_size = 517, .literal_val_buffer = s_literal_val_buffer, .literal_val_buffer_size = 356, .obj_shape_table = s_obj_shape_table, .obj_shape_table_count = 283, .object_literal_class_cache = unit_data->object_literal_class_cache, .regexp_storage = s_regexp_storage, .regexp_table = s_regexp_table, .num_regexps = 6, .source_locations = s_source_locations, .source_locations_size = 1, .unit_main = _0_global, .unit_main_info = &s_function_info_table[0], .unit_name = "sh_compiled" }};
+  *unit_data = (struct UnitData){.unit = {.index = &unit_index,.num_symbols =654, .num_write_prop_cache_entries = 231, .num_read_prop_cache_entries = 1579, .ascii_pool = s_ascii_pool, .u16_pool = s_u16_pool,.strings = s_strings, .symbols = unit_data->symbol_data,.write_prop_cache = unit_data->write_prop_cache_data,.read_prop_cache = unit_data->read_prop_cache_data, .private_name_cache = unit_data->private_name_cache_data, .obj_key_buffer = s_obj_key_buffer, .obj_key_buffer_size = 517, .literal_val_buffer = s_literal_val_buffer, .literal_val_buffer_size = 356, .obj_shape_table = s_obj_shape_table, .obj_shape_table_count = 285, .object_literal_class_cache = unit_data->object_literal_class_cache, .regexp_storage = s_regexp_storage, .regexp_table = s_regexp_table, .num_regexps = 6, .source_locations = s_source_locations, .source_locations_size = 1, .unit_main = _0_global, .unit_main_info = &s_function_info_table[0], .unit_name = "sh_compiled" }};
   return (SHUnit *)unit_data;
 }
 

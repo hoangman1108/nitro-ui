@@ -23,10 +23,11 @@ public protocol HybridDevBundlesSpec_protocol: HybridDevBundlesSpec_base, Hybrid
 
   // Static Methods
   static func getServerURL() throws -> String
-  static func isSavedBundle() throws -> Bool
+  static func getBundleID() throws -> String?
+  static func isOfflineBundle() throws -> Bool
   static func hasAppBundle() throws -> Bool
-  static func showLauncher(onOpen: any Callback<(/* serverURL */ String, /* useSavedBundle */ Bool), Void>, onClose: (any Callback<(), Void>)?) throws -> Void
-  static func openAfterRestart(serverURL: String, useSavedBundle: Bool) throws -> Void
+  static func showLauncher(onOpen: any Callback<(/* serverURL */ String), Void>, onClose: (any Callback<(), Void>)?) throws -> Void
+  static func openAfterRestart(serverURL: String) throws -> Void
   static func hideLauncher() throws -> Void
 }
 

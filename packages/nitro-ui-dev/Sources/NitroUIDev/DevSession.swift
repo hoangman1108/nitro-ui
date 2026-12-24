@@ -2,17 +2,28 @@
 import Foundation
 import NitroUIRuntime
 
+/// The server a Debug runtime loaded from, and the bundle it runs.
+struct DevSessionState {
+  let serverURL: String
+  /// Missing when an older dev server sent no versions.
+  let bundleID: String?
+  /// Whether the stored bundle runs because the server didn't answer.
+  let isOffline: Bool
+  var isAppLoaded = false
+}
+
 /// Owns the Debug runtime and the selected server across reloads.
 @MainActor
 public final class DevSession {
   public static let shared = DevSession()
 
-  private var runtime = JSRuntime()
+  private var runtime: JSRuntime?
+  private var modules: [RuntimeModule] = []
   private var loadTask: Task<Void, Never>?
   private var loadGeneration = 0
   private var onAppLoaded: (() -> Void)?
-  var pendingServer: (url: String, useSavedBundle: Bool)?
-  var session: (serverURL: String, fromCache: Bool, appLoaded: Bool)?
+  var pendingServer: String?
+  var session: DevSessionState?
   var isReloading = false {
     didSet { if isReloading == false { ErrorSheet.shared.present() } }
   }
@@ -20,56 +31,53 @@ public final class DevSession {
   private init() {}
 
   public func handleMemoryPressure() {
-    runtime.handleMemoryPressure()
+    runtime?.handleMemoryPressure()
   }
 
-  public func showLauncher(onAppLoaded: @escaping () -> Void) {
+  public func showLauncher(modules: [RuntimeModule], onAppLoaded: @escaping () -> Void) {
+    self.modules = modules
     self.onAppLoaded = onAppLoaded
     loadTask?.cancel()
     loadGeneration += 1
-    DevLauncher.show { [weak self] url, useSavedBundle in
-      self?.load(from: url, useSavedBundle: useSavedBundle)
+    DevLauncher.show { [weak self] url in
+      self?.load(from: url)
     }
   }
 
-  private func load(from serverURL: String, useSavedBundle: Bool) {
+  private func load(from serverURL: String) {
     loadTask?.cancel()
     loadGeneration += 1
     let generation = loadGeneration
+    // The request starts now instead of once the main actor is free, so it overlaps the app's launch work.
+    let download = Task.detached(priority: .userInitiated) { try await DevBundleLoader.load(from: serverURL) }
     DevLauncher.hide()
     DevLauncher.showLoading()
     loadTask = Task { [weak self] in
-      guard let self else { return }
+      guard let self else {
+        download.cancel()
+        return
+      }
       do {
-        let load = try await DevBundleLoader.load(from: serverURL, useSavedBundle: useSavedBundle)
-        guard Task.isCancelled == false, generation == self.loadGeneration else {
-          DevBundleLoader.discard(load)
-          return
+        let load = try await withTaskCancellationHandler {
+          try await download.value
+        } onCancel: {
+          download.cancel()
         }
+        guard Task.isCancelled == false, generation == self.loadGeneration else { return }
         guard let base = URL(string: serverURL) else { throw URLError(.badURL) }
-        let next = JSRuntime()
-        let client: URL
-        let fromCache: Bool
-        switch load {
-        case .ready(let file, _, let saved):
-          client = file
-          fromCache = saved
-        case .buildError(let file, _, _):
-          client = file
-          fromCache = false
-        }
-        DevLauncher.prepareSession(serverURL: serverURL, fromCache: fromCache)
+        let next = JSRuntime(modules: modules)
+        DevLauncher.prepareSession(serverURL: serverURL, bundleID: load.bundleID, isOffline: load.isOffline)
         do {
-          _ = try next.runJavaScript(fromFileURL: client, sourceURL: base.appendingPathComponent("client.js"))
+          _ = try next.runJavaScript(fromFileURL: load.client, sourceURL: base.appendingPathComponent("client.js"))
         } catch {
-          DevBundleLoader.discard(load)
           ErrorSheet.shared.showLoadError(error.localizedDescription, title: "Dev Client Error")
-          showLauncher(onAppLoaded: onAppLoaded ?? {})
+          showLauncher(modules: modules, onAppLoaded: onAppLoaded ?? {})
           return
         }
-        guard Task.isCancelled == false, generation == loadGeneration else {
-          DevBundleLoader.discard(load)
-          return
+        guard Task.isCancelled == false, generation == loadGeneration else { return }
+        // A build error replaces the runtime without calling onAppLoaded.
+        if runtime != nil {
+          NitroUIAppDelegate.detachRoots()
         }
         runtime = next
         switch load {
@@ -79,28 +87,23 @@ public final class DevSession {
             DevLauncher.markAppLoaded()
             onAppLoaded?()
           } catch {
-            DevBundleLoader.discard(load)
             ErrorSheet.shared.show(error.localizedDescription, title: "Bundle Error")
             return
           }
           // A test run's server is the harness's own, so its bundle stays out of the saved list.
-          guard serverURL != Launcher.testServerURL else {
-            DevBundleLoader.discard(load)
-            return
-          }
+          guard serverURL != Launcher.testServerURL else { return }
           do {
             try await DevBundleLoader.save(load, from: serverURL)
           } catch {
             print("Could not cache Debug bundle:", error)
           }
         case .buildError(_, let title, let message):
-          DevBundleLoader.discard(load)
           DevLauncher.showBuildError(message, title: title)
         }
       } catch {
         guard Task.isCancelled == false, generation == self.loadGeneration else { return }
         ErrorSheet.shared.showLoadError(error.localizedDescription, title: "Dev Server Error")
-        showLauncher(onAppLoaded: onAppLoaded ?? {})
+        showLauncher(modules: modules, onAppLoaded: onAppLoaded ?? {})
       }
     }
   }

@@ -15,6 +15,8 @@
 #include <NitroUIRenderer/private/JHybridViewSpec.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
+#include <NitroUIRenderer/private/JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_.hpp>
+#include <NitroUIRenderer/private/JHybridGestureRecognizerSpec.hpp>
 #include <NitroUIRenderer/private/JCallback_void_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_.hpp>
 #include <memory>
 
@@ -35,6 +37,9 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridProperty("numberOfTapsRequired", &JHybridLongPressGestureRecognizerSpec::getNumberOfTapsRequired, &JHybridLongPressGestureRecognizerSpec::setNumberOfTapsRequired);
       clazz.registerHybridProperty("numberOfTouchesRequired", &JHybridLongPressGestureRecognizerSpec::getNumberOfTouchesRequired, &JHybridLongPressGestureRecognizerSpec::setNumberOfTouchesRequired);
       clazz.registerHybridProperty("gestureRecognizerShouldBegin", &JHybridLongPressGestureRecognizerSpec::getGestureRecognizerShouldBegin, &JHybridLongPressGestureRecognizerSpec::setGestureRecognizerShouldBegin);
+      clazz.registerHybridProperty("shouldRecognizeSimultaneouslyWith", &JHybridLongPressGestureRecognizerSpec::getShouldRecognizeSimultaneouslyWith, &JHybridLongPressGestureRecognizerSpec::setShouldRecognizeSimultaneouslyWith);
+      clazz.registerHybridProperty("shouldRequireFailureOf", &JHybridLongPressGestureRecognizerSpec::getShouldRequireFailureOf, &JHybridLongPressGestureRecognizerSpec::setShouldRequireFailureOf);
+      clazz.registerHybridProperty("shouldBeRequiredToFailBy", &JHybridLongPressGestureRecognizerSpec::getShouldBeRequiredToFailBy, &JHybridLongPressGestureRecognizerSpec::setShouldBeRequiredToFailBy);
       clazz.registerHybridProperty("onLongPress", &JHybridLongPressGestureRecognizerSpec::getOnLongPress, &JHybridLongPressGestureRecognizerSpec::setOnLongPress);
       clazz.registerHybridConstructor(&JHybridLongPressGestureRecognizerSpec::constructor);
     });
@@ -119,6 +124,33 @@ namespace margelo::nitro::renderer {
   void JHybridLongPressGestureRecognizerSpec::setGestureRecognizerShouldBegin(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>>& gestureRecognizerShouldBegin) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>> /* gestureRecognizerShouldBegin */)>("setGestureRecognizerShouldBegin");
     __method(_javaPart, CxxPart::getClass(), gestureRecognizerShouldBegin);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> JHybridLongPressGestureRecognizerSpec::getShouldRecognizeSimultaneouslyWith() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>()>("getShouldRecognizeSimultaneouslyWith");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridLongPressGestureRecognizerSpec::setShouldRecognizeSimultaneouslyWith(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>& shouldRecognizeSimultaneouslyWith) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> /* shouldRecognizeSimultaneouslyWith */)>("setShouldRecognizeSimultaneouslyWith");
+    __method(_javaPart, CxxPart::getClass(), shouldRecognizeSimultaneouslyWith);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> JHybridLongPressGestureRecognizerSpec::getShouldRequireFailureOf() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>()>("getShouldRequireFailureOf");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridLongPressGestureRecognizerSpec::setShouldRequireFailureOf(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>& shouldRequireFailureOf) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> /* shouldRequireFailureOf */)>("setShouldRequireFailureOf");
+    __method(_javaPart, CxxPart::getClass(), shouldRequireFailureOf);
+  }
+  jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> JHybridLongPressGestureRecognizerSpec::getShouldBeRequiredToFailBy() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>()>("getShouldBeRequiredToFailBy");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridLongPressGestureRecognizerSpec::setShouldBeRequiredToFailBy(const jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>>& shouldBeRequiredToFailBy) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_bool_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridGestureRecognizerSpec_::JavaPart>>> /* shouldBeRequiredToFailBy */)>("setShouldBeRequiredToFailBy");
+    __method(_javaPart, CxxPart::getClass(), shouldBeRequiredToFailBy);
   }
   jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_void_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>> JHybridLongPressGestureRecognizerSpec::getOnLongPress() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<JCallback<margelo::nitro::renderer::JCallback_void_std__shared_ptr_HybridLongPressGestureRecognizerSpec__std__shared_ptr_HybridViewSpec_::JavaPart>>>()>("getOnLongPress");

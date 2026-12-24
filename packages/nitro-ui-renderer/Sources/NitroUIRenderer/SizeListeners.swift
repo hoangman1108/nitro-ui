@@ -1,23 +1,39 @@
 internal import Foundation
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 
 // UIKit layout and JavaScript access this registry on the main thread.
 final class SizeListeners {
-  private var listeners: [UUID: (Size) -> Void] = [:]
+  private var listeners: [UUID: any Callback<Size, Void>] = [:]
+  private var previousSize: CGSize?
 
-  func add(_ listener: @escaping (Size) -> Void) -> ListenerSubscription {
+  init(initialSize: CGSize? = nil) {
+    previousSize = initialSize
+  }
+
+  func add(_ listener: any Callback<Size, Void>, onEmpty: (() -> Void)? = nil) -> ListenerSubscription {
     let id = UUID()
     listeners[id] = listener
     let remove: any Callback<(), Void> = .native { [weak self] in
-      self?.listeners.removeValue(forKey: id)
+      guard let self, listeners.removeValue(forKey: id) != nil else { return }
+      if listeners.isEmpty { onEmpty?() }
     }
     return ListenerSubscription(remove: remove)
   }
 
-  func emit(_ size: Size) {
-    let currentListeners = Array(listeners.values)
-    for listener in currentListeners {
-      listener(size)
+  func emitIfChanged(_ nativeSize: CGSize) {
+    guard previousSize != nativeSize else { return }
+    previousSize = nativeSize
+    let width = Double(nativeSize.width)
+    let height = Double(nativeSize.height)
+    let size = Size(width: width, height: height)
+    for listener in listeners.values {
+      do {
+        try listener.callSync(size)
+      } catch {
+        UncaughtErrorReporter.report(.uiCallback, error)
+      }
     }
   }
 }

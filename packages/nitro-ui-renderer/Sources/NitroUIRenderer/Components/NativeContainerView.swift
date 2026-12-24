@@ -38,10 +38,7 @@ final class NativeContainerView: UIView, ShadowContentHost {
       throw RuntimeError("Linear gradients require at least two colors.")
     }
     let nativeColors = try colors.map { value in
-      guard let rgba = UInt32(exactly: value) else {
-        throw RuntimeError("Gradient colors must be integers in 0xRRGGBBAA format.")
-      }
-      let color = UIColor(rgba: rgba)
+      let color = try UIColor(rgba: value)
       return color.cgColor
     }
 

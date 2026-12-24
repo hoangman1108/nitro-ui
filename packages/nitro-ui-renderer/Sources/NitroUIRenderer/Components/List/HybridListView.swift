@@ -1,4 +1,6 @@
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 final class HybridListView: HybridListViewSpec {
@@ -41,8 +43,11 @@ final class HybridListView: HybridListViewSpec {
       do {
         try self?.scheduleApply()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
+    }
+    view.collectionView.onHeldUpdateReleased = { [weak self] in
+      self?.applyHeldUpdate()
     }
   }
 
@@ -69,7 +74,7 @@ final class HybridListView: HybridListViewSpec {
         do {
           try self?.onRefresh?.callSync(())
         } catch {
-          UIErrorHandler.report(error)
+          UncaughtErrorReporter.report(.uiCallback, error)
         }
       }
       control.addAction(pull, for: .valueChanged)
@@ -77,12 +82,7 @@ final class HybridListView: HybridListViewSpec {
       list.refreshControl = control
     }
     control.bounds.origin.y = -offset
-    if let tint {
-      guard let rgba = UInt32(exactly: tint) else { throw RuntimeError("Invalid refresh indicator color.") }
-      control.tintColor = UIColor(rgba: rgba)
-    } else {
-      control.tintColor = nil
-    }
+    control.tintColor = try tint.map(UIColor.init(rgba:))
     if refreshing && control.isRefreshing == false {
       control.beginRefreshing()
     } else if refreshing == false && control.isRefreshing {
@@ -157,9 +157,28 @@ final class HybridListView: HybridListViewSpec {
     }
   }
 
+  private func applyHeldUpdate() {
+    do {
+      // Run it from a microtask like every other apply, so its row renders don't drain
+      // microtasks partway through.
+      try queueMicrotask.callSync(applyUpdates)
+    } catch {
+      isApplyScheduled = false
+      UncaughtErrorReporter.report(.uiCallback, error)
+    }
+  }
+
   private func applyPendingUpdates() {
-    isApplyScheduled = false
     let collectionView = view.collectionView
+    if collectionView.isUpdatingCells {
+      // A row that UIKit renders during layout can update the data source. Its snapshot reaches
+      // us when the row's JS call returns, while UIKit is still placing cells for the old one.
+      // If it has fewer rows, UIKit then asks for an index path that no longer exists. The list
+      // holds it until UIKit has placed its cells. The apply stays scheduled so later updates join it.
+      collectionView.holdUpdate()
+      return
+    }
+    isApplyScheduled = false
     let crossAxisChanged = collectionView.updateFrame(
       view.bounds, estimatedItemSize: estimatedItemSize, contentPadding: contentPadding
     )

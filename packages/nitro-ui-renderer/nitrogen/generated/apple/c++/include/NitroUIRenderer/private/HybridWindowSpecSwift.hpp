@@ -61,6 +61,7 @@ namespace margelo::nitro::renderer {
     void makeKeyAndVisible();
     void showSplashScreen(const swift::String& resourceName);
     void hideSplashScreen();
+    ::NitroUIRenderer::ListenerSubscription addOnClosedListener(const Callback<void()>& listener);
     // Constructor
     static ::NitroUIRenderer::HybridWindowSpec_cxx constructor(const ::NitroUIRenderer::HybridWindowSceneSpec_cxx& scene, const ::NitroUIRenderer::HybridViewControllerSpec_cxx& rootViewController);
 

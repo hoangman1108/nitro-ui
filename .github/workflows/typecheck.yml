@@ -29,6 +29,21 @@ jobs:
           bun-version: ${{ env.BUN_VERSION }}
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run typecheck
+      - run: bun test ./scripts/docsMarkdown.test.ts ./scripts/releaseGitHub.test.ts
+      - run: git submodule update --init --depth 1 packages/nitro-hermes/hermes
+      - name: Test the dev server and client
+        working-directory: packages/bundler
+        run: bun test tests/devServer.test.ts tests/client.test.ts
+      - name: Test the CLI
+        working-directory: packages/nitro-ui-cli
+        run: bun test
+      - name: Test the SwiftUI package
+        working-directory: packages/nitro-ui-swiftui
+        run: bun test
+      - name: Test the widgets package
+        working-directory: packages/nitro-ui-widgets
+        run: bun test
+      - run: packages/nitro-ui-runtime/tests/storage/run.sh
 
   benchmarks:
     name: Typecheck benchmarks (${{ matrix.platform }})
@@ -87,6 +102,24 @@ jobs:
       - run: bun install --frozen-lockfile --ignore-scripts
       - run: bun run test
         working-directory: packages/nitro-ui-renderer
+
+  ota-tests:
+    name: Test OTA packages
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: git submodule update --init --depth 1 packages/nitro-hermes/hermes
+      - run: bun scripts/hermesCompilers.ts
+      - run: bun test test/bsdiff.test.ts test/otaBundle.test.ts test/otaStaticFramework.test.ts test/staticFramework.test.ts
+        working-directory: packages/bundler
+      - run: bun test
+        working-directory: packages/nitro-ota
 
   # Compares framework JavaScript between the PR base and head as native code from
   # Static Hermes. Runs on main only to build the Hermes cache that PRs restore.

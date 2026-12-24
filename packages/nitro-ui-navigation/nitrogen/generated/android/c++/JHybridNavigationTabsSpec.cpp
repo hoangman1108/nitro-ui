@@ -8,6 +8,8 @@
 #include <NitroUINavigation/private/JHybridNavigationTabsSpec.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
+#include <NitroModules/JNIConverter+Optional.hpp>
+#include <NitroModules/JSIConverter+JOptional.hpp>
 #include <NitroUINavigation/private/JListenerSubscription.hpp>
 #include <NitroUIRenderer/private/JHybridViewControllerSpec.hpp>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
@@ -29,6 +31,10 @@ namespace margelo::nitro::navigation {
   const std::shared_ptr<const HybridClass>& JHybridNavigationTabsSpec::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerHybridProperty("selectedIndex", &JHybridNavigationTabsSpec::getSelectedIndex, &JHybridNavigationTabsSpec::setSelectedIndex);
+      clazz.registerHybridProperty("tabBarActiveTintColor", &JHybridNavigationTabsSpec::getTabBarActiveTintColor, &JHybridNavigationTabsSpec::setTabBarActiveTintColor);
+      clazz.registerHybridProperty("tabBarInactiveTintColor", &JHybridNavigationTabsSpec::getTabBarInactiveTintColor, &JHybridNavigationTabsSpec::setTabBarInactiveTintColor);
+      clazz.registerHybridProperty("tabBarBackgroundColor", &JHybridNavigationTabsSpec::getTabBarBackgroundColor, &JHybridNavigationTabsSpec::setTabBarBackgroundColor);
+      clazz.registerHybridProperty("tabBarActiveIndicatorColor", &JHybridNavigationTabsSpec::getTabBarActiveIndicatorColor, &JHybridNavigationTabsSpec::setTabBarActiveIndicatorColor);
       clazz.registerHybridMethod("attachTo", &JHybridNavigationTabsSpec::attachTo);
       clazz.registerHybridMethod("removeFromParent", &JHybridNavigationTabsSpec::removeFromParent);
       clazz.registerHybridMethod("addOnTabSelectedListener", &JHybridNavigationTabsSpec::addOnTabSelectedListener);
@@ -79,6 +85,42 @@ namespace margelo::nitro::navigation {
   void JHybridNavigationTabsSpec::setSelectedIndex(jdouble selectedIndex) {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jdouble /* selectedIndex */)>("setSelectedIndex");
     __method(_javaPart, CxxPart::getClass(), selectedIndex);
+  }
+  jni::local_ref<JOptional<jni::JDouble>> JHybridNavigationTabsSpec::getTabBarActiveTintColor() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<jni::JDouble>>()>("getTabBarActiveTintColor");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNavigationTabsSpec::setTabBarActiveTintColor(const jni::local_ref<JOptional<jni::JDouble>>& tabBarActiveTintColor) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<jni::JDouble>> /* tabBarActiveTintColor */)>("setTabBarActiveTintColor");
+    __method(_javaPart, CxxPart::getClass(), tabBarActiveTintColor);
+  }
+  jni::local_ref<JOptional<jni::JDouble>> JHybridNavigationTabsSpec::getTabBarInactiveTintColor() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<jni::JDouble>>()>("getTabBarInactiveTintColor");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNavigationTabsSpec::setTabBarInactiveTintColor(const jni::local_ref<JOptional<jni::JDouble>>& tabBarInactiveTintColor) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<jni::JDouble>> /* tabBarInactiveTintColor */)>("setTabBarInactiveTintColor");
+    __method(_javaPart, CxxPart::getClass(), tabBarInactiveTintColor);
+  }
+  jni::local_ref<JOptional<jni::JDouble>> JHybridNavigationTabsSpec::getTabBarBackgroundColor() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<jni::JDouble>>()>("getTabBarBackgroundColor");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNavigationTabsSpec::setTabBarBackgroundColor(const jni::local_ref<JOptional<jni::JDouble>>& tabBarBackgroundColor) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<jni::JDouble>> /* tabBarBackgroundColor */)>("setTabBarBackgroundColor");
+    __method(_javaPart, CxxPart::getClass(), tabBarBackgroundColor);
+  }
+  jni::local_ref<JOptional<jni::JDouble>> JHybridNavigationTabsSpec::getTabBarActiveIndicatorColor() {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JOptional<jni::JDouble>>()>("getTabBarActiveIndicatorColor");
+    auto __result = __method(_javaPart, CxxPart::getClass());
+    return __result;
+  }
+  void JHybridNavigationTabsSpec::setTabBarActiveIndicatorColor(const jni::local_ref<JOptional<jni::JDouble>>& tabBarActiveIndicatorColor) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void(jni::alias_ref<JOptional<jni::JDouble>> /* tabBarActiveIndicatorColor */)>("setTabBarActiveIndicatorColor");
+    __method(_javaPart, CxxPart::getClass(), tabBarActiveIndicatorColor);
   }
 
   // Methods

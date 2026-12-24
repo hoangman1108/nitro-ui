@@ -1,3 +1,5 @@
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 final class CustomImageView: UIImageView, ShadowContentHost {
@@ -17,6 +19,7 @@ final class CustomImageView: UIImageView, ShadowContentHost {
       return super.image
     }
     set {
+      contentIsStale = false
       guard source !== newValue else { return }
       source = newValue
       showImage()
@@ -84,20 +87,50 @@ final class CustomImageView: UIImageView, ShadowContentHost {
     fatalError("init(coder:) has not been implemented")
   }
 
+  // A screen that is covered or on another tab leaves the window with its
+  // hierarchy intact and can return in the next frame. Its bitmap stays, so the
+  // view does not draw empty while the image loads again.
+  private var isOnHiddenScreen: Bool {
+    var ancestor: UIView? = self
+    while let view = ancestor {
+      if view.next is UIViewController { return true }
+      ancestor = view.superview
+    }
+    return false
+  }
+  private var keptContentWhileHidden = false
+
+  /// Set once the view is disposed while on screen: its bitmap goes when it leaves the window.
+  var releasesContentWhenHidden = false
+
+  /// The bitmap no longer matches what the view should show, so the view asks again when it returns.
+  func invalidateKeptContent() {
+    contentIsStale = true
+  }
+  private var contentIsStale = false
+
   override func didMoveToWindow() {
     super.didMoveToWindow()
     updateShadowRasterizationScale()
     do {
       if window != nil {
+        let isCurrent = keptContentWhileHidden && !contentIsStale && image != nil
+          && bounds.size == attachedSize && traitCollection == attachedTraits
+        keptContentWhileHidden = false
+        contentIsStale = false
         attachedSize = bounds.size
         attachedTraits = traitCollection
-        try delegate?.willShow()
+        if !isCurrent { try delegate?.willShow() }
+      } else if isOnHiddenScreen && !releasesContentWhenHidden {
+        keptContentWhileHidden = true
       } else {
+        keptContentWhileHidden = false
         attachedTraits = nil
         try delegate?.willHide()
+        if releasesContentWhenHidden { image = nil }
       }
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 
@@ -108,7 +141,7 @@ final class CustomImageView: UIImageView, ShadowContentHost {
     do {
       try delegate?.layoutSizeDidChange()
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 
@@ -120,7 +153,7 @@ final class CustomImageView: UIImageView, ShadowContentHost {
     do {
       try delegate?.displayTraitsDidChange()
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 

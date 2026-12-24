@@ -12,6 +12,8 @@
 #include <fbjni/fbjni.h>
 #include <stdexcept>
 #include <NitroUIRenderer/private/JHybridFontsSpecJavaPart.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
 #include <NitroModules/ArrayBuffer.hpp>
@@ -71,6 +73,9 @@ namespace margelo::nitro::renderer {
 
   public:
     // Constructor and static members
+    static jboolean hasFont(const jni::local_ref<jni::JString>& name);
+    static void expectFont(const jni::local_ref<jni::JString>& name);
+    static void rejectFont(const jni::local_ref<jni::JString>& name, const jni::local_ref<jni::JString>& reason);
     static void registerFont(const jni::local_ref<jni::JString>& name, const jni::local_ref<JArrayBuffer::JavaPart>& data);
 
   protected:

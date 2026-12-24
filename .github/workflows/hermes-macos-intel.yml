@@ -6,6 +6,8 @@ on:
     paths: &compiler-inputs
       - packages/nitro-hermes/hermes
       - packages/nitro-hermes/scripts/build-shermes.ts
+      - packages/nitro-hermes/scripts/hermes-2411.*
+      - packages/nitro-hermes/Tests/delta-bytecode.sh
       - packages/nitro-hermes/compilers/*/package.json
       - scripts/hermesCompilers.ts
       - .github/workflows/hermes-macos-intel.yml
@@ -60,6 +62,7 @@ jobs:
           "$output/package/bin/hermesc" -emit-binary -out "$output/test.hbc" "$output/test.js"
           "$output/package/bin/shermes" -emit-c -o "$output/test.c" "$output/test.js"
           test -s "$output/test.hbc" && test -s "$output/test.c"
+          bash packages/nitro-hermes/Tests/delta-bytecode.sh "$output/package/bin/hermesc" "$output"
           for compiler in hermesc shermes; do
             test "$(lipo -archs "$output/package/bin/$compiler")" = x86_64
             vtool -show-build "$output/package/bin/$compiler" | grep -q 'minos 13.0'

@@ -1,6 +1,22 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { AnimationCurve, GestureRecognizerState, PanGestureRecognizer, ScrollView, ScrollViewContent, TapGestureRecognizer, View, type ViewRef } from 'nitro-ui-renderer'
+import {
+  AnimationCurve,
+  GestureRecognizerState,
+  LongPressGestureRecognizer,
+  PanGestureRecognizer,
+  ScrollView,
+  ScrollViewContent,
+  TapGestureRecognizer,
+  View,
+  type GestureRelation,
+  type ScrollViewRef,
+  type ViewRef,
+} from 'nitro-ui-renderer'
 import { Text } from './Text'
+
+function waitForTap(target: TapGestureRecognizer): GestureRelation<TapGestureRecognizer> {
+  return (_, other) => other === target
+}
 
 type Mode = 'timing' | 'spring'
 type Property = 'opacity' | 'scale' | 'translation' | 'rotation' | 'background' | 'cornerRadius' | 'borderColor'
@@ -17,6 +33,7 @@ const properties: readonly { property: Property; label: string }[] = [
   { property: 'cornerRadius', label: 'Corner radius' },
   { property: 'borderColor', label: 'Border color' },
 ]
+const all = properties.map(({ property }) => property)
 const unchanged: Changed = {
   opacity: false,
   scale: false,
@@ -75,6 +92,8 @@ function Button({ label, selected = false, onTap }: { label: string; selected?: 
 /** Animates each property the native view supports, one button per property. */
 export function AnimationsScreen() {
   const box = useRef<ViewRef>(null)
+  const scrollView = useRef<ScrollViewRef>(null)
+  const [dragged, setDragged] = useState('Drag the strip up or down. It follows the drag while the page scrolls.')
   const changed = useRef<Changed>({ ...unchanged })
   const [mode, setMode] = useState<Mode>('timing')
   const [measured, setMeasured] = useState('Tap Measure to read the box frame in the window.')
@@ -95,21 +114,54 @@ export function AnimationsScreen() {
     animator.startAnimation()
   }, [mode])
 
-  const swipe = useMemo(() => {
-    const pan = new PanGestureRecognizer()
-    pan.gestureRecognizerShouldBegin = (recognizer, view) => {
+  const boxGestures = useMemo(() => {
+    const swipe = new PanGestureRecognizer()
+    swipe.gestureRecognizerShouldBegin = (recognizer, view) => {
       const { x, y } = recognizer.translation(view)
       return Math.abs(x) > Math.abs(y)
     }
-    pan.onPan = (recognizer, view) => {
+    swipe.onPan = (recognizer, view) => {
       if (recognizer.state !== GestureRecognizerState.Ended) return
       const { x } = recognizer.translation(view)
       animate(['translation'], () => x > 0)
     }
-    return [pan]
+    const reset = new TapGestureRecognizer()
+    reset.numberOfTapsRequired = 2
+    reset.onTap = () => animate(all, () => false)
+    // Without this, the first tap of a double tap would also scale the box.
+    const scale = new TapGestureRecognizer()
+    scale.shouldRequireFailureOf = waitForTap(reset)
+    scale.onTap = () => animate(['scale'], (property) => !changed.current[property])
+    return [swipe, scale, reset]
   }, [animate])
 
-  const all = properties.map(({ property }) => property)
+  const strip = useMemo(() => {
+    const pan = new PanGestureRecognizer()
+    // Gestures are exclusive by default, so the page would not scroll during the drag without this.
+    pan.shouldRecognizeSimultaneouslyWith = (_, other) => other === scrollView.current?.panGestureRecognizer
+    pan.onPan = (recognizer, view) => {
+      const y = Math.round(recognizer.translation(view).y)
+      setDragged(recognizer.state === GestureRecognizerState.Changed ? `Dragging ${y} pt` : `Last drag: ${y} pt`)
+    }
+    return [pan]
+  }, [])
+
+  const [touch, setTouch] = useState('Hold the stage, then drag to see the touch position in the stage and the box.')
+  const hold = useMemo(() => {
+    const press = new LongPressGestureRecognizer()
+    press.onLongPress = (recognizer, view) => {
+      const boxView = box.current
+      if (boxView === null) return
+      const stage = recognizer.location(view)
+      const inBox = recognizer.location(boxView)
+      const stageX = Math.round(stage.x)
+      const stageY = Math.round(stage.y)
+      const boxX = Math.round(inBox.x)
+      const boxY = Math.round(inBox.y)
+      setTouch(`Stage (${stageX}, ${stageY}) · Box (${boxX}, ${boxY})`)
+    }
+    return [press]
+  }, [])
 
   const measure = useCallback(() => {
     const view = box.current
@@ -120,17 +172,18 @@ export function AnimationsScreen() {
   }, [])
 
   return (
-    <ScrollView layout={{ flex: 1 }}>
+    <ScrollView ref={scrollView} layout={{ flex: 1 }}>
       <ScrollViewContent layout={{ padding: 20, gap: 16 }}>
-        <View layout={{ height: 260, alignItems: 'center', justifyContent: 'center' }}>
+        <View layout={{ height: 260, alignItems: 'center', justifyContent: 'center' }} gestureRecognizers={hold}>
           <View
             ref={box}
-            gestureRecognizers={swipe}
+            gestureRecognizers={boxGestures}
             layout={{ width: 100, height: 100, borderWidth: 4 }}
             style={{ background: orange, borderColor: 0xffffffff }}
           />
         </View>
-        <Text>Swipe the box left or right to translate it.</Text>
+        <Text>Swipe the box left or right to translate it. Tap it to scale it, or double-tap it to reset it.</Text>
+        <Text fontSize={13} color="gray">{touch}</Text>
         <View layout={{ flexDirection: 'row', gap: 8 }}>
           <Button label="Timing" selected={mode === 'timing'} onTap={() => setMode('timing')} />
           <Button label="Spring" selected={mode === 'spring'} onTap={() => setMode('spring')} />
@@ -149,6 +202,14 @@ export function AnimationsScreen() {
           <Button label="Measure" onTap={measure} />
         </View>
         <Text fontSize={13} color="gray">{measured}</Text>
+        <View
+          gestureRecognizers={strip}
+          layout={{ height: 64, justifyContent: 'center', paddingHorizontal: 12 }}
+          style={{ background: 'rgba(0, 122, 255, 0.16)', cornerRadius: 8 }}
+        >
+          <Text>{dragged}</Text>
+        </View>
+        <View layout={{ height: 400 }} />
       </ScrollViewContent>
     </ScrollView>
   )

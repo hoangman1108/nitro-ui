@@ -1,10 +1,13 @@
 package com.margelo.nitroui.example
 
+import android.app.Instrumentation
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Debug
 import android.os.Handler
@@ -23,8 +26,10 @@ import android.view.inspector.WindowInspector
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ScrollView
+import android.widget.TextView
 import com.callstack.performanceanalytics.CallstackPerformanceAnalytics
 import com.callstack.performanceanalytics.ThreadBenchmark
+import com.margelo.nitroui.runtime.NitroActivity
 import java.util.UUID
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.EmptyCoroutineContext
@@ -35,7 +40,7 @@ import kotlin.math.abs
 import kotlin.math.min
 import org.json.JSONObject
 
-/** Drives a mounted Nitro view on the Android main looper: one native edit or move per vsync, or one tap per round of photos. */
+/** Drives a mounted Nitro view on the Android main looper: one native edit, move or link per vsync, or one tap per round of photos. */
 class BenchmarkInteraction : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     val pending = goAsync()
@@ -68,8 +73,11 @@ private suspend fun measure(context: Context, action: String): JSONObject {
   val gesture = when (action) {
     "text-input" -> textEdits(root, deadline, selfSizing = false)
     "self-sizing-input" -> textEdits(root, deadline, selfSizing = true)
-    "scroll" -> scrollDrag(root)
+    // A pan that recognizes simultaneously with scrolling takes the same drag as a plain scroll.
+    "scroll", "pan-with-scroll" -> scrollDrag(root)
+    "pan-in-scroll" -> panDrag(root)
     "images", "hardware-images" -> photoRounds(root, deadline)
+    "links" -> linkDeliveries(root)
     else -> error("Unknown interaction")
   }
   val window: ThreadBenchmark.Result
@@ -212,6 +220,32 @@ private fun scrollDrag(root: View): Gesture {
   })
 }
 
+/** Drags sideways across a pan in the scroll view's content. Every move goes to the pan, and the scroll view stays. */
+private fun panDrag(root: View): Gesture {
+  val scroll = root.descendants().filterIsInstance<ScrollView>().single()
+  check(scroll.height > 0 && scroll.canScrollVertically(1)) { "The mounted ScrollView has no scrollable content" }
+  val location = IntArray(2)
+  scroll.getLocationInWindow(location)
+  val y = location[1] + scroll.height * 0.5f
+  val initialY = scroll.scrollY
+  var downAt = 0L
+  val moves = 48
+  return Gesture(moves + 2, { frame ->
+    val action = when (frame) {
+      0 -> MotionEvent.ACTION_DOWN
+      moves + 1 -> MotionEvent.ACTION_UP
+      else -> MotionEvent.ACTION_MOVE
+    }
+    val now = SystemClock.uptimeMillis()
+    if (frame == 0) downAt = now
+    val fraction = minOf(frame, moves).toFloat() / moves
+    val x = location[0] + scroll.width * (0.8f - 0.6f * fraction)
+    touch(root, downAt, now, action, x, y, "The app did not handle the pan gesture")
+  }, {
+    check(scroll.scrollY == initialY) { "The pan gesture scrolled the native viewport" }
+  })
+}
+
 // Keep both in step with scenarios/images.tsx.
 private const val PHOTO_ROUNDS = 6
 private const val PHOTOS_PER_ROUND = 6
@@ -266,6 +300,25 @@ private fun photoRounds(root: View, deadline: Long): Gesture {
       put("nativeHeapBytes", memory.getMemoryStat("summary.native-heap").toLong() * 1024)
       put("graphicsBytes", memory.getMemoryStat("summary.graphics").toLong() * 1024)
     }
+  })
+}
+
+// Keep in step with scenarios/links.tsx.
+private const val LINKS = 24
+
+/** Delivers one link per frame through the Activity that owns the scene. */
+private fun linkDeliveries(root: View): Gesture {
+  var context = root.findViewById<View>(android.R.id.content).context
+  while (context !is NitroActivity) context = (context as ContextWrapper).baseContext
+  val activity = context
+  val instrumentation = Instrumentation()
+  val last = "nitroui-example://items/$LINKS"
+  return Gesture(LINKS, { index ->
+    val url = Uri.parse("nitroui-example://items/${index + 1}")
+    val intent = Intent(Intent.ACTION_VIEW, url)
+    instrumentation.callActivityOnNewIntent(activity, intent)
+  }, {
+    check(root.descendants().filterIsInstance<TextView>().any { it.text.toString() == last }) { "The screen does not show the last link" }
   })
 }
 

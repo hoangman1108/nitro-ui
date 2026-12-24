@@ -38,10 +38,10 @@ class HybridApplication : HybridApplicationSpec() {
       reloads.post(reload)
     }
 
-    fun createWindow(): HybridWindow {
+    fun createWindow(initialURLs: Array<String>): HybridWindow {
       val callback =
         checkNotNull(root) { "Call Application.registerRoot before creating the Android window." }
-      val scene = HybridWindowScene()
+      val scene = HybridWindowScene(initialURLs)
       val window = callback.callSync(scene)
       check(window is HybridWindow) { "Expected an Android window." }
       return window

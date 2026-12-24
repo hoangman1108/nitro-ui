@@ -1,14 +1,15 @@
 #if DEBUG
+import NitroUIRuntime
 import UIKit
 
 final class LauncherViewController: UITableViewController {
-  private let bundles: [SavedBundles.Entry]
-  private let onOpen: (String, String?, Bool) -> Void
+  private let bundles: [StoredBundle]
+  private let onOpen: (String, String?) -> Void
   private let browser = DevServerBrowser()
   private var servers: [DevServerBrowser.Server] = []
   private var reconnect: (name: String, url: String)?
 
-  init(bundles: [SavedBundles.Entry], reconnect: (name: String, url: String)?, onClose: (() -> Void)?, onOpen: @escaping (String, String?, Bool) -> Void) {
+  init(bundles: [StoredBundle], reconnect: (name: String, url: String)?, onClose: (() -> Void)?, onOpen: @escaping (String, String?) -> Void) {
     self.bundles = bundles
     self.reconnect = reconnect
     self.onOpen = onOpen
@@ -31,7 +32,7 @@ final class LauncherViewController: UITableViewController {
       if let reconnect = self.reconnect,
          let server = servers.first(where: { $0.name == reconnect.name && $0.url != reconnect.url }) {
         self.reconnect = nil
-        self.onOpen(server.url, server.name, false)
+        self.onOpen(server.url, server.name)
       }
     }
     browser.start()
@@ -65,9 +66,10 @@ final class LauncherViewController: UITableViewController {
       content.secondaryText = server.url
     } else {
       let saved = bundles[indexPath.row]
-      let age = RelativeDateTimeFormatter().localizedString(for: saved.savedAt, relativeTo: Date())
-      let size = ByteCountFormatter.string(fromByteCount: Int64(saved.size), countStyle: .file)
-      content.text = saved.serverURL
+      let age = RelativeDateTimeFormatter().localizedString(for: saved.createdAt, relativeTo: Date())
+      let bytes = (try? saved.file("app.js").resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+      let size = ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)
+      content.text = saved.source
       content.secondaryText = "Saved \(age) · \(size)"
     }
     content.secondaryTextProperties.color = .secondaryLabel
@@ -80,10 +82,10 @@ final class LauncherViewController: UITableViewController {
   override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
     if indexPath.section == 0 {
       let server = servers[indexPath.row]
-      onOpen(server.url, server.name, false)
+      onOpen(server.url, server.name)
     } else {
-      let url = bundles[indexPath.row].serverURL
-      onOpen(url, servers.first(where: { $0.url == url })?.name, true)
+      let url = bundles[indexPath.row].source
+      onOpen(url, servers.first(where: { $0.url == url })?.name)
     }
   }
 }

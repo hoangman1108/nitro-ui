@@ -22,14 +22,6 @@ func transferShadowContentStyle(from source: UIView, to destination: UIView) {
   source.clipsToBounds = false
 }
 
-func resolvedShadowColor(_ value: Double) throws -> CGColor {
-  guard let rgba = UInt32(exactly: value) else {
-    throw RuntimeError("Shadow colors must be unsigned 0xRRGGBBAA integers.")
-  }
-  let color = UIColor(rgba: rgba)
-  return color.cgColor
-}
-
 struct BoxShadowGeometry: Equatable {
   let bounds: CGRect
   let borderWidth: CGFloat
@@ -59,9 +51,9 @@ final class NativeBoxShadow {
           options.blurRadius.isFinite, options.blurRadius >= 0 else {
       throw RuntimeError("Box shadows require finite lengths and a nonnegative blur radius.")
     }
-    let color = try resolvedShadowColor(options.color)
+    let color = try UIColor(rgba: options.color)
     self.options = options
-    layer.shadowColor = color
+    layer.shadowColor = color.cgColor
     layer.shadowOffset = .zero
     layer.shadowOpacity = 1
     layer.shadowRadius = options.blurRadius / 2

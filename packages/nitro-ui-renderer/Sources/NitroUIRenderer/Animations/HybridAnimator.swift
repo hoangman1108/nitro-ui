@@ -17,6 +17,14 @@ class HybridAnimator : HybridAnimatorSpec {
   }
   
   func startAnimation(afterDelay: Double?) throws {
+    // Native layout disables implicit frame animations. A size listener or its
+    // React layout effect can still start an explicit animation during that pass.
+    let enableForStart = LayoutRequests.shared.suppressesAnimations && !UIView.areAnimationsEnabled
+    if enableForStart { UIView.setAnimationsEnabled(true) }
+    defer {
+      if enableForStart { UIView.setAnimationsEnabled(false) }
+    }
+
     guard let delay = afterDelay else {
       animator.startAnimation()
       return

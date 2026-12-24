@@ -25,6 +25,7 @@ namespace margelo::nitro::links::swift_bridge {
   }
   std__shared_ptr_margelo__nitro__links__HybridLinkingSpec_ create_std__shared_ptr_margelo__nitro__links__HybridLinkingSpec_(void* NON_NULL pointer);
   void* NON_NULL get_std__shared_ptr_margelo__nitro__links__HybridLinkingSpec_(const std::shared_ptr<HybridObject>& value);
+  using Promise_bool = Promise<bool>;
   using Promise_void = Promise<void>;
   // Distinct specializations prevent duplicate Swift metadata across module headers.
   struct ResultTag {};

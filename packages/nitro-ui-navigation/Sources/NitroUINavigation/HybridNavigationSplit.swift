@@ -1,5 +1,7 @@
 internal import Foundation
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import NitroUIRenderer
 internal import UIKit
 
@@ -320,7 +322,7 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
       do {
         try listener.callSync(collapsed)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
@@ -397,7 +399,7 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
       do {
         try listener.callSync(removedCountValue)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
@@ -452,7 +454,7 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
       do {
         try listener.callSync()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }
@@ -485,7 +487,7 @@ final class HybridNavigationSplit: HybridNavigationSplitSpec {
       do {
         try listener.callSync(mode)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }

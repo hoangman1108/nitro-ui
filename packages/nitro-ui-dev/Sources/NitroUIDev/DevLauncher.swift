@@ -16,7 +16,7 @@ public enum DevLauncher {
     }
   }
 
-  public static func show(onOpen: @escaping (String, Bool) -> Void) {
+  public static func show(onOpen: @escaping (String) -> Void) {
     Launcher.shared.show(onOpen: onOpen, onClose: nil)
   }
 
@@ -36,8 +36,8 @@ public enum DevLauncher {
     ErrorSheet.shared.showBuildError(message, title: title)
   }
 
-  public static func prepareSession(serverURL: String, fromCache: Bool) {
-    DevSession.shared.session = (serverURL: serverURL, fromCache: fromCache, appLoaded: false)
+  public static func prepareSession(serverURL: String, bundleID: String?, isOffline: Bool) {
+    DevSession.shared.session = DevSessionState(serverURL: serverURL, bundleID: bundleID, isOffline: isOffline)
   }
 
   public static func markAppLoaded() {

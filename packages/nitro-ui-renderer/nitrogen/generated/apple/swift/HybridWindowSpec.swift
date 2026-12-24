@@ -19,6 +19,7 @@ public protocol HybridWindowSpec_protocol: HybridWindowSpec_base, HybridObject, 
   func makeKeyAndVisible() throws -> Void
   func showSplashScreen(resourceName: String) throws -> Void
   func hideSplashScreen() throws -> Void
+  func addOnClosedListener(listener: any Callback<(), Void>) throws -> ListenerSubscription
 
   // Static Properties
 

@@ -59,10 +59,11 @@ namespace margelo::nitro::dev {
     // Methods
     // Static methods
     static swift::String getServerURL();
-    static bool isSavedBundle();
+    static swift::Optional<swift::String> getBundleID();
+    static bool isOfflineBundle();
     static bool hasAppBundle();
-    static void showLauncher(const Callback<void(const swift::String&, bool)>& onOpen, const swift::Optional<Callback<void()>>& onClose);
-    static void openAfterRestart(const swift::String& serverURL, bool useSavedBundle);
+    static void showLauncher(const Callback<void(const swift::String&)>& onOpen, const swift::Optional<Callback<void()>>& onClose);
+    static void openAfterRestart(const swift::String& serverURL);
     static void hideLauncher();
 
   protected:

@@ -36,11 +36,22 @@ namespace margelo::nitro::renderer {
 
   // Methods
 
+  ::NitroUIRenderer::Point HybridGestureRecognizerSpecSwift::location(const ::NitroUIRenderer::HybridViewSpec_cxx& inView) {
+    auto __result = receiveSwiftResult<::NitroUIRenderer::Point>([&](const void* __onResult) {
+      return _swiftPart.location(inView, __onResult);
+    });
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+    return std::move(__result.value());
+  }
+
   const std::shared_ptr<const HybridClass>& HybridGestureRecognizerSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerHybridProperty("numberOfTouches", &HybridGestureRecognizerSpecSwift::getNumberOfTouches);
       clazz.registerHybridProperty("isEnabled", &HybridGestureRecognizerSpecSwift::getIsEnabled, &HybridGestureRecognizerSpecSwift::setIsEnabled);
       clazz.registerHybridProperty("state", &HybridGestureRecognizerSpecSwift::getState);
+      clazz.registerHybridMethod("location", &HybridGestureRecognizerSpecSwift::location);
     });
     return hybridClass;
   }

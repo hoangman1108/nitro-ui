@@ -144,9 +144,21 @@ public final class HybridDevBundlesSpec_cxx {
     }
   }
 
-  public class func isSavedBundle() -> bridge.Result_bool {
+  public class func getBundleID(__onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try HybridDevBundles.isSavedBundle()
+      let value = try HybridDevBundles.getBundleID()
+      withUnsafePointer(to: value) { pointer in
+        margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
+      }
+      return bridge.Result_void.withValue()
+    } catch {
+      return bridge.Result_void.withError(error.toCpp())
+    }
+  }
+
+  public class func isOfflineBundle() -> bridge.Result_bool {
+    do {
+      let value = try HybridDevBundles.isOfflineBundle()
       return bridge.Result_bool.withValue(value)
     } catch {
       return bridge.Result_bool.withError(error.toCpp())
@@ -164,16 +176,16 @@ public final class HybridDevBundlesSpec_cxx {
 
   public class func showLauncher(onOpen: UnsafeRawPointer, onClose: (margelo.nitro.dev.swift_bridge.Callback_void)?) -> bridge.Result_void {
     do {
-      try HybridDevBundles.showLauncher(onOpen: onOpen.load(as: margelo.nitro.dev.swift_bridge.Callback_void_swift__String_bool.self), onClose: onClose.map { $0 })
+      try HybridDevBundles.showLauncher(onOpen: onOpen.load(as: margelo.nitro.dev.swift_bridge.Callback_void_swift__String.self), onClose: onClose.map { $0 })
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())
     }
   }
 
-  public class func openAfterRestart(serverURL: String, useSavedBundle: Bool) -> bridge.Result_void {
+  public class func openAfterRestart(serverURL: String) -> bridge.Result_void {
     do {
-      try HybridDevBundles.openAfterRestart(serverURL: serverURL, useSavedBundle: useSavedBundle)
+      try HybridDevBundles.openAfterRestart(serverURL: serverURL)
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())

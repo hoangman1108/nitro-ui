@@ -2,8 +2,7 @@ package com.margelo.nitro.renderer
 
 import android.os.Looper
 import com.margelo.nitro.core.Callback
-import com.margelo.nitro.core.ErrorSource
-import com.margelo.nitro.core.GlobalErrorHandler
+import com.margelo.nitro.core.UncaughtErrorReporter
 import com.margelo.nitro.core.Promise
 import com.margelo.nitro.core.RuntimeResources
 import com.margelo.nitro.core.callSync
@@ -154,7 +153,7 @@ private constructor(
         RuntimeResources.whenActive {
           val view = target.get()
           if (view != null && requests[view] === token)
-            GlobalErrorHandler.reportError(ErrorSource.UI_CALLBACK, error)
+            UncaughtErrorReporter.reportAssetFailure(error)
         }
       }
     }

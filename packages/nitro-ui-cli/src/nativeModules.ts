@@ -10,7 +10,12 @@ import { run } from './run'
 
 const identifier = z.string().regex(/^[A-Za-z][A-Za-z0-9_]*$/)
 const versionSchema = z.object({ version: z.string() })
-const packageNameSchema = z.object({ name: z.string() })
+const moduleManifestSchema = z.object({
+  name: z.string(),
+  nitroUI: z.object({
+    ios: z.object({ appInitializer: identifier.optional() }).optional(),
+  }).optional(),
+})
 const dependencySchema = z.record(z.string(), z.string())
 const appDependenciesSchema = z.object({
   dependencies: dependencySchema.optional(),
@@ -29,6 +34,7 @@ export interface NativeModule {
   wrapper: string
   namespace: string
   androidLibrary: string
+  iosInitializer?: string
 }
 
 async function findDependencyManifest(name: string, searchPaths: string[]): Promise<string | undefined> {
@@ -40,12 +46,12 @@ async function findDependencyManifest(name: string, searchPaths: string[]): Prom
   return undefined
 }
 
-async function findModuleDirectories(root: string, patterns: string[]) {
+// Bare modules can depend on other bare modules. Resolve each dependency from its owner.
+async function findNativeDependencies(root: string, directories: Set<string>) {
   const manifestPath = join(root, 'package.json')
   const manifestContents = await readPackageManifest(manifestPath)
   const { dependencies, optionalDependencies } = appDependenciesSchema.parse(manifestContents)
   const require = createRequire(manifestPath)
-  const directories = new Map<string, 'dependency' | 'configured'>()
   const dependencyNames = Object.keys({ ...dependencies, ...optionalDependencies })
   for (const name of dependencyNames) {
     const searchPaths = require.resolve.paths(`${name}/package.json`) ?? []
@@ -59,18 +65,30 @@ async function findModuleDirectories(root: string, patterns: string[]) {
     const file = Bun.file(path)
     if (await file.exists() === false) continue
     const packageContents = await readPackageManifest(packagePath)
-    const installed = packageNameSchema.parse(packageContents)
+    const installed = moduleManifestSchema.parse(packageContents)
     if (nativePackages.some((item) => item.name === installed.name)) continue
     const canonicalDirectory = await realpath(directory)
-    directories.set(canonicalDirectory, 'dependency')
+    if (directories.has(canonicalDirectory)) continue
+    const config: unknown = await file.json()
+    const bare = bareModuleSchema.safeParse(config)
+    if (bare.success === false) continue
+    directories.add(canonicalDirectory)
+    await findNativeDependencies(canonicalDirectory, directories)
   }
+}
+
+async function findModuleDirectories(root: string, patterns: string[]) {
+  const directories = new Set<string>()
+  await findNativeDependencies(root, directories)
   for (const pattern of patterns) {
     const configPattern = join(pattern, 'nitro.json')
     const glob = new Bun.Glob(configPattern)
     for await (const path of glob.scan({ cwd: root, absolute: true })) {
       const directory = dirname(path)
       const canonicalDirectory = await realpath(directory)
-      directories.set(canonicalDirectory, 'configured')
+      if (directories.has(canonicalDirectory)) continue
+      directories.add(canonicalDirectory)
+      await findNativeDependencies(canonicalDirectory, directories)
     }
   }
   return directories
@@ -78,8 +96,7 @@ async function findModuleDirectories(root: string, patterns: string[]) {
 
 export async function discoverModules(root: string, patterns: string[]): Promise<NativeModule[]> {
   const directories = await findModuleDirectories(root, patterns)
-  const moduleDirectories = directories.keys()
-  const sortedDirectories = Array.from(moduleDirectories)
+  const sortedDirectories = Array.from(directories)
   sortedDirectories.sort()
   const names = new Set<string>()
   const namespaces = new Set<string>()
@@ -89,10 +106,10 @@ export async function discoverModules(root: string, patterns: string[]): Promise
     const path = join(directory, 'nitro.json')
     const file = Bun.file(path)
     const contents: unknown = await file.json()
-    if (directories.get(directory) === 'dependency') {
-      const bare = bareModuleSchema.safeParse(contents)
-      if (bare.success === false) continue
-    }
+    const manifestPath = join(directory, 'package.json')
+    const manifest = await readPackageManifest(manifestPath)
+    const parsed = moduleManifestSchema.parse(manifest)
+    const iosInitializer = parsed.nitroUI?.ios?.appInitializer
     const config = moduleSchema.parse(contents)
     const name = config.apple.moduleName
     const namespace = config.cxxNamespace.join('::')
@@ -105,7 +122,7 @@ export async function discoverModules(root: string, patterns: string[]): Promise
     const androidLibrary = config.android.cxxLibName
     if (androidLibrary.startsWith('NitroUI') || androidLibrary === 'NitroModules' || androidLibraries.has(androidLibrary)) throw new Error(`Reserved or duplicate Android library name: ${androidLibrary}`)
     androidLibraries.add(androidLibrary)
-    modules.push({ directory: directory, name: name, wrapper: wrapper, namespace: namespace, androidLibrary: androidLibrary })
+    modules.push({ directory: directory, name: name, wrapper: wrapper, namespace: namespace, androidLibrary: androidLibrary, iosInitializer: iosInitializer })
   }
   return modules
 }

@@ -13,10 +13,20 @@ final class HybridDevBundles: HybridDevBundlesSpec {
     }
   }
 
-  static func isSavedBundle() throws -> Bool {
+  static func getBundleID() throws -> String? {
     MainActor.assumeIsolated {
       #if DEBUG
-      return DevSession.shared.session?.fromCache ?? false
+      return DevSession.shared.session?.bundleID
+      #else
+      return nil
+      #endif
+    }
+  }
+
+  static func isOfflineBundle() throws -> Bool {
+    MainActor.assumeIsolated {
+      #if DEBUG
+      return DevSession.shared.session?.isOffline ?? false
       #else
       return false
       #endif
@@ -26,28 +36,28 @@ final class HybridDevBundles: HybridDevBundlesSpec {
   static func hasAppBundle() throws -> Bool {
     MainActor.assumeIsolated {
       #if DEBUG
-      return DevSession.shared.session?.appLoaded ?? false
+      return DevSession.shared.session?.isAppLoaded ?? false
       #else
       return false
       #endif
     }
   }
 
-  static func showLauncher(onOpen: any Callback<(String, Bool), Void>, onClose: (any Callback<(), Void>)?) throws {
+  static func showLauncher(onOpen: any Callback<(String), Void>, onClose: (any Callback<(), Void>)?) throws {
     MainActor.assumeIsolated {
       #if DEBUG
       Launcher.shared.show(
-        onOpen: { onOpen.callAndForget(($0, $1)) },
+        onOpen: { onOpen.callAndForget($0) },
         onClose: onClose.map { callback in { callback.callAndForget(()) } }
       )
       #endif
     }
   }
 
-  static func openAfterRestart(serverURL: String, useSavedBundle: Bool) throws {
+  static func openAfterRestart(serverURL: String) throws {
     MainActor.assumeIsolated {
       #if DEBUG
-      DevSession.shared.pendingServer = (serverURL, useSavedBundle)
+      DevSession.shared.pendingServer = serverURL
       #endif
     }
   }

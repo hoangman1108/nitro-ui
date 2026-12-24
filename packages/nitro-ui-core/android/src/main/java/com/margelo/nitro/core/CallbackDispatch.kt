@@ -1,22 +1,22 @@
 package com.margelo.nitro.core
 
 /** Native UI events already run on the JS Looper; no dispatcher round trip is needed. */
-internal fun Callback<() -> Unit>.callOnUI() {
+internal fun Callback<() -> Unit>.callOnUI(source: ErrorSource = ErrorSource.NATIVE_CALLBACK) {
   RuntimeResources.whenActive {
     try {
       callSync()
     } catch (error: Throwable) {
-      GlobalErrorHandler.reportError(ErrorSource.NATIVE_CALLBACK, error)
+      UncaughtErrorReporter.report(source, error)
     }
   }
 }
 
-internal fun <T> Callback<(T) -> Unit>.callOnUI(value: T) {
+internal fun <T> Callback<(T) -> Unit>.callOnUI(value: T, source: ErrorSource = ErrorSource.NATIVE_CALLBACK) {
   RuntimeResources.whenActive {
     try {
       callSync(value)
     } catch (error: Throwable) {
-      GlobalErrorHandler.reportError(ErrorSource.NATIVE_CALLBACK, error)
+      UncaughtErrorReporter.report(source, error)
     }
   }
 }
@@ -26,7 +26,7 @@ internal fun <T, U> Callback<(T, U) -> Unit>.callOnUI(first: T, second: U) {
     try {
       callSync(first, second)
     } catch (error: Throwable) {
-      GlobalErrorHandler.reportError(ErrorSource.NATIVE_CALLBACK, error)
+      UncaughtErrorReporter.report(ErrorSource.NATIVE_CALLBACK, error)
     }
   }
 }
