@@ -7,6 +7,7 @@
 internal import NitroModules
 internal import CxxStdlib
 internal import NitroUIRendererAppleCxx
+internal import NitroModulesAppleCxx
 
 /**
  * A class implementation that bridges HybridGestureRecognizerSpec over to C++.
@@ -144,4 +145,16 @@ open class HybridGestureRecognizerSpec_cxx {
   }
 
   // Methods
+
+  public final func location(inView: HybridViewSpec_cxx, __onResult: UnsafeRawPointer) -> bridge.Result_void {
+    do {
+      let value = try __implementation.location(inView: inView.getHybridViewSpec())
+      withUnsafePointer(to: value) { pointer in
+        margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
+      }
+      return bridge.Result_void.withValue()
+    } catch {
+      return bridge.Result_void.withError(error.toCpp())
+    }
+  }
 }

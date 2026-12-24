@@ -33,8 +33,13 @@ struct ErrorReport {
 
   var summary: String {
     let lines = displayMessage.components(separatedBy: .newlines)
-    return lines.prefix { $0.trimmingCharacters(in: .whitespaces).hasPrefix("at ") == false }
+    let text = lines.prefix { $0.trimmingCharacters(in: .whitespaces).hasPrefix("at ") == false }
       .joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
+    // The title already says whether it's an error or a warning.
+    for name in ["Error: ", "Warning: "] where text.hasPrefix(name) {
+      return String(text.dropFirst(name.count))
+    }
+    return text
   }
 }
 #endif

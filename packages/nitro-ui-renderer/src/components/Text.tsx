@@ -42,6 +42,23 @@ export type TextProps = Omit<SharedViewProps, "children"> &
     font?: FontAsset;
   } & (LabelRendererProps | CoreTextRendererProps);
 
+interface TextInteraction {
+  /** The `isUserInteractionEnabled` prop, if set. */
+  explicit: boolean | undefined;
+  hasGestures: boolean;
+}
+
+const textInteractions = new WeakMap<Label, TextInteraction>();
+
+// UILabel ignores touches unless user interaction is enabled, so a Text with gestures enables it.
+// An explicit isUserInteractionEnabled wins, in whichever order the two props are applied.
+function updateInteraction(view: Label, change: Partial<TextInteraction>) {
+  const current = textInteractions.get(view) ?? { explicit: undefined, hasGestures: false };
+  const next: TextInteraction = { ...current, ...change };
+  textInteractions.set(view, next);
+  view.isUserInteractionEnabled = next.explicit ?? next.hasGestures;
+}
+
 export const Text = registerView(
   "Text",
   (props) => new Label(props.iosRenderer),
@@ -74,10 +91,11 @@ export const Text = registerView(
         );
       }
     },
+    isUserInteractionEnabled(view, value) {
+      updateInteraction(view, { explicit: value });
+    },
     gestureRecognizers(view, propValue) {
-      const enableInteractions = propValue !== undefined && propValue != null
-      // UILabel has gesture recognizers but its user interaction must be enabled explicitly
-      view.isUserInteractionEnabled = enableInteractions
+      updateInteraction(view, { hasGestures: propValue != null && propValue.length > 0 });
       // super:
       viewPropsSetters.gestureRecognizers?.(view, propValue)
     },

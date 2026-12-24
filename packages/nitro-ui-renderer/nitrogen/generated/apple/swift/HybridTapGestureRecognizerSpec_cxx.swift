@@ -160,6 +160,33 @@ public final class HybridTapGestureRecognizerSpec_cxx: HybridGestureRecognizerSp
     __implementation.gestureRecognizerShouldBegin = gestureRecognizerShouldBegin.map { $0 }
   }
 
+  public final func getShouldRecognizeSimultaneouslyWith() -> (margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx)? {
+    let value = __implementation.shouldRecognizeSimultaneouslyWith
+    return value.map { $0.toCpp() }
+  }
+
+  public final func setShouldRecognizeSimultaneouslyWith(shouldRecognizeSimultaneouslyWith: (margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx)?) -> Void {
+    __implementation.shouldRecognizeSimultaneouslyWith = shouldRecognizeSimultaneouslyWith.map { $0 }
+  }
+
+  public final func getShouldRequireFailureOf() -> (margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx)? {
+    let value = __implementation.shouldRequireFailureOf
+    return value.map { $0.toCpp() }
+  }
+
+  public final func setShouldRequireFailureOf(shouldRequireFailureOf: (margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx)?) -> Void {
+    __implementation.shouldRequireFailureOf = shouldRequireFailureOf.map { $0 }
+  }
+
+  public final func getShouldBeRequiredToFailBy() -> (margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx)? {
+    let value = __implementation.shouldBeRequiredToFailBy
+    return value.map { $0.toCpp() }
+  }
+
+  public final func setShouldBeRequiredToFailBy(shouldBeRequiredToFailBy: (margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx)?) -> Void {
+    __implementation.shouldBeRequiredToFailBy = shouldBeRequiredToFailBy.map { $0 }
+  }
+
   public final func getOnTap() -> (margelo.nitro.renderer.swift_bridge.Callback_void___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridViewSpec_cxx)? {
     let value = __implementation.onTap
     return value.map { $0.toCpp() }

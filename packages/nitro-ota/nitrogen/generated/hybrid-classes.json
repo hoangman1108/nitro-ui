@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "classes": {
+    "OTANative": {
+      "android": {
+        "implementation": {
+          "className": "HybridOTA",
+          "include": "<NitroOTA/HybridOTA.hpp>"
+        },
+        "language": "c++"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridOTA",
+          "include": "<NitroOTA/HybridOTA.hpp>"
+        },
+        "language": "c++"
+      }
+    }
+  }
+}

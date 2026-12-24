@@ -64,7 +64,7 @@ A length is a number in points or a percentage string such as `'50%'`. Omit a di
 | `flex`, `flexGrow`, `flexShrink` | Numeric weights for distributing extra space or shrinking to fit. A positive `flex` sets the grow weight and starts the flex basis at zero. |
 | `flexDirection`, `flexWrap` | Choose `column`, `row`, or their `-reverse` forms. Wrapping accepts `nowrap`, `wrap`, or `wrap-reverse`. |
 | `justifyContent` | Distribute children along the main axis with `flex-start`, `center`, `flex-end`, `space-between`, `space-around`, or `space-evenly`. |
-| `alignItems`, `alignSelf` | Align children across the main axis with `flex-start`, `center`, `flex-end`, `stretch`, or `baseline`. A child can use `alignSelf: 'auto'` to inherit the parent’s alignment. |
+| `alignItems`, `alignSelf` | Align children along the cross axis with `flex-start`, `center`, `flex-end`, `stretch`, or `baseline`. A child can use `alignSelf: 'auto'` to inherit the parent’s alignment. |
 | `gap`, `rowGap`, `columnGap` | Lengths between rows and columns. |
 | `margin`, `marginHorizontal`, `marginVertical`, `marginTop`, `marginRight`, `marginBottom`, `marginLeft` | Space outside the view. Each accepts a length or `'auto'`. |
 | `padding`, `paddingHorizontal`, `paddingVertical`, `paddingTop`, `paddingRight`, `paddingBottom`, `paddingLeft` | Space inside the view. Each accepts a length. |
@@ -78,7 +78,7 @@ A length is a number in points or a percentage string such as `'50%'`. Omit a di
 | `opacity` | Opacity from 0 to 1. Defaults to 1. |
 | `cornerRadius`, `maskedCorners`, `cornerCurve` | Radius in points, an array of corner names (`topLeft`, `topRight`, `bottomLeft`, `bottomRight`), and a `circular` or `continuous` curve. By default all four corners use the radius. |
 | `translateX`, `translateY`, `translateZ` | Move the drawn view along an axis. |
-| `scale`, `scaleX`, `scaleY`, `scaleZ` | Set a uniform scale or override individual axes. |
+| `scale`, `scaleX`, `scaleY` | `scale` sets X and Y. `scaleX` and `scaleY` override one axis. |
 | `rotate` | Clockwise rotation in degrees around the center. |
 
 A `View` also accepts `style.boxShadow`. An `Image` accepts `style.tintColor` and an ordered `style.filter` array of drop shadows. [View props](/docs/components/view#props) · [Image props](/docs/components/image#props)

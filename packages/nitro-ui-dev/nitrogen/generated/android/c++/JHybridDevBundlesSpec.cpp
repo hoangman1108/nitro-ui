@@ -8,13 +8,13 @@
 #include <NitroUIDev/private/JHybridDevBundlesSpec.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <NitroModules/JNIConverter+Primitives.hpp>
-#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <NitroUIDev/private/JCallback_void_std__string_bool.hpp>
-#include <NitroModules/JNIConverter+Callback.hpp>
-#include <NitroUIDev/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
+#include <NitroUIDev/private/JCallback_void_std__string.hpp>
+#include <NitroModules/JNIConverter+Callback.hpp>
+#include <NitroUIDev/private/JCallback_void.hpp>
 
 namespace margelo::nitro::dev {
 
@@ -26,8 +26,14 @@ namespace margelo::nitro::dev {
     return __result;
   }
 
-  jboolean JHybridDevBundlesSpec::isSavedBundle() {
-    static const auto __method = JHybridDevBundlesSpec::JavaPart::javaClassStatic()->getStaticMethod<jboolean()>("isSavedBundle_cxx");
+  jni::local_ref<JOptional<jni::JString>> JHybridDevBundlesSpec::getBundleID() {
+    static const auto __method = JHybridDevBundlesSpec::JavaPart::javaClassStatic()->getStaticMethod<jni::local_ref<JOptional<jni::JString>>()>("getBundleID_cxx");
+    auto __result = __method(JHybridDevBundlesSpec::JavaPart::javaClassStatic());
+    return __result;
+  }
+
+  jboolean JHybridDevBundlesSpec::isOfflineBundle() {
+    static const auto __method = JHybridDevBundlesSpec::JavaPart::javaClassStatic()->getStaticMethod<jboolean()>("isOfflineBundle_cxx");
     auto __result = __method(JHybridDevBundlesSpec::JavaPart::javaClassStatic());
     return __result;
   }
@@ -38,14 +44,14 @@ namespace margelo::nitro::dev {
     return __result;
   }
 
-  void JHybridDevBundlesSpec::showLauncher(const jni::local_ref<JCallback<margelo::nitro::dev::JCallback_void_std__string_bool::JavaPart>>& onOpen, const jni::local_ref<JOptional<JCallback<margelo::nitro::dev::JCallback_void::JavaPart>>>& onClose) {
-    static const auto __method = JHybridDevBundlesSpec::JavaPart::javaClassStatic()->getStaticMethod<void(jni::alias_ref<JCallback<margelo::nitro::dev::JCallback_void_std__string_bool::JavaPart>> /* onOpen */, jni::alias_ref<JOptional<JCallback<margelo::nitro::dev::JCallback_void::JavaPart>>> /* onClose */)>("showLauncher_cxx");
+  void JHybridDevBundlesSpec::showLauncher(const jni::local_ref<JCallback<margelo::nitro::dev::JCallback_void_std__string::JavaPart>>& onOpen, const jni::local_ref<JOptional<JCallback<margelo::nitro::dev::JCallback_void::JavaPart>>>& onClose) {
+    static const auto __method = JHybridDevBundlesSpec::JavaPart::javaClassStatic()->getStaticMethod<void(jni::alias_ref<JCallback<margelo::nitro::dev::JCallback_void_std__string::JavaPart>> /* onOpen */, jni::alias_ref<JOptional<JCallback<margelo::nitro::dev::JCallback_void::JavaPart>>> /* onClose */)>("showLauncher_cxx");
     __method(JHybridDevBundlesSpec::JavaPart::javaClassStatic(), onOpen, onClose);
   }
 
-  void JHybridDevBundlesSpec::openAfterRestart(const jni::local_ref<jni::JString>& serverURL, jboolean useSavedBundle) {
-    static const auto __method = JHybridDevBundlesSpec::JavaPart::javaClassStatic()->getStaticMethod<void(jni::alias_ref<jni::JString> /* serverURL */, jboolean /* useSavedBundle */)>("openAfterRestart_cxx");
-    __method(JHybridDevBundlesSpec::JavaPart::javaClassStatic(), serverURL, useSavedBundle);
+  void JHybridDevBundlesSpec::openAfterRestart(const jni::local_ref<jni::JString>& serverURL) {
+    static const auto __method = JHybridDevBundlesSpec::JavaPart::javaClassStatic()->getStaticMethod<void(jni::alias_ref<jni::JString> /* serverURL */)>("openAfterRestart_cxx");
+    __method(JHybridDevBundlesSpec::JavaPart::javaClassStatic(), serverURL);
   }
 
   void JHybridDevBundlesSpec::hideLauncher() {
@@ -56,7 +62,8 @@ namespace margelo::nitro::dev {
   const std::shared_ptr<const HybridClass>& JHybridDevBundlesSpec::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerStaticHybridMethod("getServerURL", &JHybridDevBundlesSpec::getServerURL);
-      clazz.registerStaticHybridMethod("isSavedBundle", &JHybridDevBundlesSpec::isSavedBundle);
+      clazz.registerStaticHybridMethod("getBundleID", &JHybridDevBundlesSpec::getBundleID);
+      clazz.registerStaticHybridMethod("isOfflineBundle", &JHybridDevBundlesSpec::isOfflineBundle);
       clazz.registerStaticHybridMethod("hasAppBundle", &JHybridDevBundlesSpec::hasAppBundle);
       clazz.registerStaticHybridMethod("showLauncher", &JHybridDevBundlesSpec::showLauncher);
       clazz.registerStaticHybridMethod("openAfterRestart", &JHybridDevBundlesSpec::openAfterRestart);

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import type { ListDataSourceConfig, ListItem } from '../src/components/List/ListDataSource'
-import { FakeView, List, Text, createListDataSource, listView, mount } from './listHarness'
+import { FakeView, List, ListDataSource, Text, listView, mount } from './listHarness'
 
 // Exact counts of the JavaScript work a List does per operation. A higher count
 // is a performance regression even when the rendered content stays correct.
@@ -19,7 +19,7 @@ function rows(): ListItem<Types>[] {
 /** Mounts a list of 100 rows with cells bound to the first four. */
 function setup(config: ListDataSourceConfig<Types> = {}) {
   const app = mount()
-  const source = createListDataSource<Types>(config)
+  const source = new ListDataSource<Types>(config)
   const initial = rows()
   source.replaceData(initial)
   const rendered: string[] = []

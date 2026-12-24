@@ -2,7 +2,6 @@ import { useCallback, useContext, useMemo, useState, type ReactNode } from 'reac
 import { useOnScroll } from '../../hooks/useOnScroll'
 import type { ScrollEvent } from '../../specs/ScrollEvent'
 import { RendererContext } from '../../contexts/RendererContext'
-import { RootLayoutContext } from '../../contexts/RootLayoutContext'
 import type { RefreshControl } from '../RefreshControl'
 import type { EdgeInsets } from '../../specs/EdgeInsets'
 import type { ListItemDescriptor, ListView } from '../../specs/ListView.nitro'
@@ -16,7 +15,6 @@ type CellSlot<Types> = {
   entry: ListDataSourceEntry<Types>
   index: number
   container: ReactRoot
-  requestLayout: () => void
 }
 
 /** Renderers for {@linkcode List}. Component state belongs to the recycled cell. */
@@ -209,7 +207,6 @@ function ListInstance<Types>(props: ListProps<Types>) {
               entry: entry,
               index: index,
               container: container,
-              requestLayout: () => renderer.requestPortalLayout(container),
             }
             slots.set(cellId, slot)
           } else {
@@ -273,11 +270,7 @@ function ListInstance<Types>(props: ListProps<Types>) {
 
   const portals: ReactNode[] = []
   for (const slot of slots.values()) {
-    const content = (
-      <RootLayoutContext.Provider value={slot.requestLayout}>
-        <ListCell entry={slot.entry} index={slot.index} renderers={renderers} />
-      </RootLayoutContext.Provider>
-    )
+    const content = <ListCell entry={slot.entry} index={slot.index} renderers={renderers} />
     const key = slot.id.toString()
     const portal = renderer.createPortal(content, slot.container, key)
     portals.push(portal)

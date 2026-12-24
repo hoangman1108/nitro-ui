@@ -15,6 +15,20 @@
         "language": "swift"
       }
     },
+    "ApplicationLifecycle": {
+      "android": {
+        "implementation": {
+          "className": "HybridApplicationLifecycle"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridApplicationLifecycle"
+        },
+        "language": "swift"
+      }
+    },
     "Logger": {
       "android": {
         "implementation": {

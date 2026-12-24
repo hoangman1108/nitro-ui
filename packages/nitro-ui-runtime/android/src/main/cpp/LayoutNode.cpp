@@ -1,4 +1,5 @@
 #include "LayoutNode.hpp"
+#include <NitroUICallbacks/CallbackBatch.hpp>
 #include <bit>
 #include <cstdint>
 #include <stdexcept>
@@ -25,6 +26,12 @@ double LayoutNode::pointerNative() {
 }
 void LayoutNode::markDirtyNative() {
   NLMarkDirty(_node);
+}
+void LayoutNode::layoutIfNeededNative() {
+  // A size listener can schedule a React commit. Finish applying all frames before it runs.
+  nitroui::runCallbackBatch(_node, [](void* node) {
+    NLLayoutIfNeeded(static_cast<NLNodeRef>(node));
+  });
 }
 void LayoutNode::setScaleNative(float scale) {
   NLSetScale(_node, scale);
@@ -60,6 +67,7 @@ void LayoutNode::applyFrame(void* context, float x, float y, float width, float 
 void LayoutNode::registerNatives() {
   registerHybrid({makeNativeMethod("initHybrid", LayoutNode::initHybrid), makeNativeMethod("pointerNative", LayoutNode::pointerNative),
                   makeNativeMethod("markDirtyNative", LayoutNode::markDirtyNative),
+                  makeNativeMethod("layoutIfNeededNative", LayoutNode::layoutIfNeededNative),
                   makeNativeMethod("setScaleNative", LayoutNode::setScaleNative),
                   makeNativeMethod("setLayoutConstraintsNative", LayoutNode::setLayoutConstraintsNative),
                   makeNativeMethod("readInsetsNative", LayoutNode::readInsetsNative)});

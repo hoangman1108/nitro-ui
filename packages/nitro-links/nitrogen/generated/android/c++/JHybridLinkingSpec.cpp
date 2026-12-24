@@ -6,6 +6,8 @@
 ///
 
 #include <NitroLinks/private/JHybridLinkingSpec.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
@@ -15,6 +17,18 @@ namespace margelo::nitro::links {
 
   JHybridLinkingSpec::~JHybridLinkingSpec() = default;
 
+  jni::local_ref<JTypedPromise<jni::local_ref<jni::JBoolean>>> JHybridLinkingSpec::canOpenURL(const jni::local_ref<jni::JString>& url) {
+    static const auto __method = JHybridLinkingSpec::JavaPart::javaClassStatic()->getStaticMethod<jni::local_ref<JTypedPromise<jni::local_ref<jni::JBoolean>>>(jni::alias_ref<jni::JString> /* url */)>("canOpenURL_cxx");
+    auto __result = __method(JHybridLinkingSpec::JavaPart::javaClassStatic(), url);
+    return __result;
+  }
+
+  jni::local_ref<JTypedPromise<void>> JHybridLinkingSpec::openSettings() {
+    static const auto __method = JHybridLinkingSpec::JavaPart::javaClassStatic()->getStaticMethod<jni::local_ref<JTypedPromise<void>>()>("openSettings_cxx");
+    auto __result = __method(JHybridLinkingSpec::JavaPart::javaClassStatic());
+    return __result;
+  }
+
   jni::local_ref<JTypedPromise<void>> JHybridLinkingSpec::openURL(const jni::local_ref<jni::JString>& url) {
     static const auto __method = JHybridLinkingSpec::JavaPart::javaClassStatic()->getStaticMethod<jni::local_ref<JTypedPromise<void>>(jni::alias_ref<jni::JString> /* url */)>("openURL_cxx");
     auto __result = __method(JHybridLinkingSpec::JavaPart::javaClassStatic(), url);
@@ -23,6 +37,8 @@ namespace margelo::nitro::links {
 
   const std::shared_ptr<const HybridClass>& JHybridLinkingSpec::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
+      clazz.registerStaticHybridMethod("canOpenURL", &JHybridLinkingSpec::canOpenURL);
+      clazz.registerStaticHybridMethod("openSettings", &JHybridLinkingSpec::openSettings);
       clazz.registerStaticHybridMethod("openURL", &JHybridLinkingSpec::openURL);
     });
     return hybridClass;

@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test'
 import { createContext, memo, useContext, useState } from 'react'
 import type { ListItem } from '../src/components/List/ListDataSource'
-import { FakeView, List, Text, createListDataSource, created, fakeView, listView, mount, texts } from './listHarness'
+import { FakeView, List, ListDataSource, Text, created, fakeView, listView, mount, texts } from './listHarness'
 
 test('requested cells render synchronously in the app context', () => {
   const app = mount()
   const Context = createContext('missing')
   type Types = { row: { id: string } }
-  const source = createListDataSource<Types>()
+  const source = new ListDataSource<Types>()
   const data: ListItem<Types>[] = Array.from({ length: 500 }, (_, index) => ({ key: `item-${index}`, type: 'row', data: { id: `item-${index}` }, height: 60 }))
   source.replaceData(data)
   const rendered: string[] = []
@@ -62,7 +62,7 @@ test('requested cells render synchronously in the app context', () => {
 test('same-key updates retain row state and keyed reuse resets it', () => {
   const app = mount()
   type Types = { row: { title: string } }
-  const source = createListDataSource<Types>()
+  const source = new ListDataSource<Types>()
   source.replaceData([
     { key: 'a', type: 'row', data: { title: 'A' }, height: 60 },
     { key: 'b', type: 'row', data: { title: 'B' }, height: 60 },
@@ -111,7 +111,7 @@ test('same-key updates retain row state and keyed reuse resets it', () => {
 test('equivalent replacements skip native and later binds read the new payloads', () => {
   const app = mount()
   type Types = { row: { title: string; revision: number } }
-  const source = createListDataSource<Types>({
+  const source = new ListDataSource<Types>({
     isContentEqualByType: { row: (previous, next) => previous.data.title === next.data.title },
   })
   function rows(revision: number): ListItem<Types>[] {

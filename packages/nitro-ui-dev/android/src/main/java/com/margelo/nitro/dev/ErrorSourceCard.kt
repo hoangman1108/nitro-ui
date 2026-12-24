@@ -34,6 +34,12 @@ internal class ErrorSourceCard(context: Context, private val style: DevStyle) : 
   private val arrow = ImageView(context)
   private var editorLocation: String? = null
 
+  var showsMessage = true
+    set(value) {
+      field = value
+      updateHeader()
+    }
+
   init {
     orientation = VERTICAL
     background = style.rounded(style.glass, 20f, style.glassBorder)
@@ -87,12 +93,9 @@ internal class ErrorSourceCard(context: Context, private val style: DevStyle) : 
     message.setTextColor(style.textColor(accent))
     header.setBackgroundColor(DevStyle.withAlpha(accent, 0.04f))
     val source = report.source
-    headerDivider.visibility = if (source == null) GONE else VISIBLE
-    if (source == null) {
-      codeScroll.visibility = GONE
-      return
-    }
-    codeScroll.visibility = VISIBLE
+    codeScroll.visibility = if (source == null) GONE else VISIBLE
+    updateHeader()
+    if (source == null) return
     footer.visibility = VISIBLE
     editorLocation = source.editorLocation
     fileRow.isClickable = editorLocation != null
@@ -130,6 +133,13 @@ internal class ErrorSourceCard(context: Context, private val style: DevStyle) : 
       row.addView(code, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
       lines.addView(row, LayoutParams(LayoutParams.MATCH_PARENT, rowHeight))
     }
+  }
+
+  private fun updateHeader() {
+    header.visibility = if (showsMessage) VISIBLE else GONE
+    headerDivider.visibility = if (showsMessage && codeScroll.visibility == VISIBLE) VISIBLE else GONE
+    // Without the message or code, the card has nothing to show.
+    visibility = if (showsMessage || codeScroll.visibility == VISIBLE) VISIBLE else GONE
   }
 
   fun clear() {

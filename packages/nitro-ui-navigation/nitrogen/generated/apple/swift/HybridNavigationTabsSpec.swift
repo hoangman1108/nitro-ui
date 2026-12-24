@@ -15,6 +15,10 @@ public protocol HybridNavigationTabsSpec_protocol: HybridNavigationTabsSpec_base
 
   // Properties
   var selectedIndex: Double { get set }
+  var tabBarActiveTintColor: Double? { get set }
+  var tabBarInactiveTintColor: Double? { get set }
+  var tabBarBackgroundColor: Double? { get set }
+  var tabBarActiveIndicatorColor: Double? { get set }
 
   // Methods
   func attachTo(parent: (any HybridViewControllerSpec)) throws -> Void

@@ -11,7 +11,6 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
-import androidx.transition.ChangeBounds
 import androidx.transition.ChangeImageTransform
 import androidx.transition.ChangeTransform
 import androidx.transition.TransitionSet
@@ -537,7 +536,7 @@ private constructor(
     val destinationName = destination.transitionName ?: return null
     transaction.addSharedElement(source, destinationName)
     val transition = TransitionSet()
-    val bounds = ChangeBounds()
+    val bounds = SharedElementChangeBounds()
     val transform = ChangeTransform()
     transition.addTransition(bounds)
     transition.addTransition(transform)

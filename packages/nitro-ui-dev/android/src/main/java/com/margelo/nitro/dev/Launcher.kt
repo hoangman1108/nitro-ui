@@ -23,6 +23,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.margelo.nitro.renderer.ActivityAttachment
 import com.margelo.nitro.renderer.AndroidHost
+import com.margelo.nitroui.runtime.StoredBundle
 
 /** Shows nearby dev servers and saved bundles. */
 internal object Launcher : ActivityAttachment {
@@ -41,7 +42,7 @@ internal object Launcher : ActivityAttachment {
   private var lifecycle: Lifecycle? = null
   // Finishing the Activity clears the attachments before it detaches, so the Activity's own lifecycle closes the dialog.
   private val dismissOnDestroy = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_DESTROY) dismissWindow() }
-  private var onOpen: ((String, Boolean) -> Unit)? = null
+  private var onOpen: ((String) -> Unit)? = null
   private var onClose: (() -> Unit)? = null
   private var shouldRestoreLastServer = true
   private var attemptedURL: String? = null
@@ -52,14 +53,14 @@ internal object Launcher : ActivityAttachment {
   var testServerURL: String? = null
     private set
 
-  fun show(onOpen: (String, Boolean) -> Unit, onClose: (() -> Unit)?) {
+  fun show(onOpen: (String) -> Unit, onClose: (() -> Unit)?) {
     val restoreLastServer = shouldRestoreLastServer
     shouldRestoreLastServer = false
     val pendingServer = DevSession.pendingServer
     if (pendingServer != null) {
       DevSession.pendingServer = null
-      attemptedURL = pendingServer.first
-      onOpen(pendingServer.first, pendingServer.second)
+      attemptedURL = pendingServer
+      onOpen(pendingServer)
       return
     }
     val launchServer = if (restoreLastServer) AndroidHost.activity.intent.getStringExtra(LAUNCH_SERVER_URL) else null
@@ -67,14 +68,13 @@ internal object Launcher : ActivityAttachment {
       if (AndroidHost.activity.intent.getBooleanExtra(TEST_RUN, false)) testServerURL = launchServer
       else remember(launchServer, null)
       attemptedURL = launchServer
-      onOpen(launchServer, false)
+      onOpen(launchServer)
       return
     }
-    val savedBundles = SavedBundles.list()
-    val lastServer = preferences().getString(LAST_SERVER_URL, null) ?: savedBundles.firstOrNull()?.serverURL
+    val lastServer = preferences().getString(LAST_SERVER_URL, null) ?: DevSession.storedBundles().firstOrNull()?.source
     if (restoreLastServer && lastServer != null) {
       attemptedURL = lastServer
-      onOpen(lastServer, savedBundles.any { it.serverURL == lastServer })
+      onOpen(lastServer)
       return
     }
     this.onOpen = onOpen
@@ -100,10 +100,10 @@ internal object Launcher : ActivityAttachment {
     onClose?.invoke()
   }
 
-  private fun select(url: String, name: String?, useSavedBundle: Boolean) {
+  private fun select(url: String, name: String?) {
     attemptedURL = url
     remember(url, name)
-    onOpen?.invoke(url, useSavedBundle)
+    onOpen?.invoke(url)
   }
 
   private fun remember(url: String, name: String?) {
@@ -126,7 +126,7 @@ internal object Launcher : ActivityAttachment {
     val lastName = preferences().getString(LAST_SERVER_NAME, null)
     var reconnect = attemptedURL?.let { url -> lastName?.let { name -> name to url } }
     val style = DevStyle(activity)
-    val view = LauncherView(activity, style, SavedBundles.list(), onClose?.let { { close() } }) { url, name, saved -> select(url, name, saved) }
+    val view = LauncherView(activity, style, DevSession.storedBundles(), onClose?.let { { close() } }) { url, name -> select(url, name) }
     val browser = DevServerBrowser(activity) { servers ->
       view.updateServers(servers)
       // A server that comes back with a new address, for example after a network change, opens again.
@@ -134,7 +134,7 @@ internal object Launcher : ActivityAttachment {
       val server = previous?.let { (name, url) -> servers.firstOrNull { it.name == name && it.url != url } }
       if (server != null) {
         reconnect = null
-        select(server.url, server.name, false)
+        select(server.url, server.name)
       }
     }
     this.browser = browser
@@ -176,9 +176,9 @@ internal object Launcher : ActivityAttachment {
   private class LauncherView(
     context: Context,
     private val style: DevStyle,
-    bundles: List<SavedBundles.Entry>,
+    bundles: List<StoredBundle>,
     onClose: (() -> Unit)?,
-    private val onOpen: (String, String?, Boolean) -> Unit,
+    private val onOpen: (String, String?) -> Unit,
   ) : LinearLayout(context) {
     private val nearby = LinearLayout(context)
     private val nearbyFooter = TextView(context)
@@ -208,7 +208,7 @@ internal object Launcher : ActivityAttachment {
       val sections = LinearLayout(context)
       sections.orientation = VERTICAL
       sections.setPadding(0, style.px(26f), 0, style.px(26f))
-      section(sections, "USB", listOf(row("This computer", USB_SERVER_URL) { onOpen(USB_SERVER_URL, null, false) }))
+      section(sections, "USB", listOf(row("This computer", USB_SERVER_URL) { onOpen(USB_SERVER_URL, null) }))
       nearby.orientation = VERTICAL
       addHeader(sections, "Nearby")
       sections.addView(card(nearby), cardParams())
@@ -219,10 +219,10 @@ internal object Launcher : ActivityAttachment {
       sections.addView(nearbyFooter, footerParams)
       if (bundles.isNotEmpty()) {
         val rows = bundles.map { saved ->
-          val age = DateUtils.getRelativeTimeSpanString(saved.savedAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
-          val size = Formatter.formatShortFileSize(context, saved.size)
-          row(saved.serverURL, "Saved $age · $size") {
-            onOpen(saved.serverURL, servers.firstOrNull { it.url == saved.serverURL }?.name, true)
+          val age = DateUtils.getRelativeTimeSpanString(saved.createdAt, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS)
+          val size = Formatter.formatShortFileSize(context, saved.file("app.js").length())
+          row(saved.source, "Saved $age · $size") {
+            onOpen(saved.source, servers.firstOrNull { it.url == saved.source }?.name)
           }
         }
         section(sections, "Recent", rows)
@@ -240,7 +240,7 @@ internal object Launcher : ActivityAttachment {
 
     fun updateServers(servers: List<DevServerBrowser.Server>) {
       this.servers = servers
-      val rows = servers.map { server -> row(server.name, server.url) { onOpen(server.url, server.name, false) } }
+      val rows = servers.map { server -> row(server.name, server.url) { onOpen(server.url, server.name) } }
       fill(nearby, rows)
       // An empty section shows only its footer.
       nearby.visibility = if (rows.isEmpty()) GONE else VISIBLE

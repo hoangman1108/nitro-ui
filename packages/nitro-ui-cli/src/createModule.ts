@@ -9,7 +9,7 @@ const appManifestSchema = z.object({
   workspaces: z.array(z.string()).default([]),
 }).passthrough()
 const versionSchema = z.object({ version: z.string() })
-const reservedNamespaces = new Set([
+export const reservedNamespaces = new Set([
   'alignas', 'alignof', 'and', 'as', 'asm', 'associatedtype', 'auto', 'bitand', 'bitor', 'bool', 'break', 'case',
   'catch', 'char', 'class', 'compl', 'concept', 'const', 'consteval', 'constexpr', 'constinit', 'continue',
   'decltype', 'default', 'defer', 'deinit', 'delete', 'do', 'double', 'else', 'enum', 'explicit', 'export',

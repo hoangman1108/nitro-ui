@@ -13,13 +13,29 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
   override var minimumNumberOfTouches = 1.0
   override var gestureRecognizerShouldBegin: Callback<(HybridPanGestureRecognizerSpec, HybridViewSpec) -> Boolean>? = null
   override var onPan: Callback<(HybridPanGestureRecognizerSpec, HybridViewSpec) -> Unit>? = null
+  override var shouldRecognizeSimultaneouslyWith: GestureRelationCallback<HybridPanGestureRecognizerSpec>? = null
+  override var shouldRequireFailureOf: GestureRelationCallback<HybridPanGestureRecognizerSpec>? = null
+  override var shouldBeRequiredToFailBy: GestureRelationCallback<HybridPanGestureRecognizerSpec>? = null
+  override var arbiter: TouchArbiter? = null
+  override val recognizer get() = this
   override var isEnabled = true
   override var numberOfTouches = 0.0
     private set
 
   override var state = GestureRecognizerState.POSSIBLE
-    private set
+    private set(value) {
+      val previous = field
+      field = value
+      arbiter?.stateChanged(this, previous, value)
+    }
 
+  /** The view of the touch in progress. */
+  private var touchView: HybridViewSpec? = null
+
+  /** Whether the drag crossed the touch slop while a gesture this one requires to fail was possible. */
+  private var waiting = false
+
+  private val touch = GestureLocation()
   private var tracker: VelocityTracker? = null
   private var startX = 0f
   private var startY = 0f
@@ -32,6 +48,8 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
     state = next
     onPan?.callOnUI(this, view)
   }
+
+  override fun location(inView: HybridViewSpec) = touch.locate(inView)
 
   override fun translation(inParent: HybridViewSpec) = mapVector(inParent, dx, dy)
 
@@ -58,6 +76,7 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
       return
     }
     numberOfTouches = event.pointerCount.toDouble()
+    touch.update(host.view, event)
     when (event.actionMasked) {
       MotionEvent.ACTION_DOWN -> {
         tracker?.recycle()
@@ -67,6 +86,8 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
         startY = event.rawY
         dx = 0.0
         dy = 0.0
+        waiting = false
+        touchView = host.owner
         state = GestureRecognizerState.POSSIBLE
       }
       MotionEvent.ACTION_MOVE -> {
@@ -83,33 +104,65 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
           return
         }
         val slop = ViewConfiguration.get(view.context).scaledTouchSlop / density
-        if (state == GestureRecognizerState.POSSIBLE && hypot(dx, dy) > slop) {
-          val accepted = shouldBegin(host.owner, gestureRecognizerShouldBegin)
-          if (!accepted) {
-            state = GestureRecognizerState.FAILED
-            return
-          }
-          view.parent?.requestDisallowInterceptTouchEvent(true)
-          emit(GestureRecognizerState.BEGAN, host.owner)
-        } else if (state == GestureRecognizerState.BEGAN || state == GestureRecognizerState.CHANGED)
-          emit(GestureRecognizerState.CHANGED, host.owner)
+        if (state == GestureRecognizerState.POSSIBLE && !waiting && hypot(dx, dy) > slop) begin(host.owner)
+        else if (state.isActive) emit(GestureRecognizerState.CHANGED, host.owner)
       }
       MotionEvent.ACTION_UP -> {
-        if (state == GestureRecognizerState.BEGAN || state == GestureRecognizerState.CHANGED)
-          emit(GestureRecognizerState.ENDED, host.owner)
+        if (state.isActive) emit(GestureRecognizerState.ENDED, host.owner)
         else state = GestureRecognizerState.FAILED
-        tracker?.recycle()
-        tracker = null
-        numberOfTouches = 0.0
+        endTouch()
       }
       MotionEvent.ACTION_CANCEL -> cancel(host.owner)
     }
   }
 
+  private fun begin(view: HybridViewSpec) {
+    when (arbitrate()) {
+      GestureDecision.WAIT -> {
+        waiting = true
+        return
+      }
+      GestureDecision.FAIL -> {
+        waiting = false
+        state = GestureRecognizerState.FAILED
+        return
+      }
+      GestureDecision.BEGIN -> waiting = false
+    }
+    val accepted = shouldBegin(view, gestureRecognizerShouldBegin)
+    if (!accepted) {
+      state = GestureRecognizerState.FAILED
+      return
+    }
+    emit(GestureRecognizerState.BEGAN, view)
+  }
+
+  override fun relates(relation: GestureRelation, other: HybridGestureRecognizerSpec) =
+    when (relation) {
+      GestureRelation.RECOGNIZE_SIMULTANEOUSLY -> relate(shouldRecognizeSimultaneouslyWith, other)
+      GestureRelation.REQUIRE_FAILURE_OF -> relate(shouldRequireFailureOf, other)
+      GestureRelation.BE_REQUIRED_TO_FAIL_BY -> relate(shouldBeRequiredToFailBy, other)
+    }
+
+  override fun retry() {
+    val view = touchView ?: return
+    if (waiting && state == GestureRecognizerState.POSSIBLE) begin(view)
+  }
+
+  override fun prevent() {
+    state = GestureRecognizerState.FAILED
+    endTouch()
+  }
+
   override fun cancel(view: HybridViewSpec) {
-    if (state == GestureRecognizerState.BEGAN || state == GestureRecognizerState.CHANGED)
-      emit(GestureRecognizerState.CANCELLED, view)
+    if (state.isActive) emit(GestureRecognizerState.CANCELLED, view)
     else state = GestureRecognizerState.FAILED
+    endTouch()
+  }
+
+  private fun endTouch() {
+    waiting = false
+    touchView = null
     tracker?.recycle()
     tracker = null
     numberOfTouches = 0.0
@@ -118,6 +171,11 @@ class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec(), AndroidGest
   override fun dispose() {
     gestureRecognizerShouldBegin = null
     onPan = null
+    shouldRecognizeSimultaneouslyWith = null
+    shouldRequireFailureOf = null
+    shouldBeRequiredToFailBy = null
+    arbiter?.remove(this)
+    touchView = null
     isEnabled = false
     tracker?.recycle()
     tracker = null

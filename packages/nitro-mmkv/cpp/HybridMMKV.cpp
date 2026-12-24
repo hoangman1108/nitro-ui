@@ -8,7 +8,7 @@
 namespace margelo::nitro::storage {
 namespace {
 
-  MMKVStore& openStore(const std::string& id) {
+  MMKVStore& openStore(const std::string& id, [[maybe_unused]] const std::optional<std::string>& appGroup) {
     if (id.empty()) {
       throw std::invalid_argument("MMKV ID must be a nonempty string.");
     }
@@ -23,6 +23,17 @@ namespace {
       identifier.push_back(hex[byte & 0x0f]);
     }
 
+#if defined(__APPLE__)
+    if (appGroup) {
+      // The app and its extensions open this store from different processes.
+      const auto directory = appGroupMMKVDirectory(*appGroup);
+      auto* shared = MMKVStore::mmkvWithID(identifier, mmkv::MMKV_MULTI_PROCESS, nullptr, &directory);
+      if (shared == nullptr) {
+        throw std::runtime_error("Could not open MMKV in the App Group " + *appGroup + ".");
+      }
+      return *shared;
+    }
+#endif
     auto* store = MMKVStore::mmkvWithID(identifier);
     if (store == nullptr) {
       throw std::runtime_error("Could not open MMKV.");
@@ -33,7 +44,7 @@ namespace {
 } // namespace
 
 HybridMMKV::HybridMMKV(const std::optional<Configuration>& configuration)
-    : _id(configuration && configuration->id ? *configuration->id : "mmkv.default"), _store(openStore(_id)) {}
+    : _id(configuration && configuration->id ? *configuration->id : "mmkv.default"), _store(openStore(_id, configuration ? configuration->appGroup : std::nullopt)) {}
 
 std::string HybridMMKV::getId() {
   return _id;

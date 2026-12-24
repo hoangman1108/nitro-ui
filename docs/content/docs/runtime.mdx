@@ -18,6 +18,67 @@ NitroUI runs your app’s JavaScript in Hermes on iOS and Android. Importing `ni
 
 For networking examples, <a id="fetch-a-response" href="/docs/networking#fetch-a-response">fetch a response</a> or <a id="listen-to-a-websocket" href="/docs/networking#listen-to-a-websocket">listen to a WebSocket</a>.
 
+## Crypto
+
+NitroUI has no built-in `crypto`. Hermes does not define the `crypto` global, and imports of Node's `crypto` module fail the build. Packages such as `uuid`, `nanoid`, and `jose` need it for random values, hashing, and signing. We recommend [`react-native-quick-crypto`](https://github.com/margelo/react-native-quick-crypto), which provides Web Crypto and Node's crypto API through native code.
+
+Install version 2 from the `next` tag. Version 1 does not support NitroUI. Rebuild the native app afterwards.
+
+```sh
+bun add react-native-quick-crypto@next
+```
+
+Call `install()` in a file of its own. It sets `globalThis.crypto` and `globalThis.Buffer`.
+
+```ts title="src/crypto.ts"
+import QuickCrypto, { install } from 'react-native-quick-crypto'
+
+declare global {
+  var crypto: typeof QuickCrypto
+}
+
+install()
+```
+
+Import that file after `nitro-ui-renderer` and before your app, so the global exists when your app's packages load.
+
+```ts title="src/index.tsx"
+import { registerApp } from 'nitro-ui-renderer'
+import './crypto'
+import { App } from './App'
+
+registerApp(App)
+```
+
+The dev server and Release builds print a warning when your app or one of its packages reads `crypto` and nothing sets it. If you set `globalThis.crypto` to another implementation, the warning goes away too.
+
+### Import Node's crypto module
+
+In your own code, import functions such as `createHash` from `react-native-quick-crypto`. If a package imports `crypto` or `node:crypto`, point those imports at it with a [bundler plugin](/docs/bundler-plugins).
+
+```ts title="bundler/nodeCrypto.ts"
+import { join } from 'node:path'
+import type { BundlerPluginFactory } from 'nitro-ui-bundler'
+
+const nodeCrypto: BundlerPluginFactory = ({ root }) => ({
+  name: 'node-crypto',
+  resolveId(source) {
+    if (source !== 'crypto' && source !== 'node:crypto') return null
+    return this.resolve('react-native-quick-crypto', join(root, 'package.json'))
+  },
+})
+
+export default nodeCrypto
+```
+
+```json title="app.json"
+{
+  "bundler": {
+    "plugins": ["./bundler/nodeCrypto.ts"]
+  }
+}
+```
+
 ## TypeScript configuration
 
 The starter’s `tsconfig.json` extends `nitro-ui-cli/tsconfig.json`. It includes the ESNext library, and importing the runtime supplies declarations for the globals above. Give scripts that run in Node, Bun, or a browser their own TypeScript configuration so app code is checked against the APIs available in Hermes.

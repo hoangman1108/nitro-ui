@@ -1,0 +1,7 @@
+{
+  "name": "nitro-ui-core",
+  "private": true,
+  "exports": {
+    "./fixture": "./framework.ts"
+  }
+}

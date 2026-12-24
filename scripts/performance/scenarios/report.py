@@ -15,20 +15,36 @@ from precision import compare_margin, metric_interval, ordered_pairs, read_sessi
 SCENARIOS = ("mount", "update", "imageCacheRebind", "textInput", "scroll", "images")
 TIMINGS = tuple(scenario + "ElapsedMs" for scenario in SCENARIOS)
 JANK = "scrollJankPct"
-CPU_CASES = ("mmkv", "mount", "update", "textInput", "androidViewLayout", "imageCacheRebind", "listEquivalentUpdate")
+CPU_CASES = ("mmkv", "mount", "update", "textInput", "selfSizingInput", "panInScroll", "panWithScroll", "androidViewLayout", "imageCacheRebind", "listEquivalentUpdate",
+             "scrollViewTextMount", "scrollViewContentUpdate", "memoizedRerender")
 COUNTERS = tuple(case + suffix for case in CPU_CASES for suffix in ("Cycles", "Instructions"))
 # Photos decode on worker threads and reach the GPU on others, so their CPU work is the whole process's CPU time.
 IMAGE_CPU = "imagesProcessCpuMs"
 PRIMARY = (*TIMINGS, JANK, *COUNTERS, IMAGE_CPU)
 PAINT = ("startupFcpMs", "startupLcpMs", "themeFirstDrawMs", "themeReadyMs")
 MARGIN = 5
+# A green check also needs an upper bound within the margin, but only where 64 pairs can give one. For unchanged code
+# the interval of these metrics reaches more than half the margin to either side, at least on some ADC devices, so their
+# bound crosses it by chance. Like the paint timings they fail the check only on a confirmed regression. MMKV work stays
+# bounded by its instruction count. README: "Which metrics must rule out a regression".
+REGRESSION_ONLY = (
+    "mountElapsedMs", "updateElapsedMs", "imageCacheRebindElapsedMs", "imagesElapsedMs",
+    *(case + "Cycles" for case in CPU_CASES), IMAGE_CPU,
+)
+BOUNDED = tuple(name for name in PRIMARY if name not in REGRESSION_ONLY)
 FRAME_SUFFIXES = ("TotalFrames", "JankyFrames", "DroppedReports", "TotalFrameTimeMs", "DeadlineOverrunMs")
 DIAGNOSTICS = [case + "ThreadCpuMs" for case in ("mmkv", *SCENARIOS)]
 DIAGNOSTICS += ["scrollCycles", "scrollInstructions", "androidViewLayoutElapsedMs", "androidViewLayoutThreadCpuMs"]
 DIAGNOSTICS += ["listEquivalentUpdateElapsedMs", "listEquivalentUpdateThreadCpuMs"]
+DIAGNOSTICS += ["selfSizingInputElapsedMs", "selfSizingInputThreadCpuMs"]
+DIAGNOSTICS += [case + suffix for case in ("panInScroll", "panWithScroll") for suffix in ("ElapsedMs", "ThreadCpuMs")]
 DIAGNOSTICS += ["boxShadowMount" + suffix for suffix in ("ElapsedMs", "ThreadCpuMs", "Cycles", "Instructions")]
+DIAGNOSTICS += ["scrollViewTextMountElapsedMs", "scrollViewTextMountThreadCpuMs"]
+DIAGNOSTICS += ["scrollViewContentUpdateElapsedMs", "scrollViewContentUpdateThreadCpuMs"]
+DIAGNOSTICS += ["memoizedRerenderElapsedMs", "memoizedRerenderThreadCpuMs"]
+DIAGNOSTICS += ["viewSize" + suffix for suffix in ("ElapsedMs", "ThreadCpuMs", "Cycles", "Instructions")]
 DIAGNOSTICS += ["imagesCycles", "imagesInstructions"]
-DIAGNOSTICS += [case + suffix for case in ("textInput", "scroll", "images") for suffix in FRAME_SUFFIXES]
+DIAGNOSTICS += [case + suffix for case in ("textInput", "selfSizingInput", "scroll", "panInScroll", "panWithScroll", "images") for suffix in FRAME_SUFFIXES]
 # Memory after the first workload, then with every decoded photo of the image scenario still loaded.
 PHOTO_MEMORY = ("PssBytes", "NativeHeapBytes", "GraphicsBytes", "HardwareBitmaps")
 DIAGNOSTICS += ["processPssBytes", *("images" + suffix for suffix in PHOTO_MEMORY)]
@@ -36,6 +52,8 @@ DIAGNOSTICS += ["processPssBytes", *("images" + suffix for suffix in PHOTO_MEMOR
 # device, so the readings describe the trade and do not decide the comparison.
 DIAGNOSTICS += ["hardwareImages" + suffix for suffix in ("ElapsedMs", "ProcessCpuMs", "ThreadCpuMs", "Cycles", "Instructions")]
 DIAGNOSTICS += ["hardwareImages" + suffix for suffix in (*FRAME_SUFFIXES, *PHOTO_MEMORY)]
+DIAGNOSTICS += ["linkingCanOpenURL" + suffix for suffix in ("ElapsedMs", "ThreadCpuMs", "Cycles", "Instructions")]
+DIAGNOSTICS += ["links" + suffix for suffix in ("ElapsedMs", "ThreadCpuMs", "Cycles", "Instructions", *FRAME_SUFFIXES)]
 
 
 def scroll_coverage(pairs):
@@ -138,8 +156,19 @@ def analyze(folder):
         "margin": MARGIN, "metrics": metrics, "scrollFrameCoverage": coverage,
         "counterLaunches": counter_coverage, "completeCoverage": not unavailable, "diagnostics": diagnostics,
     }
+    result["unresolved"] = unresolved(metrics)
     result["verdict"] = verdict(result)
     return result
+
+
+def unresolved(metrics):
+    # The bounded metrics whose interval still allows a regression above the margin.
+    names = []
+    for name in BOUNDED:
+        upper = metrics[name]["upperPct"]
+        if upper is None or compare_margin(upper, MARGIN) > 0:
+            names.append(name)
+    return names
 
 
 def verdict(result):
@@ -148,19 +177,19 @@ def verdict(result):
         return "regression"
     if not result["completeCoverage"]:
         return "incomplete coverage"
-    for name in PRIMARY:
-        upper = metrics[name]["upperPct"]
-        if upper is None or compare_margin(upper, MARGIN) > 0:
-            return "needs review"
+    if result["unresolved"]:
+        return "needs review"
     return "within regression limits"
 
 
 def markdown(result):
-    lines = [
-        "## Paired Android feature benchmarks", "", f"**Result:** {result['verdict']}.", "",
+    lines = ["## Paired Android feature benchmarks", "", f"**Result:** {result['verdict']}.", ""]
+    if result["verdict"] == "needs review":
+        lines.extend(["Still allows a regression above the limit: " + ", ".join(result["unresolved"]) + ".", ""])
+    lines.extend([
         "| Primary metric | Candidate change | Simultaneous 95% interval | Decision |",
         "|---|---:|---:|---|",
-    ]
+    ])
     for name, metric in result["metrics"].items():
         unit = metric["unit"]
         estimate = metric["changePct"]
@@ -172,11 +201,11 @@ def markdown(result):
         if "reason" in metric:
             decision += " (" + metric["reason"] + ")"
         lines.append(f"| {name} | {change} | {interval} | {decision} |")
-    if PAINT[0] in result["metrics"]:
-        lines.extend([
-            "", "Startup and theme timings fail the check on a confirmed regression or missing readings. "
-            "The other primary metrics also require an upper bound within the regression margin.",
-        ])
+    lines.extend([
+        "", "Every primary metric fails the check on a confirmed regression or missing readings. "
+        "These also require an upper bound within the regression margin: " + ", ".join(BOUNDED) + ". "
+        "The intervals of the others are too wide at this endpoint to give one.",
+    ])
     coverage = result["scrollFrameCoverage"]
     launches = 2 * result["pairs"]
     lines.extend([

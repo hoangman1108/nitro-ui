@@ -58,6 +58,30 @@ namespace margelo::nitro::renderer {
     return _swiftPart.setGestureRecognizerShouldBegin(gestureRecognizerShouldBegin);
   }
 
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridLongPressGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridLongPressGestureRecognizerSpecSwift::getShouldRecognizeSimultaneouslyWith() {
+    return _swiftPart.getShouldRecognizeSimultaneouslyWith();
+  }
+
+  void HybridLongPressGestureRecognizerSpecSwift::setShouldRecognizeSimultaneouslyWith(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridLongPressGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldRecognizeSimultaneouslyWith) {
+    return _swiftPart.setShouldRecognizeSimultaneouslyWith(shouldRecognizeSimultaneouslyWith);
+  }
+
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridLongPressGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridLongPressGestureRecognizerSpecSwift::getShouldRequireFailureOf() {
+    return _swiftPart.getShouldRequireFailureOf();
+  }
+
+  void HybridLongPressGestureRecognizerSpecSwift::setShouldRequireFailureOf(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridLongPressGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldRequireFailureOf) {
+    return _swiftPart.setShouldRequireFailureOf(shouldRequireFailureOf);
+  }
+
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridLongPressGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridLongPressGestureRecognizerSpecSwift::getShouldBeRequiredToFailBy() {
+    return _swiftPart.getShouldBeRequiredToFailBy();
+  }
+
+  void HybridLongPressGestureRecognizerSpecSwift::setShouldBeRequiredToFailBy(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridLongPressGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldBeRequiredToFailBy) {
+    return _swiftPart.setShouldBeRequiredToFailBy(shouldBeRequiredToFailBy);
+  }
+
   swift::Optional<Callback<void(const ::NitroUIRenderer::HybridLongPressGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridViewSpec_cxx&)>> HybridLongPressGestureRecognizerSpecSwift::getOnLongPress() {
     return _swiftPart.getOnLongPress();
   }
@@ -85,6 +109,9 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridProperty("numberOfTapsRequired", &HybridLongPressGestureRecognizerSpecSwift::getNumberOfTapsRequired, &HybridLongPressGestureRecognizerSpecSwift::setNumberOfTapsRequired);
       clazz.registerHybridProperty("numberOfTouchesRequired", &HybridLongPressGestureRecognizerSpecSwift::getNumberOfTouchesRequired, &HybridLongPressGestureRecognizerSpecSwift::setNumberOfTouchesRequired);
       clazz.registerHybridProperty("gestureRecognizerShouldBegin", &HybridLongPressGestureRecognizerSpecSwift::getGestureRecognizerShouldBegin, &HybridLongPressGestureRecognizerSpecSwift::setGestureRecognizerShouldBegin);
+      clazz.registerHybridProperty("shouldRecognizeSimultaneouslyWith", &HybridLongPressGestureRecognizerSpecSwift::getShouldRecognizeSimultaneouslyWith, &HybridLongPressGestureRecognizerSpecSwift::setShouldRecognizeSimultaneouslyWith);
+      clazz.registerHybridProperty("shouldRequireFailureOf", &HybridLongPressGestureRecognizerSpecSwift::getShouldRequireFailureOf, &HybridLongPressGestureRecognizerSpecSwift::setShouldRequireFailureOf);
+      clazz.registerHybridProperty("shouldBeRequiredToFailBy", &HybridLongPressGestureRecognizerSpecSwift::getShouldBeRequiredToFailBy, &HybridLongPressGestureRecognizerSpecSwift::setShouldBeRequiredToFailBy);
       clazz.registerHybridProperty("onLongPress", &HybridLongPressGestureRecognizerSpecSwift::getOnLongPress, &HybridLongPressGestureRecognizerSpecSwift::setOnLongPress);
       clazz.registerHybridConstructor(&HybridLongPressGestureRecognizerSpecSwift::constructor);
     });

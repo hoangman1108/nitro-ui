@@ -16,7 +16,7 @@ This notebook has two row types, a heading and a note. Each type selects its ren
 ```tsx
 import { useState } from 'react'
 import {
-  createListDataSource, List, Text, type ListRenderers,
+  List, ListDataSource, Text, type ListRenderers,
 } from 'nitro-ui-renderer'
 
 type Rows = {
@@ -33,7 +33,7 @@ const renderers: ListRenderers<Rows> = {
 }
 
 function createNotebook() {
-  const notes = createListDataSource<Rows>({
+  const notes = new ListDataSource<Rows>({
     isContentEqualByType: {
       heading: (before, after) => before.data === after.data,
       note: (before, after) =>
@@ -92,6 +92,10 @@ Treat item objects and their payloads as immutable. Mutating a shared object fir
 The React subtree belongs to the recycled cell. A cell that displayed a bookmarked note can next display an unsaved one. Read bookmark, selection, and expansion state from item data or from a store keyed by the item's identity. The `index` passed to a renderer describes its current position and can change after a move.
 
 For photos, give the image a bounded frame and set `recyclingKey` to the identity of the photo. The native image view clears its previous image when that key changes, including while the new image loads. [Image](/docs/components/image#load-images-in-a-recycled-cell)
+
+## Drag inside a row
+
+For a reorder handle, attach the pan to the handle so a drag elsewhere on the row can scroll. For a swipe action on the whole row, [check the drag direction before the pan begins](/docs/gestures#handle-drags-inside-scrolling-content).
 
 ## Size the viewport and rows
 

@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { join } from 'node:path'
 import { run } from '../run'
 
 type Device = { name: string; udid: string; state: string }
@@ -13,12 +13,12 @@ function isDevice(value: unknown): value is Device {
     'state' in value && typeof value.state === 'string'
 }
 
-function derivedDataPath(entry: string) {
-  return join(dirname(dirname(resolve(entry))), '.nitro', 'ios')
+function derivedDataPath(root: string) {
+  return join(root, '.nitro', 'ios')
 }
 
-function appPath(entry: string, scheme: string) {
-  return join(derivedDataPath(entry), 'Build', 'Products', 'Debug-iphonesimulator', `${scheme}.app`)
+function appPath(root: string, scheme: string) {
+  return join(derivedDataPath(root), 'Build', 'Products', 'Debug-iphonesimulator', `${scheme}.app`)
 }
 
 /** Returns the booted iPhone simulator, or boots the first available one. */
@@ -34,27 +34,31 @@ async function bootIPhone(signal: AbortSignal) {
   const device = iphones.find((device) => device.state === 'Booted') ?? iphones[0]
   if (device == null) throw new Error('Install an iPhone simulator in Xcode first.')
 
-  if (device.state !== 'Booted') await run(['xcrun', 'simctl', 'boot', device.udid], { signal })
+  if (device.state !== 'Booted') {
+    // A cold boot can take a while, and nothing else shows until it finishes.
+    console.log(`Booting ${device.name}…`)
+    await run(['xcrun', 'simctl', 'boot', device.udid], { signal })
+  }
   await run(['xcrun', 'simctl', 'bootstatus', device.udid, '-b'], { signal })
   return device
 }
 
 /** Builds the Debug app for a booted iPhone simulator. */
-export async function buildIOS(entry: string, ios: IOSProject, signal: AbortSignal): Promise<IOSBuild> {
+export async function buildIOS(root: string, ios: IOSProject, signal: AbortSignal): Promise<IOSBuild> {
   const { project, scheme } = ios
   const device = await bootIPhone(signal)
   console.log(`Building for ${device.name}…`)
   await run([
     'xcrun', 'xcodebuild', '-quiet', '-project', project, '-scheme', scheme,
     '-configuration', 'Debug', '-destination', `id=${device.udid}`,
-    '-derivedDataPath', derivedDataPath(entry), 'build',
+    '-derivedDataPath', derivedDataPath(root), 'build',
   ], { signal })
-  return { udid: device.udid, app: appPath(entry, scheme) }
+  return { udid: device.udid, app: appPath(root, scheme) }
 }
 
 /** Returns the last Debug build for a booted iPhone simulator without building. */
-export async function lastIOSBuild(entry: string, ios: IOSProject, signal: AbortSignal): Promise<IOSBuild> {
-  const app = appPath(entry, ios.scheme)
+export async function lastIOSBuild(root: string, ios: IOSProject, signal: AbortSignal): Promise<IOSBuild> {
+  const app = appPath(root, ios.scheme)
   if (existsSync(app) === false) throw new Error('No iOS build yet. Press i to build and open the app first.')
   const device = await bootIPhone(signal)
   return { udid: device.udid, app }

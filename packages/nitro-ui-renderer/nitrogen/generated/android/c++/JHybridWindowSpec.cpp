@@ -9,8 +9,11 @@
 #include <NitroUIRenderer/private/JHybridScreenSpec.hpp>
 #include <NitroModules/JNIConverter+HybridObject.hpp>
 #include <NitroModules/JSIConverter+JHybridObject.hpp>
+#include <NitroUIRenderer/private/JListenerSubscription.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
+#include <NitroUIRenderer/private/JCallback_void.hpp>
+#include <NitroModules/JNIConverter+Callback.hpp>
 #include <NitroUIRenderer/private/JHybridWindowSceneSpec.hpp>
 #include <NitroUIRenderer/private/JHybridViewControllerSpec.hpp>
 #include <memory>
@@ -31,6 +34,7 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridMethod("makeKeyAndVisible", &JHybridWindowSpec::makeKeyAndVisible);
       clazz.registerHybridMethod("showSplashScreen", &JHybridWindowSpec::showSplashScreen);
       clazz.registerHybridMethod("hideSplashScreen", &JHybridWindowSpec::hideSplashScreen);
+      clazz.registerHybridMethod("addOnClosedListener", &JHybridWindowSpec::addOnClosedListener);
       clazz.registerHybridConstructor(&JHybridWindowSpec::constructor);
     });
     return hybridClass;
@@ -88,6 +92,11 @@ namespace margelo::nitro::renderer {
   void JHybridWindowSpec::hideSplashScreen() {
     static const auto __method = CxxPart::getClass()->getNonvirtualMethod<void()>("hideSplashScreen");
     __method(_javaPart, CxxPart::getClass());
+  }
+  jni::local_ref<JListenerSubscription> JHybridWindowSpec::addOnClosedListener(const jni::local_ref<JCallback<margelo::nitro::renderer::JCallback_void::JavaPart>>& listener) {
+    static const auto __method = CxxPart::getClass()->getNonvirtualMethod<jni::local_ref<JListenerSubscription>(jni::alias_ref<JCallback<margelo::nitro::renderer::JCallback_void::JavaPart>> /* listener */)>("addOnClosedListener");
+    auto __result = __method(_javaPart, CxxPart::getClass(), listener);
+    return __result;
   }
 
 } // namespace margelo::nitro::renderer

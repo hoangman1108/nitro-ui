@@ -15,6 +15,10 @@
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroUIRenderer/private/JGestureRecognizerState.hpp>
+#include <NitroUIRenderer/private/JPoint.hpp>
+#include <NitroUIRenderer/private/JHybridViewSpecJavaPart.hpp>
+#include <NitroModules/JNIConverter+HybridObject.hpp>
+#include <NitroModules/JSIConverter+JHybridObject.hpp>
 
 namespace margelo::nitro::renderer {
 
@@ -63,7 +67,7 @@ namespace margelo::nitro::renderer {
 
   public:
     // Methods
-
+    jni::local_ref<JPoint> location(const jni::local_ref<JHybridViewSpecJavaPart>& inView);
 
   public:
     // Constructor and static members

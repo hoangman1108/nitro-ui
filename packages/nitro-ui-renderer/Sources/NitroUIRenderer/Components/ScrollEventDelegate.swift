@@ -1,4 +1,6 @@
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 final class ScrollEventDelegate: NSObject, UIScrollViewDelegate {
@@ -19,7 +21,7 @@ final class ScrollEventDelegate: NSObject, UIScrollViewDelegate {
     do {
       try callback.callSync(event)
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 }

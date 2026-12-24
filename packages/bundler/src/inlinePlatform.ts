@@ -1,6 +1,7 @@
 import { ScopeTracker, walk } from 'oxc-walker'
 import { RolldownMagicString, type Plugin } from 'rolldown'
 import type { ESTree } from 'rolldown/utils'
+import { propertyName } from './propertyName'
 
 export type BundlePlatform = 'ios' | 'android'
 
@@ -88,10 +89,4 @@ function isSelectCall(node: ESTree.CallExpression, isPlatform: (node: ESTree.Mem
   const callee = node.callee
   if (callee.type !== 'MemberExpression' || callee.computed || !isPlatform(callee.object)) return false
   return callee.property.type === 'Identifier' && callee.property.name === 'select'
-}
-
-function propertyName(key: ESTree.PropertyKey) {
-  if (key.type === 'Identifier') return key.name
-  if (key.type === 'Literal' && typeof key.value === 'string') return key.value
-  return undefined
 }

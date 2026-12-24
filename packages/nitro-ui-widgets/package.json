@@ -1,0 +1,41 @@
+{
+  "name": "nitro-ui-widgets",
+  "version": "0.7.0",
+  "dependencies": {
+    "nitro-core": "catalog:",
+    "nitro-networking": "workspace:*",
+    "nitro-ui-core": "workspace:*",
+    "nitro-ui-renderer": "workspace:*",
+    "nitro-ui-runtime": "workspace:*",
+    "nitro-ui-swiftui": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "nitrogen": "catalog:"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --project tests/tsconfig.json",
+    "specs": "bun run --bun nitrogen"
+  },
+  "publishConfig": {
+    "tag": "latest",
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./jsx-runtime": "./src/jsx-runtime.ts",
+    "./jsx-dev-runtime": "./src/jsx-runtime.ts",
+    "./register": "./src/registerWidgets.ts",
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/margelo/nitro-ui.git",
+    "directory": "packages/nitro-ui-widgets"
+  }
+}

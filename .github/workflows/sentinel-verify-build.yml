@@ -1,0 +1,59 @@
+# Builds the example app for the iOS simulator on every pull request, for Sentinel's `/verify`.
+# `verify_target.build` in sentinel.config.yaml names this file and the artifact below.
+#
+# Release, so the JS bundle (main.hbc) is inside the app and it runs without a dev server. The
+# artifact holds Payload/NitroUIExample.app: GitHub serves artifacts as a zip, and agent-device
+# installs a zip from a URL only when it is shaped like an .ipa.
+name: Sentinel verify build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sentinel-verify-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-simulator:
+    name: iOS simulator app
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      # The pull request's head, not the merge commit `pull_request` checks out by default: `/verify`
+      # reports against the head SHA, so the app must be built from it.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - run: bun install --frozen-lockfile
+
+      - name: Build the Release simulator app
+        working-directory: apps/example
+        run: |
+          echo 'ARCHS = arm64' > "$RUNNER_TEMP/simulator.xcconfig"
+          export XCODE_XCCONFIG_FILE="$RUNNER_TEMP/simulator.xcconfig"
+          bun run nitro-ui ios --release --build-only > "$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+
+      - name: Stage the app as an .ipa-shaped artifact
+        run: |
+          app="apps/example/.nitro/build/Build/Products/Release-iphonesimulator/NitroUI Example.app"
+          test -f "$app/main.hbc"
+          mkdir -p "$RUNNER_TEMP/sentinel/Payload"
+          cp -R "$app" "$RUNNER_TEMP/sentinel/Payload/NitroUIExample.app"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-simulator-app
+          path: ${{ runner.temp }}/sentinel/
+          if-no-files-found: error
+          retention-days: 7

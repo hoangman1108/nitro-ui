@@ -84,8 +84,8 @@ namespace margelo::nitro::renderer {
     return std::move(__result.value());
   }
 
-  ::NitroUIRenderer::HybridImageSpec_cxx HybridImageFactorySpecSwift::loadFromSymbol(const swift::String& symbolName) {
-    auto __result = ::NitroUIRenderer::HybridImageFactorySpec_cxx::loadFromSymbol(symbolName);
+  ::NitroUIRenderer::HybridImageSpec_cxx HybridImageFactorySpecSwift::loadFromSymbol(const swift::String& symbolName, const swift::Optional<::NitroUIRenderer::SymbolOptions>& options) {
+    auto __result = ::NitroUIRenderer::HybridImageFactorySpec_cxx::loadFromSymbol(symbolName, options);
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }

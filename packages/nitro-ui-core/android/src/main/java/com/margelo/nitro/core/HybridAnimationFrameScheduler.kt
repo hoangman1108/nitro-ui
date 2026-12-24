@@ -12,12 +12,13 @@ class HybridAnimationFrameScheduler : HybridAnimationFrameSchedulerSpec(), AutoC
   private val origin = SystemClock.uptimeMillis()
   private val callbacks = mutableMapOf<Double, Callback<(Double) -> Unit>>()
   private var nextId = 1.0
-  private val frameCallback =
+  private val frameCallback: Choreographer.FrameCallback =
     Choreographer.FrameCallback { nanos ->
-      val current = callbacks.toMap()
-      callbacks.clear()
+      val ids = callbacks.keys.toList()
       val timestamp = nanos / 1_000_000.0 - origin
-      for (callback in current.values) callback.callOnUI(timestamp)
+      for (id in ids) callbacks.remove(id)?.callOnUI(timestamp, source = ErrorSource.ANIMATION_FRAME)
+      choreographer.removeFrameCallback(frameCallback)
+      if (callbacks.isNotEmpty()) choreographer.postFrameCallback(frameCallback)
     }
 
   override fun requestAnimationFrame(callback: Callback<(Double) -> Unit>): Double {

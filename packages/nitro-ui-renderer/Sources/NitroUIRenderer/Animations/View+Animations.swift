@@ -5,6 +5,8 @@
 //  Created by Hanno Gödecke on 21.10.2026.
 //
 
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 import UIKit
 public import NitroModules
 
@@ -15,7 +17,7 @@ public extension View where Self: HybridViewSpec {
       do {
         try animations.callSync()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
     
@@ -27,7 +29,7 @@ public extension View where Self: HybridViewSpec {
       do {
         try animations.callSync()
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
     

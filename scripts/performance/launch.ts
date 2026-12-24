@@ -54,6 +54,7 @@ const sessionSchema = z.looseObject({
 })
 const paintRequest = base.extend({ colorScheme: z.enum(['light', 'dark']) })
 const imageCacheRequest = base.extend({ color: z.enum(['red', 'blue']), count: z.number().int().positive() })
+const scrollContentRequest = base.extend({ height: z.number().int().positive() })
 
 async function adb(...command: string[]) {
   const proc = Bun.spawn(['adb', '-s', serial, ...command], { stdout: 'pipe', stderr: 'inherit' })
@@ -80,18 +81,30 @@ async function readSnapshot(paintCount = 0) {
   return sessionSchema.parse(json)
 }
 
-async function verifyImageCache(color: string, count: number) {
+/** Asks the app until its native views are in the state the extras describe. */
+async function awaitNativeState(extras: string[], failure: string) {
   const receiver = `${applicationId}/com.margelo.nitroui.example.BenchmarkSnapshot`
   const deadline = performance.now() + 8_000
   while (performance.now() < deadline) {
-    const response = await adb(
-      'shell', 'am', 'broadcast', '--receiver-foreground', '-n', receiver,
-      '--es', 'image-cache-color', color, '--ei', 'image-cache-count', String(count),
-    )
+    const response = await adb('shell', 'am', 'broadcast', '--receiver-foreground', '-n', receiver, ...extras)
     if (/^Broadcast completed: result=0, data="ready"$/m.test(response)) return
     await Bun.sleep(16)
   }
-  throw new Error(`Expected ${count} visible native images showing the cached ${color} pixels`)
+  throw new Error(failure)
+}
+
+async function verifyImageCache(color: string, count: number) {
+  await awaitNativeState(
+    ['--es', 'image-cache-color', color, '--ei', 'image-cache-count', String(count)],
+    `Expected ${count} visible native images showing the cached ${color} pixels`,
+  )
+}
+
+async function verifyScrollContent(height: number) {
+  await awaitNativeState(
+    ['--ei', 'scroll-content-height', String(height)],
+    `Expected the native scroll view to scroll over content ${height} points tall`,
+  )
 }
 
 async function snapshotAtOrAfter(timestamp: number) {
@@ -182,9 +195,18 @@ function measure(before: Snapshot, after: Snapshot, timings: z.infer<typeof timi
   }
 }
 
-const measuredScenarioNames = ['mount', 'update', 'android-view-layout', 'image-cache-rebind', 'list-equivalent-update', 'box-shadow-mount'] as const
+const viewSize = process.env.NITRO_BENCHMARK_VIEW_SIZE === '1'
+const sizeScenarios: 'view-size'[] = viewSize ? ['view-size'] : []
+const measuredScenarioNames = [
+  'mount', 'update', 'android-view-layout', ...sizeScenarios, 'image-cache-rebind', 'list-equivalent-update', 'box-shadow-mount', 'scroll-view-text-mount',
+  'scroll-view-content-update', 'memoized-rerender', 'ota-native-bridge', 'linkingCanOpenURL',
+] as const
 const photoActions = ['images', 'hardware-images'] as const
-const scenarioNames = [...measuredScenarioNames, 'text-input', 'scroll', ...photoActions] as const
+// The comparison runs the same suite on both revisions. Only opt in when both have scene URL delivery.
+const sceneURLs = process.env.NITRO_BENCHMARK_SCENE_URLS === '1'
+const sceneActions: 'links'[] = sceneURLs ? ['links'] : []
+const interactionNames = ['text-input', 'self-sizing-input', 'scroll', 'pan-in-scroll', 'pan-with-scroll', ...photoActions, ...sceneActions] as const
+const scenarioNames = [...measuredScenarioNames, ...interactionNames] as const
 type ScenarioName = typeof scenarioNames[number]
 type SdkWindow = z.infer<typeof recordedWindow>
 type NativeInteraction = Awaited<ReturnType<typeof driveInteraction>>
@@ -206,10 +228,17 @@ function suiteMetrics() {
     if (sample === undefined) throw new Error(`Missing benchmark scenario: ${name}`)
     let key: string
     if (name === 'text-input') key = 'textInput'
+    else if (name === 'self-sizing-input') key = 'selfSizingInput'
+    else if (name === 'pan-in-scroll') key = 'panInScroll'
+    else if (name === 'pan-with-scroll') key = 'panWithScroll'
     else if (name === 'android-view-layout') key = 'androidViewLayout'
+    else if (name === 'view-size') key = 'viewSize'
     else if (name === 'image-cache-rebind') key = 'imageCacheRebind'
     else if (name === 'list-equivalent-update') key = 'listEquivalentUpdate'
     else if (name === 'box-shadow-mount') key = 'boxShadowMount'
+    else if (name === 'scroll-view-text-mount') key = 'scrollViewTextMount'
+    else if (name === 'scroll-view-content-update') key = 'scrollViewContentUpdate'
+    else if (name === 'memoized-rerender') key = 'memoizedRerender'
     else if (name === 'hardware-images') key = 'hardwareImages'
     else key = name
     const window = sample.window
@@ -243,7 +272,7 @@ const receiver = Bun.serve({
   hostname: '127.0.0.1', port: 0, idleTimeout: 60, maxRequestBodySize: 8 * 1024 * 1024,
   async fetch(request) {
     const url = new URL(request.url)
-    if (url.pathname === '/config' && request.method === 'GET') return new Response(`${nonce} ${readPasses} ${mode}`)
+    if (url.pathname === '/config' && request.method === 'GET') return new Response(`${nonce} ${readPasses} ${mode} ${sceneURLs} ${viewSize}`)
     if (request.method !== 'POST') return new Response(null, { status: 405 })
     if (url.pathname === '/api/v1/sessions') return new Response(null, { status: 201 })
     try {
@@ -290,8 +319,16 @@ const receiver = Bun.serve({
           await verifyImageCache(request.color, request.count)
           break
         }
+        case '/verify-scroll-content': {
+          const request = scrollContentRequest.parse(json)
+          if (mode !== 'suite' || scenarioNames[nextScenario] !== 'scroll-view-content-update') {
+            throw new Error('Unexpected scroll content verification request')
+          }
+          await verifyScrollContent(request.height)
+          break
+        }
         case '/drive': {
-          const request = base.extend({ action: z.enum(['text-input', 'scroll', ...photoActions]) }).parse(json)
+          const request = base.extend({ action: z.enum(interactionNames) }).parse(json)
           beginScenario(request.action)
           const record = await driveInteraction(adb, applicationId, request.action)
           const window = recordedWindow.parse(record.window)

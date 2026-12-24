@@ -77,7 +77,7 @@ abstract class HybridImageFactorySpec: HybridObject() {
 
     fun hasResource(name: String): Boolean
 
-    fun loadFromSymbol(symbolName: String): HybridImageSpec
+    fun loadFromSymbol(symbolName: String, options: SymbolOptions?): HybridImageSpec
 
     fun loadFromRawPixelData(data: RawPixelData, allowGpu: Boolean?): HybridImageSpec
 
@@ -147,8 +147,8 @@ abstract class HybridImageFactorySpec: HybridObject() {
     @JvmStatic
     @DoNotStrip
     @Keep
-    private fun loadFromSymbol_cxx(symbolName: String): HybridImageSpec {
-      return HybridImageFactory.loadFromSymbol(symbolName)
+    private fun loadFromSymbol_cxx(symbolName: String, options: SymbolOptions?): HybridImageSpec {
+      return HybridImageFactory.loadFromSymbol(symbolName, options)
     }
 
     @JvmStatic

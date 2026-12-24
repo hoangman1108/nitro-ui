@@ -31,6 +31,10 @@ available while the native transition runs.
 iOS 18+ uses UIKit's interactive zoom transition. Android uses Fragment
 shared element transitions for the image bounds and transform.
 
+## Tabs
+
+`createBottomTabNavigator` emits `tabPress` when the user selects a tab in the native bar, including the tab that is already selected. It fires after the native bar has switched, so it cannot be prevented. Switching tabs from code, such as with `navigation.jumpTo()`, doesn't emit it.
+
 ## Android system Back
 
 A stack screen can set `onAndroidBackPress` to handle system Back while it is focused, including at the root of a stack. The keyboard and native dialogs receive Back first. Clearing the option restores the normal stack action. In the example app, edit the multiline message on **Text Input**, dismiss the keyboard, then press Back to discard the edit. The next Back returns to the previous screen.

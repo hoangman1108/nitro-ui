@@ -39,7 +39,7 @@ const area: JsPerformanceArea<Module> = {
       name: `replaceData, no comparator, ${count} rows`,
       calls: REPLACED_ROWS / count,
       prepare: (module) => {
-        const source = module.createListDataSource<Types>()
+        const source = new module.ListDataSource<Types>()
         return replaceAlternately(source, count)
       },
     },
@@ -48,7 +48,7 @@ const area: JsPerformanceArea<Module> = {
       name: `replaceData, equal content, ${count} rows`,
       calls: REPLACED_ROWS / count,
       prepare: (module) => {
-        const source = module.createListDataSource<Types>({
+        const source = new module.ListDataSource<Types>({
           isContentEqualByType: { row: (previous, next) => previous.data.title === next.data.title },
         })
         return replaceAlternately(source, count)

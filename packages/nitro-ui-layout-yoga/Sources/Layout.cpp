@@ -23,6 +23,10 @@ struct NLNode final {
   void* frameContext = nullptr;
   NLInsets appliedInsets{};
   NLFrame applied{0.f, 0.f, NAN, NAN};
+  // The viewport of the last solve with this node as the root.
+  bool hasViewport = false;
+  float viewportWidth = NAN;
+  float viewportHeight = NAN;
 };
 
 namespace {
@@ -208,11 +212,25 @@ void NLRemoveChild(NLNodeRef parent, NLNodeRef child) {
 }
 
 void NLSolve(NLNodeRef root, float width, float height) {
+  root->hasViewport = true;
+  root->viewportWidth = width;
+  root->viewportHeight = height;
   YGNodeCalculateLayout(&root->yoga, width, height, YGDirectionLTR);
 }
 
 void NLApplyLayout(NLNodeRef root) {
   apply(*root, *root);
+}
+
+void NLLayoutIfNeeded(NLNodeRef node) {
+  auto* root = &node->yoga;
+  while (auto* owner = root->getOwner())
+    root = owner;
+  auto* view = viewNode(root);
+  if (!view->hasViewport || !root->isDirty())
+    return;
+  YGNodeCalculateLayout(root, view->viewportWidth, view->viewportHeight, YGDirectionLTR);
+  apply(*view, *view);
 }
 
 void NLSetWidth(NLNodeRef node, float value, NLLengthUnit unit) {

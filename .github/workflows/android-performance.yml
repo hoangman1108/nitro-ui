@@ -32,12 +32,17 @@ on:
 
 permissions: {}
 
+# A newer push replaces the comparison of the same pull request. Manual runs never cancel each other.
+concurrency:
+  group: android-performance-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   compare:
     permissions:
       contents: read
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: [self-hosted, linux, X64, hetzner-cx23]
+    runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
       CC: clang
@@ -103,7 +108,7 @@ jobs:
             cp "$apk" "$arm.apk"
           done
 
-      - uses: margelo/adc@09956980c08fe6790198c721fc0a9da500778407 # v0.5.1
+      - uses: margelo/adc@422653c134ae6a5d49452a4fcfd1889e1ba3d90d # v0.5.1 plus margelo/adc#4 and margelo/adc#5, which adds the architecture input
         with:
           api-key: ${{ secrets.ADC_API_KEY }}
           name: Nitro UI performance ${{ github.run_id }}-${{ github.run_attempt }}
@@ -112,6 +117,10 @@ jobs:
           width: '720'
           height: '1600'
           dpi: '320'
+          # The APKs contain arm64-v8a libraries only, and ADC also runs x86_64 phones.
+          architecture: arm64
+          # ADC ends a queued lease after 900 s. Waiting a little longer puts its reason in the log.
+          provision-timeout-seconds: '960'
           command: |
             set -- --pairs "$PAIRS" --target-pp "$TARGET_PP"
             if [ "$RENDERER_SUITE" = true ]; then
@@ -135,15 +144,19 @@ jobs:
           cat experiment/results/report.md >> "$GITHUB_STEP_SUMMARY"
           exit "$outcome"
 
-      - name: Save readings and SDK sessions to CI storage
+      - name: Upload readings and SDK sessions
+        id: readings
         if: ${{ !cancelled() && hashFiles('experiment/results/session.json') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-performance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: experiment/results/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Link the readings in the summary
+        if: ${{ !cancelled() && steps.readings.outputs.artifact-url != '' }}
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.CI_S3_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.CI_S3_SECRET_ACCESS_KEY }}
-          AWS_DEFAULT_REGION: garage
-          AWS_ENDPOINT_URL_S3: ${{ vars.CI_S3_ENDPOINT_URL }}
-          CI_S3_BUCKET: ${{ vars.CI_S3_BUCKET }}
+          ARTIFACT_URL: ${{ steps.readings.outputs.artifact-url }}
         run: |
-          uri="s3://$CI_S3_BUCKET/runs/$GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT/performance/"
-          aws s3 cp experiment/results/ "$uri" --recursive --only-show-errors
-          echo "Raw measurements: \`$uri\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Raw measurements: $ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"

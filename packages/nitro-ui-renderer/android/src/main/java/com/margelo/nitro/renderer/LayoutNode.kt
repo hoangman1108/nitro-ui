@@ -41,8 +41,12 @@ class LayoutNode internal constructor(scale: Float, private val measure: Measure
    * Discards the measured size, so the next layout pass calls [Measure.measure] again.
    *
    * Call it when content that changes the size changes. The renderer runs layout at the end of each React update.
+   * For a change outside a React update, such as typing, call [ViewState.invalidateLayout] instead.
    */
   fun markDirty() = markDirtyNative()
+
+  /** Lays out the tree that holds this node with the viewport of its last layout pass, if a node in it is dirty. */
+  internal fun layoutIfNeeded() = layoutIfNeededNative()
 
   fun setScale(scale: Float) = setScaleNative(scale)
 
@@ -57,6 +61,8 @@ class LayoutNode internal constructor(scale: Float, private val measure: Measure
   private external fun pointerNative(): Double
 
   private external fun markDirtyNative()
+
+  private external fun layoutIfNeededNative()
 
   private external fun setScaleNative(scale: Float)
 

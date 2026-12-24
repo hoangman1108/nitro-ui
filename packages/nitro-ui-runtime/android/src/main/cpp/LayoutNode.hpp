@@ -23,6 +23,7 @@ private:
                                                           facebook::jni::alias_ref<ViewState> owner);
   double pointerNative();
   void markDirtyNative();
+  void layoutIfNeededNative();
   void setScaleNative(float scale);
   void setLayoutConstraintsNative(float width, float height);
   void readInsetsNative(facebook::jni::alias_ref<facebook::jni::JArrayFloat> values);

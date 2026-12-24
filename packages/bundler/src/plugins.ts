@@ -1,5 +1,5 @@
 import type { RolldownPluginOption } from 'rolldown'
-import type { BundleMode } from './bundle'
+import type { BundleMode, BundleTarget } from './bundle'
 import type { BundlePlatform } from './inlinePlatform'
 
 export type PluginEntry = string | [string, unknown]
@@ -14,6 +14,7 @@ export interface BundlerPluginContext {
   /** Undefined when the build doesn't target one platform. */
   platform: BundlePlatform | undefined
   mode: BundleMode
+  target: BundleTarget
 }
 
 /** The default export of a module listed in app.json's `bundler.plugins`. `options` is the JSON value listed with it. */
@@ -38,9 +39,9 @@ export function parsePluginEntries(json: string): PluginEntry[] {
 }
 
 /** Imports each module in app.json's `bundler.plugins` and calls its default export for this build. */
-export async function appPlugins(plugins: AppPlugins | undefined, platform: BundlePlatform | undefined, mode: BundleMode): Promise<RolldownPluginOption[]> {
+export async function appPlugins(plugins: AppPlugins | undefined, platform: BundlePlatform | undefined, mode: BundleMode, target: BundleTarget = 'app'): Promise<RolldownPluginOption[]> {
   if (plugins === undefined) return []
-  const context: BundlerPluginContext = { root: plugins.root, platform: platform, mode: mode }
+  const context: BundlerPluginContext = { root: plugins.root, platform: platform, mode: mode, target: target }
   return Promise.all(plugins.entries.map(async (entry) => {
     const [specifier, options] = typeof entry === 'string' ? [entry, undefined] : entry
     const path = Bun.resolveSync(specifier, plugins.root)

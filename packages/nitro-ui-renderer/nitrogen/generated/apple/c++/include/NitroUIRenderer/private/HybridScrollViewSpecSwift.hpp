@@ -64,6 +64,7 @@ namespace margelo::nitro::renderer {
     void setContentInsetAdjustmentBehavior(::NitroUIRenderer::ContentInsetAdjustmentBehavior contentInsetAdjustmentBehavior);
     swift::Optional<bool> getIsNestedScrollingEnabled();
     void setIsNestedScrollingEnabled(const swift::Optional<bool>& isNestedScrollingEnabled);
+    ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx getPanGestureRecognizer();
     // Methods
     void setOnScroll(const swift::Optional<Callback<void(const ::NitroUIRenderer::ScrollEvent&)>>& callback);
     // Constructor

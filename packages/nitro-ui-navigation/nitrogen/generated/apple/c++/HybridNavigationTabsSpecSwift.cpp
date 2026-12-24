@@ -26,6 +26,38 @@ namespace margelo::nitro::navigation {
     return _swiftPart.setSelectedIndex(selectedIndex);
   }
 
+  swift::Optional<double> HybridNavigationTabsSpecSwift::getTabBarActiveTintColor() {
+    return _swiftPart.getTabBarActiveTintColor();
+  }
+
+  void HybridNavigationTabsSpecSwift::setTabBarActiveTintColor(const swift::Optional<double>& tabBarActiveTintColor) {
+    return _swiftPart.setTabBarActiveTintColor(tabBarActiveTintColor);
+  }
+
+  swift::Optional<double> HybridNavigationTabsSpecSwift::getTabBarInactiveTintColor() {
+    return _swiftPart.getTabBarInactiveTintColor();
+  }
+
+  void HybridNavigationTabsSpecSwift::setTabBarInactiveTintColor(const swift::Optional<double>& tabBarInactiveTintColor) {
+    return _swiftPart.setTabBarInactiveTintColor(tabBarInactiveTintColor);
+  }
+
+  swift::Optional<double> HybridNavigationTabsSpecSwift::getTabBarBackgroundColor() {
+    return _swiftPart.getTabBarBackgroundColor();
+  }
+
+  void HybridNavigationTabsSpecSwift::setTabBarBackgroundColor(const swift::Optional<double>& tabBarBackgroundColor) {
+    return _swiftPart.setTabBarBackgroundColor(tabBarBackgroundColor);
+  }
+
+  swift::Optional<double> HybridNavigationTabsSpecSwift::getTabBarActiveIndicatorColor() {
+    return _swiftPart.getTabBarActiveIndicatorColor();
+  }
+
+  void HybridNavigationTabsSpecSwift::setTabBarActiveIndicatorColor(const swift::Optional<double>& tabBarActiveIndicatorColor) {
+    return _swiftPart.setTabBarActiveIndicatorColor(tabBarActiveIndicatorColor);
+  }
+
   // Methods
 
   void HybridNavigationTabsSpecSwift::attachTo(const ::NitroUIRenderer::HybridViewControllerSpec_cxx& parent) {
@@ -67,6 +99,10 @@ namespace margelo::nitro::navigation {
   const std::shared_ptr<const HybridClass>& HybridNavigationTabsSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerHybridProperty("selectedIndex", &HybridNavigationTabsSpecSwift::getSelectedIndex, &HybridNavigationTabsSpecSwift::setSelectedIndex);
+      clazz.registerHybridProperty("tabBarActiveTintColor", &HybridNavigationTabsSpecSwift::getTabBarActiveTintColor, &HybridNavigationTabsSpecSwift::setTabBarActiveTintColor);
+      clazz.registerHybridProperty("tabBarInactiveTintColor", &HybridNavigationTabsSpecSwift::getTabBarInactiveTintColor, &HybridNavigationTabsSpecSwift::setTabBarInactiveTintColor);
+      clazz.registerHybridProperty("tabBarBackgroundColor", &HybridNavigationTabsSpecSwift::getTabBarBackgroundColor, &HybridNavigationTabsSpecSwift::setTabBarBackgroundColor);
+      clazz.registerHybridProperty("tabBarActiveIndicatorColor", &HybridNavigationTabsSpecSwift::getTabBarActiveIndicatorColor, &HybridNavigationTabsSpecSwift::setTabBarActiveIndicatorColor);
       clazz.registerHybridMethod("attachTo", &HybridNavigationTabsSpecSwift::attachTo);
       clazz.registerHybridMethod("removeFromParent", &HybridNavigationTabsSpecSwift::removeFromParent);
       clazz.registerHybridMethod("addOnTabSelectedListener", &HybridNavigationTabsSpecSwift::addOnTabSelectedListener);

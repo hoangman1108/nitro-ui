@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { createListDataSource, List, type ListItem, type ListRenderers, TapGestureRecognizer, View, useSafeAreaInsets } from 'nitro-ui-renderer'
+import { List, ListDataSource, type ListItem, type ListRenderers, TapGestureRecognizer, View, useSafeAreaInsets } from 'nitro-ui-renderer'
 import { Text } from './Text'
 
 const RowColorContext = createContext(true)
@@ -63,7 +63,7 @@ function MutationButton({ title, onPress }: { title: string; onPress: () => void
 }
 
 function createExampleDataSource() {
-  const source = createListDataSource<RowTypes>({
+  const source = new ListDataSource<RowTypes>({
     isContentEqualByType: {
       row: (previous, next) => previous.data.title === next.data.title,
       header: (previous, next) => previous.data.title === next.data.title,

@@ -42,6 +42,30 @@ namespace margelo::nitro::renderer {
     return _swiftPart.setGestureRecognizerShouldBegin(gestureRecognizerShouldBegin);
   }
 
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridPanGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridPanGestureRecognizerSpecSwift::getShouldRecognizeSimultaneouslyWith() {
+    return _swiftPart.getShouldRecognizeSimultaneouslyWith();
+  }
+
+  void HybridPanGestureRecognizerSpecSwift::setShouldRecognizeSimultaneouslyWith(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridPanGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldRecognizeSimultaneouslyWith) {
+    return _swiftPart.setShouldRecognizeSimultaneouslyWith(shouldRecognizeSimultaneouslyWith);
+  }
+
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridPanGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridPanGestureRecognizerSpecSwift::getShouldRequireFailureOf() {
+    return _swiftPart.getShouldRequireFailureOf();
+  }
+
+  void HybridPanGestureRecognizerSpecSwift::setShouldRequireFailureOf(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridPanGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldRequireFailureOf) {
+    return _swiftPart.setShouldRequireFailureOf(shouldRequireFailureOf);
+  }
+
+  swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridPanGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>> HybridPanGestureRecognizerSpecSwift::getShouldBeRequiredToFailBy() {
+    return _swiftPart.getShouldBeRequiredToFailBy();
+  }
+
+  void HybridPanGestureRecognizerSpecSwift::setShouldBeRequiredToFailBy(const swift::Optional<Callback<bool(const ::NitroUIRenderer::HybridPanGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridGestureRecognizerSpec_cxx&)>>& shouldBeRequiredToFailBy) {
+    return _swiftPart.setShouldBeRequiredToFailBy(shouldBeRequiredToFailBy);
+  }
+
   swift::Optional<Callback<void(const ::NitroUIRenderer::HybridPanGestureRecognizerSpec_cxx&, const ::NitroUIRenderer::HybridViewSpec_cxx&)>> HybridPanGestureRecognizerSpecSwift::getOnPan() {
     return _swiftPart.getOnPan();
   }
@@ -87,6 +111,9 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridProperty("maximumNumberOfTouches", &HybridPanGestureRecognizerSpecSwift::getMaximumNumberOfTouches, &HybridPanGestureRecognizerSpecSwift::setMaximumNumberOfTouches);
       clazz.registerHybridProperty("minimumNumberOfTouches", &HybridPanGestureRecognizerSpecSwift::getMinimumNumberOfTouches, &HybridPanGestureRecognizerSpecSwift::setMinimumNumberOfTouches);
       clazz.registerHybridProperty("gestureRecognizerShouldBegin", &HybridPanGestureRecognizerSpecSwift::getGestureRecognizerShouldBegin, &HybridPanGestureRecognizerSpecSwift::setGestureRecognizerShouldBegin);
+      clazz.registerHybridProperty("shouldRecognizeSimultaneouslyWith", &HybridPanGestureRecognizerSpecSwift::getShouldRecognizeSimultaneouslyWith, &HybridPanGestureRecognizerSpecSwift::setShouldRecognizeSimultaneouslyWith);
+      clazz.registerHybridProperty("shouldRequireFailureOf", &HybridPanGestureRecognizerSpecSwift::getShouldRequireFailureOf, &HybridPanGestureRecognizerSpecSwift::setShouldRequireFailureOf);
+      clazz.registerHybridProperty("shouldBeRequiredToFailBy", &HybridPanGestureRecognizerSpecSwift::getShouldBeRequiredToFailBy, &HybridPanGestureRecognizerSpecSwift::setShouldBeRequiredToFailBy);
       clazz.registerHybridProperty("onPan", &HybridPanGestureRecognizerSpecSwift::getOnPan, &HybridPanGestureRecognizerSpecSwift::setOnPan);
       clazz.registerHybridMethod("translation", &HybridPanGestureRecognizerSpecSwift::translation);
       clazz.registerHybridMethod("velocity", &HybridPanGestureRecognizerSpecSwift::velocity);

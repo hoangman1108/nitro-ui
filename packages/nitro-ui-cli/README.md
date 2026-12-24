@@ -11,11 +11,11 @@ bun run start
 `bun run start` starts the dev server that Debug builds load JavaScript from. Press `i` or `a` in it to build and open the app on iOS or Android, or `shift+i` or `shift+a` to open the last build without building. To build without the dev server:
 
 ```sh
-bun run ios --device <simulator-UDID>
+bun run ios --device <simulator-or-iPhone-UDID>
 bun run android --device <adb-serial>
 ```
 
-Use `xcrun simctl list devices booted` to find a running simulator. You can also open `ios/NitroUI.xcodeproj` in Xcode, select a simulator, and run the app after installing dependencies. For Android, use `adb devices` to find a connected device or running emulator, or open `android/` in Android Studio.
+Pass `--list-devices` instead of `--device` to choose from the connected devices, booted simulators and running emulators. To find an ID yourself, use `xcrun simctl list devices booted` to find a running simulator, or `xcrun devicectl list devices` to find a connected iPhone. You can also open `ios/NitroUI.xcodeproj` in Xcode, select a simulator, and run the app after installing dependencies. For Android, use `adb devices` to find a connected device or running emulator, or open `android/` in Android Studio.
 
 The package includes the [guides](https://nitro-ui.com/docs) as Markdown in `docs/`. `package-docs.md` indexes them with the SDK package READMEs.
 
@@ -25,7 +25,7 @@ The package includes the [guides](https://nitro-ui.com/docs) as Markdown in `doc
 - `ios/` is your permanent Xcode project. Check it into Git. Edit delegates, signing, capabilities, bundle identifiers, versions and targets here. Ordinary app-native Swift code can live alongside `AppDelegate.swift`.
 - `android/` is your permanent Gradle project. Its Activity, manifest, application ID, signing, variants and dependencies belong to the app. It applies the SDK-owned `com.margelo.nitroui` Gradle plugin.
 - `Modules/` contains local Nitro modules with TypeScript specs, Swift implementations and Kotlin implementations.
-- `app.json` selects the JavaScript entry, native build target, module locations and optional native layout provider. Set `layoutEngine` to an installed provider’s package name and rebuild to switch engines. [Layout provider contract](../nitro-ui-layout/README.md) The [React Compiler](https://react.dev/learn/react-compiler) runs on the app's own code in every build and in `nitro-ui test`. Set `reactCompiler` to `false` to turn it off.
+- `app.json` selects the JavaScript entry, native build target, module locations and optional native layout provider. Set `layoutEngine` to an installed provider’s package name and rebuild to switch engines. [Layout provider contract](../nitro-ui-layout/README.md) The [React Compiler](https://react.dev/learn/react-compiler) runs on the app's own code in every build and in `nitro-ui test`. Set `reactCompiler` to `false` to turn it off. Every build makes React keep one compiler memo cache per component instead of copying it before each render, which is what React's `enableNoCloningMemoCache` flag does. A render that React discards, for example one that suspended, leaves the values it memoized in that cache.
 - `tsconfig.json` extends this package's application configuration.
 
 The CLI creates the initial native projects once through the starter. Preparation never rewrites `ios/`, `android/` or your module implementations. `.nitro/` contains disposable build settings, Swift package wrapper manifests, registration glue and directory links. Keep it out of version control.
@@ -144,4 +144,4 @@ bun run nitro-ui test --platform ios
 bun run nitro-ui test --platform android -t 'Storage'
 ```
 
-`nitro-ui test` builds and installs the Debug app, then runs `*.harness.ts(x)` files inside it on a simulator or emulator. See [nitro-ui-harness](../nitro-ui-harness/README.md).
+`nitro-ui test` builds and installs the Debug app, then runs `*.harness.ts(x)` files inside it on a simulator, an emulator, or a physical device. See [nitro-ui-harness](../nitro-ui-harness/README.md).

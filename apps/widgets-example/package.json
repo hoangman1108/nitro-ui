@@ -1,0 +1,21 @@
+{
+  "name": "nitro-ui-widgets-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-app": "nitro-ui prepare",
+    "ios": "nitro-ui ios",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p widgets"
+  },
+  "dependencies": {
+    "react": "^19.3.0",
+    "nitro-ui-core": "workspace:*",
+    "nitro-ui-renderer": "workspace:*",
+    "nitro-ui-runtime": "workspace:*",
+    "nitro-ui-widgets": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "nitro-ui-cli": "workspace:*"
+  }
+}

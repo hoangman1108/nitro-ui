@@ -2,7 +2,8 @@ import { serve, type ServerWebSocket } from 'bun'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { build, type Plugin } from 'rolldown'
-import { appPlugins, inlinePlatform, nativeAssets, reactCompiler, SourceMaps, type BundlePlatform, type DevServerAssets, type PluginEntry } from 'nitro-ui-bundler/internal'
+import { envDefines } from 'nitro-ui-bundler/env'
+import { appPlugins, inlinePlatform, nativeAssets, publicEnvWrites, reactCompiler, resolveOptions, shareMemoCache, SourceMaps, type BundlePlatform, type DevServerAssets, type PluginEntry } from 'nitro-ui-bundler/internal'
 import { z } from 'zod'
 import type { AppMessage, HostMessage } from '../protocol'
 import type { TestFile } from './findTestFiles'
@@ -83,6 +84,8 @@ export type HarnessServerOptions = {
   plugins: PluginEntry[]
   /** Defaults to a free port. */
   port?: number
+  /** Reads the app's public environment from this file instead of the `.env` files in its root. */
+  envFile?: string
 }
 
 /** Serves the test bundle and accepts app connections. */
@@ -120,13 +123,17 @@ async function bundleTests(options: HarnessServerOptions, sourceMaps: SourceMaps
   const output = await build({
     input: entryId,
     plugins: [
-      entryPlugin(options.files), appPlugins({ root: options.root, entries: options.plugins }, options.platform, 'development'),
+      entryPlugin(options.files), appPlugins({ root: options.root, entries: options.plugins }, options.platform, 'development'), publicEnvWrites(),
       inlinePlatform(options.platform), nativeAssets(options.entry, { devServer: assets }),
-      ...(options.reactCompiler ? [reactCompiler()] : []),
+      ...(options.reactCompiler ? [reactCompiler({ development: true })] : []), shareMemoCache(),
     ],
     platform: 'neutral',
-    resolve: { conditionNames: ['nitro-ui'], mainFields: ['module', 'main'] },
-    transform: { define: { __DEV__: 'true', 'process.env.NODE_ENV': '"development"' } },
+    resolve: resolveOptions(options.platform),
+    transform: {
+      // Tests see the same `process.env.NITRO_PUBLIC_*` values as the app's dev server.
+      define: { ...envDefines(options.entry, 'development', options.envFile), __DEV__: 'true', 'process.env.NODE_ENV': '"development"' },
+      jsx: { runtime: 'automatic', development: true },
+    },
     onLog(level, log, handler) {
       // Rolldown would otherwise turn it into a missing global at runtime.
       handler(log.code === 'UNRESOLVED_IMPORT' ? 'error' : level, log)
@@ -150,7 +157,7 @@ async function bundleTests(options: HarnessServerOptions, sourceMaps: SourceMaps
 /** Bundles the test files for one platform and starts serving them. */
 export async function startHarnessServer(options: HarnessServerOptions): Promise<HarnessServer> {
   const sourceMaps = new SourceMaps(options.root)
-  const assets: DevServerAssets = { images: new Map() }
+  const assets: DevServerAssets = { images: new Map(), fonts: new Map() }
   const code = await bundleTests(options, sourceMaps, assets)
   const pending: HarnessConnection[] = []
   let waiter: ((connection: HarnessConnection) => void) | undefined
@@ -178,6 +185,8 @@ export async function startHarnessServer(options: HarnessServerOptions): Promise
       }
       if (url.pathname.startsWith('/assets/')) {
         const name = url.pathname.slice('/assets/'.length)
+        const font = assets.fonts.get(name)
+        if (font !== undefined) return new Response(font.data, { headers: { 'Content-Type': `font/${font.format}` } })
         const variant = assets.images.get(name)?.variants[0]
         if (variant === undefined) return new Response(`No image named ${name}`, { status: 404 })
         const image = assets.images.get(name)

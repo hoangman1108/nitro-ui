@@ -38,7 +38,7 @@ test('production mode selects production React, Reconciler, Scheduler and JSX ru
 
 test('development is the default bundle mode', async () => {
   const modules = await bundledModules()
-  for (const name of ['react.development.js', 'react-reconciler.development.js', 'scheduler.development.js', 'react-jsx-runtime.development.js']) {
+  for (const name of ['react.development.js', 'react-reconciler.development.js', 'scheduler.development.js', 'react-jsx-dev-runtime.development.js']) {
     const included = modules.some(id => id.endsWith(`/${name}`))
     expect(included).toBe(true)
   }

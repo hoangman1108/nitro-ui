@@ -28,7 +28,7 @@ class HybridTimers : HybridTimersSpec(), AutoCloseable {
           val scheduler = owner.get() ?: return
           if (scheduler.timers[id] !== this) return
           if (repeats) scheduler.handler.postDelayed(this, delay) else scheduler.timers.remove(id)
-          callback.callOnUI()
+          callback.callOnUI(source = ErrorSource.TIMER)
         }
       }
     timers[id] = task

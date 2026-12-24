@@ -1,4 +1,8 @@
 public import NitroLayout
+internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUICallbacks
+internal import NitroUIErrorReporting
 public import UIKit
 
 /// The layout engine's node for one native view. The view's hybrid object owns its node.
@@ -14,6 +18,7 @@ public struct LayoutNode: ~Copyable {
 
   public let ref: NLNodeRef
   private let measureContext: MeasureContext?
+  private let sizeObserver = nitroui.CallbackStorage()
 
   /// Creates a node that takes its size from the `layout` prop and its children.
   public init() {
@@ -43,8 +48,19 @@ public struct LayoutNode: ~Copyable {
   /// Discards the measured size, so the next layout pass calls the measure function again.
   ///
   /// Call it when content that changes the size changes. The renderer runs layout at the end of each React update.
+  /// For a change outside a React update, such as typing, call ``View/invalidateLayout()`` on the view instead.
   public func markDirty() {
     NLMarkDirty(ref)
+  }
+
+  /// Lays out the tree that holds this node with the viewport of its last layout pass, if a node in it is dirty.
+  func layoutIfNeeded() {
+    // A size listener can schedule a React commit. Finish applying all frames before it runs.
+    let node = UnsafeMutableRawPointer(ref)
+    nitroui.runCallbackBatch(node) { pointer in
+      let ref = OpaquePointer(pointer)
+      NLLayoutIfNeeded(ref)
+    }
   }
 
   /// The padding and border on each edge in points, as of the last layout pass.
@@ -56,6 +72,28 @@ public struct LayoutNode: ~Copyable {
     let bottom = CGFloat(insets.bottom)
     let right = CGFloat(insets.right)
     return UIEdgeInsets(top: top, left: left, bottom: bottom, right: right)
+  }
+
+  private func sizeListeners() -> SizeListeners? {
+    guard let observer = sizeObserver.get() else { return nil }
+    return (observer as! SizeListeners)
+  }
+
+  private func clearSizeListeners() {
+    sizeObserver.set(nil)
+  }
+
+  func observeSize(of owner: any HybridViewSpec, listener: any Callback<Size, Void>) -> ListenerSubscription {
+    let listeners: SizeListeners
+    if let current = sizeListeners() {
+      listeners = current
+    } else {
+      listeners = SizeListeners(initialSize: owner.view.bounds.size)
+      sizeObserver.set(listeners)
+    }
+    return listeners.add(listener) { [weak owner] in
+      owner?.layoutNode.clearSizeListeners()
+    }
   }
 
   func bindFrameOwner(_ owner: any HybridViewSpec) {
@@ -73,8 +111,10 @@ public struct LayoutNode: ~Copyable {
       let frame = Frame(x: left, y: top, width: frameWidth, height: frameHeight)
       do {
         try view.setFrame(frame: frame)
+        let listeners = view.layoutNode.sizeListeners()
+        listeners?.emitIfChanged(view.view.bounds.size)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }

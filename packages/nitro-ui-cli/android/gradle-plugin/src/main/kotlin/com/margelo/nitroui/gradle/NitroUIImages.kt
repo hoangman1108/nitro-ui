@@ -21,14 +21,22 @@ abstract class NitroUIImages : DefaultTask() {
       copy.from(input) { source -> source.include("drawable-*/**", "font/**") }
       copy.into(output)
     }
-    // The native renderer resolves bundled assets by name at runtime.
+    // The native renderer resolves bundled assets by name at runtime, and so does code that uses app plugins' resources.
+    val keep = sortedSetOf("@drawable/nitro_image_*", "@drawable/nitro_webp_*", "@font/nitro_font_*")
+    val copied = project.fileTree(output) { tree -> tree.include("drawable-*/*", "font/*") }
+    for (file in copied.files) {
+      val name = file.name.substringBefore('.')
+      if (name.startsWith("nitro_")) continue
+      val type = if (file.parentFile.name == "font") "font" else "drawable"
+      keep.add("@$type/$name")
+    }
     val raw = File(output, "raw")
     raw.mkdirs()
     val keepFile = File(raw, "com_margelo_nitroui_assets.xml")
     keepFile.writeText(
       """
       <resources xmlns:tools="http://schemas.android.com/tools"
-          tools:keep="@drawable/nitro_image_*,@drawable/nitro_webp_*,@font/nitro_font_*" />
+          tools:keep="${keep.joinToString(",")}" />
       """.trimIndent(),
     )
     val drawables = File(output, "drawable")

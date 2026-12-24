@@ -7,7 +7,7 @@
 
 internal import NitroUIDevAppleCxx
 
-// TODO: Remove this file once the minimum supported Xcode includes https://github.com/swiftlang/swift/pull/93293.
+// TODO: Remove this file once react-nitro's minimum Xcode includes https://github.com/swiftlang/swift/pull/93293.
 // Works around https://github.com/swiftlang/swift/issues/93289: NitroUIDev-Swift.h gets the type metadata
 // of imported C++ types from their metadata accessors, which Swift emits as hidden.
 // NitroUIDev-Swift-Cxx-Umbrella.hpp renames those calls to these exported functions.

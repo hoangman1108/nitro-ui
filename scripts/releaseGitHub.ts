@@ -14,6 +14,7 @@ const types = new Map<string, Section>([
 ])
 // Commits with one of these as their type or area don't change the SDK that apps install, so the notes leave them out.
 const omitted = new Set(['chore', 'ci', 'docs', 'release', 'test', 'triage'])
+const releaseNotesConfig = z.strictObject({ omitPullRequests: z.array(z.number().int().positive()) })
 
 function git(...args: string[]): string {
   const output = execFileSync('git', args, { cwd: root, encoding: 'utf8' })
@@ -30,12 +31,7 @@ function areaTitle(scope: string | undefined): string {
   return firstLetter.toUpperCase() + scope.slice(1)
 }
 
-export async function releaseNotes(version: string) {
-  const tag = `v${version}`
-  const prerelease = version.includes('-')
-  const commit = git('rev-parse', 'HEAD')
-  const previous = git('describe', '--tags', '--first-parent', '--abbrev=0', '--match', 'v[0-9]*.[0-9]*.[0-9]*', '--exclude', tag, commit)
-  const history = git('log', '--no-merges', '--format=%H%x00%s%x00%b%x1e', `${previous}..${commit}`)
+export function formatReleaseCommits(history: string, omittedPullRequests: ReadonlySet<number>): string[] {
   const grouped = new Map<Section, Map<string, Area>>()
   for (const record of history.split('\x1e')) {
     const fields = record.trim()
@@ -45,13 +41,17 @@ export async function releaseNotes(version: string) {
     if (header === null) continue
     const [, type, scope, breaking, description] = header
     if (type === undefined || description === undefined) continue
+    const pr = / \(#(\d+)\)$/.exec(description)
+    if (pr !== null) {
+      const number = Number(pr[1])
+      if (omittedPullRequests.has(number)) continue
+    }
     // A scope like `renderer/list` lists the commit under a List subarea of Renderer.
     const [areaScope, subareaScope] = scope?.split('/', 2) ?? []
     if (omitted.has(type) || (areaScope !== undefined && omitted.has(areaScope))) continue
     const footer = /^BREAKING[ -]CHANGE: ([\s\S]*?)(?=^(?:[\w-]+|BREAKING CHANGE)(?:: | #)|(?![\s\S]))/m.exec(body)
     const detail = footer?.[1]?.trim()
     const section = breaking !== undefined || footer !== null ? 'Breaking changes' : types.get(type) ?? 'Other changes'
-    const pr = / \(#(\d+)\)$/.exec(description)
     const summary = description.replace(/ \(#\d+\)$/, '')
     const shortSha = sha.slice(0, 7)
     const link = pr === null ? `[${shortSha}](${url}/commit/${sha})` : `[#${pr[1]}](${url}/pull/${pr[1]})`
@@ -75,14 +75,7 @@ export async function releaseNotes(version: string) {
     areas.set(title, area)
     grouped.set(section, areas)
   }
-  const parts = []
-  const path = join(import.meta.dir, 'release-notes', `${version}.md`)
-  const context = Bun.file(path)
-  const exists = await context.exists()
-  if (exists) {
-    const contents = await context.text()
-    parts.push(contents.trim())
-  }
+  const parts: string[] = []
   for (const section of sections) {
     const areas = grouped.get(section)
     if (areas === undefined) continue
@@ -96,6 +89,35 @@ export async function releaseNotes(version: string) {
       }
     }
   }
+  return parts
+}
+
+export async function releaseNotes(version: string) {
+  const tag = `v${version}`
+  const prerelease = version.includes('-')
+  const commit = git('rev-parse', 'HEAD')
+  const previous = git('describe', '--tags', '--first-parent', '--abbrev=0', '--match', 'v[0-9]*.[0-9]*.[0-9]*', '--exclude', tag, commit)
+  const history = git('log', '--no-merges', '--format=%H%x00%s%x00%b%x1e', `${previous}..${commit}`)
+  const directory = join(import.meta.dir, 'release-notes')
+  const configPath = join(directory, `${version}.json`)
+  const configFile = Bun.file(configPath)
+  const hasConfig = await configFile.exists()
+  const omittedPullRequests = new Set<number>()
+  if (hasConfig) {
+    const contents: unknown = await configFile.json()
+    const config = releaseNotesConfig.parse(contents)
+    for (const number of config.omitPullRequests) omittedPullRequests.add(number)
+  }
+  const parts = []
+  const path = join(directory, `${version}.md`)
+  const context = Bun.file(path)
+  const exists = await context.exists()
+  if (exists) {
+    const contents = await context.text()
+    parts.push(contents.trim())
+  }
+  const commitNotes = formatReleaseCommits(history, omittedPullRequests)
+  parts.push(...commitNotes)
   if (parts.length > 0) parts.push('')
   parts.push(`[Full changelog](${url}/compare/${previous}...${tag})`)
   const notes = parts.join('\n')

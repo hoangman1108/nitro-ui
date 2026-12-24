@@ -50,6 +50,24 @@ abstract class HybridPanGestureRecognizerSpec: HybridGestureRecognizerSpec() {
   @get:Keep
   @set:DoNotStrip
   @set:Keep
+  abstract var shouldRecognizeSimultaneouslyWith: Callback<(recognizer: HybridPanGestureRecognizerSpec, other: HybridGestureRecognizerSpec) -> Boolean>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var shouldRequireFailureOf: Callback<(recognizer: HybridPanGestureRecognizerSpec, other: HybridGestureRecognizerSpec) -> Boolean>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var shouldBeRequiredToFailBy: Callback<(recognizer: HybridPanGestureRecognizerSpec, other: HybridGestureRecognizerSpec) -> Boolean>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
   abstract var onPan: Callback<(recognizer: HybridPanGestureRecognizerSpec, view: HybridViewSpec) -> Unit>?
 
   // Methods

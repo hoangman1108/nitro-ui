@@ -197,9 +197,9 @@ public final class HybridImageFactorySpec_cxx {
     }
   }
 
-  public class func loadFromSymbol(symbolName: String) -> bridge.Result_void_ {
+  public class func loadFromSymbol(symbolName: String, options: SymbolOptions?) -> bridge.Result_void_ {
     do {
-      let value = try HybridImageFactory.loadFromSymbol(symbolName: symbolName)
+      let value = try HybridImageFactory.loadFromSymbol(symbolName: symbolName, options: options)
       return bridge.Result_void_.withValue(value.getCxxWrapper().toUnsafe())
     } catch {
       return bridge.Result_void_.withError(error.toCpp())

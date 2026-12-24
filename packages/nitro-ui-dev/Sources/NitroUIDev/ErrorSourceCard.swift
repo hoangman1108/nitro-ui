@@ -16,6 +16,10 @@ final class ErrorSourceCard: UIView {
   private let arrow = UIImageView()
   private lazy var codeHeight = codeScroll.heightAnchor.constraint(equalToConstant: 0)
 
+  var showsMessage = true {
+    didSet { updateHeader() }
+  }
+
   init() {
     super.init(frame: .zero)
     if #available(iOS 26, *) {
@@ -104,12 +108,9 @@ final class ErrorSourceCard: UIView {
     message.text = report.summary
     message.textColor = report.textColor
     header.backgroundColor = accent.withAlphaComponent(0.04)
-    headerDivider.isHidden = report.source == nil
-    guard let source = report.source else {
-      codeScroll.isHidden = true
-      return
-    }
-    codeScroll.isHidden = false
+    codeScroll.isHidden = report.source == nil
+    updateHeader()
+    guard let source = report.source else { return }
     footer.isHidden = false
     editorLocation = source.editorLocation
     fileRow.isUserInteractionEnabled = editorLocation != nil
@@ -180,6 +181,13 @@ final class ErrorSourceCard: UIView {
 
   @objc private func openFile() {
     if let editorLocation { ErrorEditor.open(editorLocation) }
+  }
+
+  private func updateHeader() {
+    header.isHidden = showsMessage == false
+    headerDivider.isHidden = showsMessage == false || codeScroll.isHidden
+    // Without the message or code, the card has nothing to show.
+    isHidden = showsMessage == false && codeScroll.isHidden
   }
 
   func clear() {

@@ -1,0 +1,70 @@
+{
+  "name": "nitro-ui-material-symbols",
+  "version": "0.7.0",
+  "description": "Material Symbols for NitroUI images and tab bar icons, packaged at build time.",
+  "dependencies": {
+    "@material-symbols/svg-400": "0.50.0",
+    "oxc-walker": "^1.1.1",
+    "rolldown": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "nitro-ui-bundler": "workspace:*",
+    "nitro-ui-renderer": "workspace:*"
+  },
+  "peerDependencies": {
+    "nitro-ui-renderer": ">=0.5.0",
+    "@material-symbols/svg-100": ">=0.50.0",
+    "@material-symbols/svg-200": ">=0.50.0",
+    "@material-symbols/svg-300": ">=0.50.0",
+    "@material-symbols/svg-500": ">=0.50.0",
+    "@material-symbols/svg-600": ">=0.50.0",
+    "@material-symbols/svg-700": ">=0.50.0"
+  },
+  "peerDependenciesMeta": {
+    "@material-symbols/svg-100": {
+      "optional": true
+    },
+    "@material-symbols/svg-200": {
+      "optional": true
+    },
+    "@material-symbols/svg-300": {
+      "optional": true
+    },
+    "@material-symbols/svg-500": {
+      "optional": true
+    },
+    "@material-symbols/svg-600": {
+      "optional": true
+    },
+    "@material-symbols/svg-700": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc --noEmit -p bundler",
+    "names": "bun scripts/generateNames.ts"
+  },
+  "publishConfig": {
+    "tag": "latest",
+    "access": "public"
+  },
+  "type": "module",
+  "files": [
+    "src",
+    "bundler"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts"
+    },
+    "./bundler": "./bundler/index.ts",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/margelo/nitro-ui.git",
+    "directory": "packages/nitro-ui-material-symbols"
+  }
+}

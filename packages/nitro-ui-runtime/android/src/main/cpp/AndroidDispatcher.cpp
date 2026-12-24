@@ -1,5 +1,6 @@
 #include "AndroidDispatcher.hpp"
-#include <NitroModules/GlobalErrorHandler.hpp>
+#include <NitroUICallbacks/CallbackBatch.hpp>
+#include <NitroUIErrors/UncaughtErrorReporter.hpp>
 #include <NitroModules/NitroDefines.hpp>
 #include <NitroModules/ThreadUtils.hpp>
 #include <cassert>
@@ -60,7 +61,7 @@ void AndroidDispatcher::runAsync(std::function<void()>&& function) {
     try {
       dispatcher->withJSEntry(*dispatcher->_runtime, std::move(task));
     } catch (...) {
-      GlobalErrorHandler::reportError(ErrorSource::JSCallback, std::current_exception());
+      nitroui::UncaughtErrorReporter::report(ErrorSource::JSCallback, std::current_exception());
     }
   });
 }
@@ -78,8 +79,10 @@ void AndroidDispatcher::leaveJS(jsi::Runtime& runtime) noexcept {
 #ifdef NITRO_DEBUG
   assert(isOnDispatcher() && &runtime == _runtime && _entryDepth > 0);
 #endif
-  if (_entryDepth == 1)
+  if (_entryDepth == 1) {
+    if (nitroui::deferJSExit(*this, runtime)) return;
     drainMicrotasks(runtime);
+  }
   --_entryDepth;
 }
 
@@ -110,10 +113,10 @@ void AndroidDispatcher::drainMicrotasks(jsi::Runtime& runtime) noexcept {
       if (runtime.drainMicrotasks())
         return;
     } catch (...) {
-      GlobalErrorHandler::reportError(ErrorSource::Microtask, std::current_exception());
+      nitroui::UncaughtErrorReporter::report(ErrorSource::Microtask, std::current_exception());
     }
   }
   auto error = std::make_exception_ptr(std::runtime_error("Stopped draining microtasks after 255 attempts."));
-  GlobalErrorHandler::reportError(ErrorSource::Microtask, error);
+  nitroui::UncaughtErrorReporter::report(ErrorSource::Microtask, error);
 }
 } // namespace margelo::nitro::runtime

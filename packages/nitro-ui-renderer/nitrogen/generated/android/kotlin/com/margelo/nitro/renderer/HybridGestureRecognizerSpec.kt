@@ -41,7 +41,9 @@ abstract class HybridGestureRecognizerSpec: HybridObject() {
   abstract val state: GestureRecognizerState
 
   // Methods
-
+  @DoNotStrip
+  @Keep
+  abstract fun location(inView: HybridViewSpec): Point
 
   // Default implementation of `HybridObject.toString()`
   override fun toString(): String {

@@ -4,6 +4,9 @@
     "project": "NitroUI Example.xcodeproj",
     "scheme": "NitroUI Example"
   },
+  "bundler": {
+    "plugins": ["nitro-ui-material-symbols/bundler"]
+  },
   "harness": {
     "servers": [
       {

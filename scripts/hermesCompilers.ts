@@ -23,7 +23,12 @@ export async function compilerVersion() {
   const pin = execFileSync('git', ['rev-parse', 'HEAD:packages/nitro-hermes/hermes'], { cwd: root, encoding: 'utf8' })
   const revision = pin.trim()
   const recipe = createHash('sha256')
-  const inputs = ['scripts/build-shermes.ts', ...hosts.map(host => `compilers/${host}/package.json`)]
+  const inputs = [
+    'scripts/build-shermes.ts',
+    'scripts/hermes-2411.cmake',
+    'scripts/hermes-2411.patch',
+    ...hosts.map(host => `compilers/${host}/package.json`),
+  ]
   for (const input of inputs) {
     const path = join(root, input)
     // Windows checkouts may convert line endings, which must not change the version.

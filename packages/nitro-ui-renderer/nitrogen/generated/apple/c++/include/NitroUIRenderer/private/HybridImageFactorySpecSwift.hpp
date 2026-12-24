@@ -65,7 +65,7 @@ namespace margelo::nitro::renderer {
     static ::NitroUIRenderer::HybridImageSpec_cxx loadFromResources(const swift::String& name);
     static Promise<::NitroUIRenderer::HybridImageSpec_cxx> loadFromResourcesAsync(const swift::String& name);
     static bool hasResource(const swift::String& name);
-    static ::NitroUIRenderer::HybridImageSpec_cxx loadFromSymbol(const swift::String& symbolName);
+    static ::NitroUIRenderer::HybridImageSpec_cxx loadFromSymbol(const swift::String& symbolName, const swift::Optional<::NitroUIRenderer::SymbolOptions>& options);
     static ::NitroUIRenderer::HybridImageSpec_cxx loadFromRawPixelData(const ::NitroUIRenderer::RawPixelData& data, const swift::Optional<bool>& allowGpu);
     static Promise<::NitroUIRenderer::HybridImageSpec_cxx> loadFromRawPixelDataAsync(const ::NitroUIRenderer::RawPixelData& data, const swift::Optional<bool>& allowGpu);
     static ::NitroUIRenderer::HybridImageSpec_cxx loadFromEncodedImageData(const ArrayBuffer& data);

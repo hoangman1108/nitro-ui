@@ -101,11 +101,11 @@ open class NitroViewGroup(context: Context) : ViewGroup(context), GestureHost {
 
   override var observeTouch: ((MotionEvent) -> Unit)? = null
 
+  override var touchArbiter: TouchArbiter? = null
+
   override fun dispatchTouchEvent(event: MotionEvent): Boolean {
     if (!isEnabled) return false
-    observeTouch?.invoke(event)
-    val handled = super.dispatchTouchEvent(event)
-    return handled || observeTouch != null
+    return dispatchObserved(event) { super.dispatchTouchEvent(it) }
   }
 
   override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -117,8 +117,6 @@ open class NitroViewGroup(context: Context) : ViewGroup(context), GestureHost {
     clipChildren = false
     clipToPadding = false
   }
-
-  internal var measuresChildren = true
 
   override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
     val state = tag as ViewState
@@ -134,27 +132,47 @@ open class NitroViewGroup(context: Context) : ViewGroup(context), GestureHost {
         (desiredHeight * density).roundToInt()
       else MeasureSpec.getSize(heightMeasureSpec)
     setMeasuredDimension(width, height)
-    if (!measuresChildren) return
+    val framed = framedView
+    if (framed != null) {
+      // Views get their frames parent first, so the children still have the frames from before this update.
+      // A TextView measured at a width of 0 puts one character on each line, which is slow for long text.
+      if (framed !== this && isLayoutRequested) deferredLayouts.add(this)
+      return
+    }
     for (index in 0 until childCount) {
       val child = getChildAt(index)
       val state = child.tag as ViewState
-      val pixelWidth = (state.layoutFrame.width * state.density).roundToInt()
-      val pixelHeight = (state.layoutFrame.height * state.density).roundToInt()
-      val width = pixelWidth.coerceAtLeast(0)
-      val height = pixelHeight.coerceAtLeast(0)
-      val widthSpec = MeasureSpec.makeMeasureSpec(width, MeasureSpec.EXACTLY)
-      val heightSpec = MeasureSpec.makeMeasureSpec(height, MeasureSpec.EXACTLY)
+      val widthSpec = MeasureSpec.makeMeasureSpec(state.pixelWidth, MeasureSpec.EXACTLY)
+      val heightSpec = MeasureSpec.makeMeasureSpec(state.pixelHeight, MeasureSpec.EXACTLY)
       child.measure(widthSpec, heightSpec)
     }
   }
 
   override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+    val framed = framedView
+    // Below the framed view the children were not measured. They keep their layout requests for the traversal
+    // that measures them.
+    if (framed != null && framed !== this) return
     for (index in 0 until childCount) {
       val child = getChildAt(index)
       val state = child.tag as ViewState
-      val x = (state.layoutFrame.x * state.density).roundToInt()
-      val y = (state.layoutFrame.y * state.density).roundToInt()
+      val x = state.pixelLeft
+      val y = state.pixelTop
+      // Laying out a child clears its layout request. A new child gets its own frame next. A group that was laid
+      // out before has its request for a view below it, which this pass does not reach.
+      if (framed != null && state.wasLaidOut && child is ViewGroup && child.isLayoutRequested) {
+        deferredLayouts.add(child)
+      }
+      state.wasLaidOut = true
       child.layout(x, y, x + child.measuredWidth, y + child.measuredHeight)
     }
+  }
+
+  internal companion object {
+    /** The view `ViewState.setFrame` is measuring and laying out, on the UI thread. */
+    var framedView: View? = null
+
+    /** Views below the framed view whose layout request this pass cleared without reaching their children. */
+    val deferredLayouts = ArrayList<View>()
   }
 }

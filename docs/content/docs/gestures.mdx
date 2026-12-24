@@ -36,16 +36,102 @@ Use `useMemo` to keep the recognizer attached across renders. The array can be i
 
 For a press effect that returns to its starting scale on both release and cancellation, see [Animations](/docs/animations#animate-a-press).
 
+## Read where the touch is
+
+Every recognizer has `location(view)`, which returns the touch position in that view's coordinates. With several touches, it returns their centroid. A multi-finger tap keeps the centroid from just before the first finger lifted.
+
+`allowableMovement` limits movement only until a long press begins. After that, the press keeps reporting changes as the finger moves, even outside the view. This lets you pick up an item and drag it in the same touch.
+
+```ts
+const press = new LongPressGestureRecognizer()
+press.onLongPress = (recognizer, view) => {
+  if (recognizer.state !== GestureRecognizerState.Changed) return
+  const { x, y } = recognizer.location(view)
+  moveItem(x, y)
+}
+```
+
+For a button that uses a long press with `minimumPressDuration = 0`, check the release position before firing its action.
+
+```ts
+press.onLongPress = (recognizer, view) => {
+  if (recognizer.state !== GestureRecognizerState.Ended) return
+  const { x, y } = recognizer.location(view)
+  const { width, height } = view.getFrame()
+  if (x >= 0 && x < width && y >= 0 && y < height) onPress()
+}
+```
+
 ## Decide whether to recognize a gesture
 
 Set `gestureRecognizerShouldBegin` on a tap, pan, or long press to decide whether to recognize it. It runs synchronously once the recognizer meets its requirements: on the final tap, when a drag crosses the movement threshold, or when a press reaches its minimum duration. Returning `false` fails that attempt and skips the gesture's event callback. Omit the predicate to accept gestures normally.
 
-The Animations example accepts a drag on the box when it starts horizontally. Vertical drags can scroll the surrounding view.
+## Handle drags inside scrolling content
+
+By default, a pan on a child of a `ScrollView` or `List` takes the drag once it begins, even along the scroll axis. On Android this changes how one-finger drags work. Previously, a vertical scroll could take the touch before the child's pan had a chance to begin.
+
+For a **reorder handle**, attach the pan to the handle alone. Dragging the handle moves the item if your `onPan` updates its position. Dragging the rest of the row scrolls the list.
+
+For a **swipe action** on a whole row in a vertical list, accept only drags that start mostly horizontally. The recognizer checks the direction when the drag first crosses the movement threshold. Returning `false` leaves the vertical drag to the list. Changing direction later doesn't transfer an active pan to the list.
 
 ```ts
+import { PanGestureRecognizer } from 'nitro-ui-renderer'
+
 const pan = new PanGestureRecognizer()
 pan.gestureRecognizerShouldBegin = (recognizer, view) => {
   const { x, y } = recognizer.translation(view)
-  return Math.abs(x) > Math.abs(y)
+  const horizontal = Math.abs(x)
+  const vertical = Math.abs(y)
+  return horizontal > vertical
 }
 ```
+
+## Relate gestures to each other
+
+Gestures are exclusive, as in UIKit. When one recognizes, the gestures it competes with in the same touch fail, and a view's gesture recognizes before its ancestors' gestures. Three callbacks on taps, pans, and long presses relate a gesture to another one. They match the `UIGestureRecognizerDelegate` methods of the same names, run synchronously, and receive the gesture first and the other gesture second.
+
+| Callback | Return `true` when |
+| --- | --- |
+| `shouldRecognizeSimultaneouslyWith` | Both gestures can recognize at the same time. A `true` from either gesture is enough. |
+| `shouldRequireFailureOf` | This gesture waits for `other` to fail before it recognizes. |
+| `shouldBeRequiredToFailBy` | `other` waits for this gesture to fail before it recognizes. |
+
+Keep these callbacks cheap and return the same answer throughout a gesture. Android reuses the result for each pair of recognizers during the attempt.
+
+Compare `other` with `===`. Here a single tap opens an item only after the double tap has failed. A double tap likes the item without opening it.
+
+```ts
+import { TapGestureRecognizer, type GestureRelation } from 'nitro-ui-renderer'
+
+function waitForTap(target: TapGestureRecognizer): GestureRelation<TapGestureRecognizer> {
+  return (_, other) => other === target
+}
+
+const like = new TapGestureRecognizer()
+like.numberOfTapsRequired = 2
+const open = new TapGestureRecognizer()
+open.shouldRequireFailureOf = waitForTap(like)
+```
+
+Declare the relationship on one side. The helper above captures only the target. If two recognizers capture each other in their callbacks, they can keep each other alive after unmount. Detaching a recognizer preserves its callbacks for reuse. Clear the relationship or call `dispose()` on recognizers you own when you are finished with them.
+
+A `ScrollView` exposes the gesture that scrolls it as `panGestureRecognizer`. Relate a gesture in its content to it. This pan keeps reporting while the page scrolls:
+
+```tsx
+const scrollView = useRef<ScrollViewRef>(null)
+const pan = useMemo(() => {
+  const recognizer = new PanGestureRecognizer()
+  recognizer.shouldRecognizeSimultaneouslyWith = (_, other) => other === scrollView.current?.panGestureRecognizer
+  return recognizer
+}, [])
+
+<ScrollView ref={scrollView}>
+  <ScrollViewContent>
+    <View gestureRecognizers={[pan]} />
+  </ScrollViewContent>
+</ScrollView>
+```
+
+Set `panGestureRecognizer.isEnabled` to `false` to stop drags from scrolling the view. The scroll view owns this recognizer. Do not dispose it or attach it to another view. A `List` does not expose a `panGestureRecognizer`.
+
+On Android a scroll view has no gesture of its own, so `panGestureRecognizer` begins when the scroll view takes the drag from its content, and fails when the drag ends without scrolling or the content cannot scroll. A gesture that recognizes simultaneously with it also lets other scrolling ancestors, such as a `List`, take the drag.

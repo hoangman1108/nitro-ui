@@ -1,12 +1,14 @@
 internal import Foundation
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import NitroUIRenderer
 internal import UIKit
 
 final class HybridNavigationStack: HybridNavigationStackSpec {
   typealias AllowedChildrenType = HybridNavigationScreen
 
-  let view = UIView()
+  let view = NavigationStackHostView()
   let layoutNode = LayoutNode()
   var parentReference: (any HybridViewSpec)?
   var gestureRecognizers: [any HybridGestureRecognizerSpec] = []
@@ -23,6 +25,7 @@ final class HybridNavigationStack: HybridNavigationStackSpec {
 
   override init() throws {
     try super.init()
+    view.onAttach = { [weak self] in self?.updateModals(animated: false) }
     navigationController.delegate = delegate
     delegate.onWillShow = { [weak self] controller, animated in
       guard let self else { return }
@@ -42,6 +45,7 @@ final class HybridNavigationStack: HybridNavigationStackSpec {
     view.addSubview(navigationController.view)
     navigationController.didMove(toParent: parentController)
     delegate.updatePopGestures(in: navigationController)
+    updateModals(animated: false)
   }
 
   func removeFromParent() throws {
@@ -131,6 +135,7 @@ final class HybridNavigationStack: HybridNavigationStackSpec {
       kept += 1
     }
     guard kept < presentedModals.count else {
+      guard navigationController.viewIfLoaded?.window != nil else { return }
       present(Array(modals.dropFirst(kept)), animated: animated)
       return
     }
@@ -183,8 +188,21 @@ final class HybridNavigationStack: HybridNavigationStackSpec {
       do {
         try listener.callSync(removedCountValue)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
+    }
+  }
+}
+
+final class NavigationStackHostView: UIView {
+  var onAttach: (() -> Void)?
+
+  override func didMoveToWindow() {
+    super.didMoveToWindow()
+    guard window != nil else { return }
+    DispatchQueue.main.async { [weak self] in
+      guard let self, self.window != nil else { return }
+      self.onAttach?()
     }
   }
 }

@@ -31,6 +31,7 @@
 #include <NitroUIRenderer/private/HybridTextInputSpecSwift.hpp>
 #include <NitroUIRenderer/private/HybridViewSpecSwift.hpp>
 #include <NitroUIRenderer/private/HybridViewControllerSpecSwift.hpp>
+#include <NitroUIRenderer/private/HybridViewSizeObserverSpecSwift.hpp>
 #include <NitroUIRenderer/private/HybridWindowSpecSwift.hpp>
 #include <NitroUIRenderer/private/HybridWindowSceneSpecSwift.hpp>
 
@@ -62,6 +63,7 @@ namespace margelo::nitro::renderer {
     HybridClassRegistry::registerHybridClass("renderer.TextInput", HybridTextInputSpecSwift::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.View", HybridViewSpecSwift::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.ViewController", HybridViewControllerSpecSwift::Class::get());
+    HybridClassRegistry::registerHybridClass("renderer.ViewSizeObserver", HybridViewSizeObserverSpecSwift::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.Window", HybridWindowSpecSwift::Class::get());
     HybridClassRegistry::registerHybridClass("renderer.WindowScene", HybridWindowSceneSpecSwift::Class::get());
   }

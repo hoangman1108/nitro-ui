@@ -16,6 +16,9 @@ public protocol HybridPanGestureRecognizerSpec_protocol: HybridPanGestureRecogni
   var maximumNumberOfTouches: Double { get set }
   var minimumNumberOfTouches: Double { get set }
   var gestureRecognizerShouldBegin: (any Callback<(/* recognizer */ (any HybridPanGestureRecognizerSpec), /* view */ (any HybridViewSpec)), Bool>)? { get set }
+  var shouldRecognizeSimultaneouslyWith: (any Callback<(/* recognizer */ (any HybridPanGestureRecognizerSpec), /* other */ (any HybridGestureRecognizerSpec)), Bool>)? { get set }
+  var shouldRequireFailureOf: (any Callback<(/* recognizer */ (any HybridPanGestureRecognizerSpec), /* other */ (any HybridGestureRecognizerSpec)), Bool>)? { get set }
+  var shouldBeRequiredToFailBy: (any Callback<(/* recognizer */ (any HybridPanGestureRecognizerSpec), /* other */ (any HybridGestureRecognizerSpec)), Bool>)? { get set }
   var onPan: (any Callback<(/* recognizer */ (any HybridPanGestureRecognizerSpec), /* view */ (any HybridViewSpec)), Void>)? { get set }
 
   // Methods

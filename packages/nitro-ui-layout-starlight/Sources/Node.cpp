@@ -64,6 +64,25 @@ void apply(NLNode& node, const NLNode& root) {
   }
 }
 
+void solve(NLNode& root, const sl::Constraints& viewport) {
+  root.previousConstraints = viewport;
+  const bool hasWidth = viewport[sl::kHorizontal].Mode() == SLMeasureModeDefinite;
+  const bool hasHeight = viewport[sl::kVertical].Mode() == SLMeasureModeDefinite;
+  sl::Constraints constraints = viewport;
+  if (!hasWidth || !hasHeight) {
+    // Intrinsic portal roots use constraints supplied by their native view.
+    root.UpdateConstraintsForViewport(constraints);
+    if (hasWidth)
+      constraints[sl::kHorizontal] = viewport[sl::kHorizontal];
+    if (hasHeight)
+      constraints[sl::kVertical] = viewport[sl::kVertical];
+  }
+  root.SetRoot(&root);
+  auto* box = root.GetBoxInfo();
+  box->InitializeBoxInfo(constraints, root, root.GetLayoutConfigs());
+  root.ReLayoutWithConstraints(constraints);
+}
+
 } // namespace
 
 NLNode::NLNode(float pixelsPerPoint) : LayoutObject(layoutConfig()), style(defaultStyle()) {
@@ -184,24 +203,22 @@ void NLSolve(NLNodeRef root, float width, float height) {
     viewport[sl::kHorizontal] = sl::OneSideConstraint::Definite(width);
   if (std::isfinite(height))
     viewport[sl::kVertical] = sl::OneSideConstraint::Definite(height);
+  root->hasViewport = true;
   if (!root->IsDirty() && viewport == root->previousConstraints)
     return;
-  root->previousConstraints = viewport;
-  sl::Constraints constraints = viewport;
-  if (!std::isfinite(width) || !std::isfinite(height)) {
-    // Intrinsic portal roots use constraints supplied by their native view.
-    root->UpdateConstraintsForViewport(constraints);
-    if (std::isfinite(width))
-      constraints[sl::kHorizontal] = viewport[sl::kHorizontal];
-    if (std::isfinite(height))
-      constraints[sl::kVertical] = viewport[sl::kVertical];
-  }
-  root->SetRoot(root);
-  auto* box = root->GetBoxInfo();
-  box->InitializeBoxInfo(constraints, *root, root->GetLayoutConfigs());
-  root->ReLayoutWithConstraints(constraints);
+  solve(*root, viewport);
 }
 
 void NLApplyLayout(NLNodeRef root) {
+  apply(*root, *root);
+}
+
+void NLLayoutIfNeeded(NLNodeRef node) {
+  auto* root = node;
+  while (auto* parent = NLParent(root))
+    root = parent;
+  if (!root->hasViewport || !root->IsDirty())
+    return;
+  solve(*root, root->previousConstraints);
   apply(*root, *root);
 }

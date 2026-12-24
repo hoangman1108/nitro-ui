@@ -1,0 +1,7 @@
+{
+  "environment": "bare",
+  "cxxNamespace": ["app", "benchmarkdriver"],
+  "apple": { "moduleName": "BenchmarkDriver" },
+  "android": { "namespace": ["app", "benchmarkdriver"], "cxxLibName": "BenchmarkDriver" },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

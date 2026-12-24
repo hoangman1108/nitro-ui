@@ -7,6 +7,11 @@ from pathlib import Path
 import subprocess
 import time
 
+WORKLOADS = ["mount", "update", "list-equivalent-update", "text-update-label", "text-update-core-text", "memoized-rerender", "symbol-update"]
+INTERACTIONS = ["self-sizing-input"]
+# The commit after each display link callback draws that callback's edit. A frame that draws two edits counts once.
+TYPED_CHARACTERS = 29
+
 
 class ReportHandler(BaseHTTPRequestHandler):
     def do_POST(self):
@@ -46,15 +51,25 @@ def verify(report):
     framework = report["frameworkId"]
     if len(framework) != 64:
         raise ValueError("Missing compiled Static Hermes framework identity")
-    names = ["mount", "update", "list-equivalent-update", "text-update-label", "text-update-core-text"]
     tests = [(test["name"], test["status"], test["errors"]) for test in report["tests"]]
-    if tests != [([name], "passed", []) for name in names]:
+    if tests != [([name], "passed", []) for name in WORKLOADS + INTERACTIONS]:
         raise ValueError(f"Expected all renderer workloads to pass: {tests}")
     windows = report["windows"]
-    if [window["name"] for window in windows] != names:
+    if [window["name"] for window in windows] != WORKLOADS:
         raise ValueError("Missing or unexpected SDK timing windows")
+    interactions = report["interactions"]
+    if [interaction["window"]["name"] for interaction in interactions] != INTERACTIONS:
+        raise ValueError("Missing or unexpected native interaction windows")
+    for interaction in interactions:
+        edit_frames = interaction["editFrames"]
+        late_frames = interaction["lateFrames"]
+        # A late frame is a reading, not a failure, so a paired run completes and shows it for both arms.
+        if not 1 <= edit_frames <= TYPED_CHARACTERS or not 0 <= late_frames <= edit_frames:
+            raise ValueError(f"Invalid frame counts for the typed edits: {interaction}")
+    # iOS runs JavaScript on the main thread, where the native driver also measures.
+    windows = windows + [interaction["window"] for interaction in interactions]
     if len({window["threadId"] for window in windows}) != 1:
-        raise ValueError("The workloads ran on different Hermes threads")
+        raise ValueError("The workloads ran on different threads")
     for window in windows:
         if window["threadId"] <= 0 or window["elapsedMs"] <= 0 or window["threadCpuMs"] <= 0:
             raise ValueError(f"Missing SDK thread timing: {window}")
@@ -77,7 +92,7 @@ def main():
             contents = json.dumps(report, indent=2, allow_nan=False)
             (args.output / f"launch-{launch}.json").write_text(contents + "\n")
             verify(report)
-            print(f"Launch {launch}: {report['windows']}", flush=True)
+            print(f"Launch {launch}: {report['windows']} {report['interactions']}", flush=True)
 
 
 if __name__ == "__main__":

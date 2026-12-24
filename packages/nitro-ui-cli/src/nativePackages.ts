@@ -6,5 +6,6 @@ export const nativePackages = [
   { name: 'nitro-networking', files: ['Package.swift', 'Sources', 'nitrogen/generated', 'android', 'third-party'] },
   { name: 'nitro-ui-renderer', files: ['Package.swift', 'Sources', 'nitrogen/generated', 'android'] },
   { name: 'nitro-ui-navigation', files: ['Package.swift', 'Sources', 'nitrogen/generated', 'android'] },
+  { name: 'nitro-ui-swiftui', files: ['Package.swift', 'ios', 'nitrogen/generated'] },
   { name: 'nitro-ui-runtime', files: ['Package.swift', 'Sources', 'android'] },
 ]

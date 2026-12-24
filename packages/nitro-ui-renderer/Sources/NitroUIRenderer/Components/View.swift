@@ -32,6 +32,22 @@ public extension View {
     return parentReference
   }
 
+  /// Discards the measured size and lays the view's tree out again before the next frame is drawn, so the new frames
+  /// reach the screen with the content that caused them.
+  ///
+  /// Call it on the main thread when the content's size changes outside a React update, such as when the user types.
+  /// The pass runs in the next turn of the run loop, or in the layout phase of the commit that draws the frame if
+  /// that comes first. A request made during that layout phase, such as from `layoutSubviews`, is laid out in the
+  /// same commit.
+  /// Call it only when the content's size changed, not every time the view receives a frame in `setFrame` or
+  /// `layoutSubviews`. A view that asks for layout again after every pass is put off to the next turn of the run
+  /// loop, and Debug builds report it.
+  /// In a prop setter ``LayoutNode/markDirty()`` is enough, because the renderer runs layout at the end of the update.
+  func invalidateLayout() {
+    layoutNode.markDirty()
+    LayoutRequests.shared.add(self)
+  }
+
   //MARK: Props
   
   private var styledContent: UIView {
@@ -51,14 +67,7 @@ public extension View {
   }
 
   func setBackgroundColor(color: Double?) throws {
-    guard let color else {
-      view.backgroundColor = nil
-      return
-    }
-    guard let rgba = UInt32(exactly: color) else {
-      throw RuntimeError("Invalid background color \(color): expected an integer between 0 and 0xffffffff in 0xRRGGBBAA format.")
-    }
-    view.backgroundColor = UIColor(rgba: rgba)
+    view.backgroundColor = try color.map(UIColor.init(rgba:))
   }
 
   var opacity: Double {
@@ -96,15 +105,8 @@ public extension View {
   }
   
   func setBorderColor(color: Double?) throws {
-    guard let color else {
-      styledContent.layer.borderColor = nil
-      return;
-    }
-    
-    guard let rgba = UInt32(exactly: color) else {
-      throw RuntimeError("Invalid background color \(color): expected an integer between 0 and 0xffffffff in 0xRRGGBBAA format.")
-    }
-    styledContent.layer.borderColor = UIColor(rgba: rgba).cgColor
+    let uiColor = try color.map(UIColor.init(rgba:))
+    styledContent.layer.borderColor = uiColor?.cgColor
   }
   
   var cornerRadius: Double {
@@ -282,6 +284,10 @@ public extension View where Self: HybridViewSpec {
   //MARK: Gestures
   func setGestureRecognizers(gestureRecognizers: [any HybridGestureRecognizerSpec]?) throws {
     let nextGestureRecognizers = gestureRecognizers ?? []
+    // UIKit owns a scroll view's pan. Adding it to another view would take scrolling away from the scroll view.
+    if nextGestureRecognizers.contains(where: { $0 is HybridScrollPanGestureRecognizer }) {
+      throw RuntimeError("A scroll view's panGestureRecognizer cannot be attached to a view.")
+    }
     for gesture in self.gestureRecognizers {
       let recognizer = gesture.gestureRecognizer
       view.removeGestureRecognizer(recognizer)

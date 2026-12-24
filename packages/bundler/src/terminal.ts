@@ -27,7 +27,7 @@ function logo() {
 }
 
 export function startTerminal(
-  entry: string,
+  root: string,
   ios: IOSProject,
   actions: { reload(): void; toggleDevMenu(): void; close(): Promise<void> },
 ) {
@@ -76,12 +76,12 @@ ${logo()}
     building = true
     try {
       if (text === 'i') {
-        const build = await buildIOS(entry, ios, controller.signal)
+        const build = await buildIOS(root, ios, controller.signal)
         await installIOS(build, controller.signal)
         await openIOS(build, controller.signal)
-      } else if (text === 'I') await openIOS(await lastIOSBuild(entry, ios, controller.signal), controller.signal)
-      else if (text === 'a') await buildAndOpenAndroid(entry, controller.signal)
-      else await openAndroid(entry, controller.signal)
+      } else if (text === 'I') await openIOS(await lastIOSBuild(root, ios, controller.signal), controller.signal)
+      else if (text === 'a') await buildAndOpenAndroid(root, controller.signal)
+      else await openAndroid(root, controller.signal)
     } catch (error) {
       if (controller.signal.aborted === false) console.error(error)
     } finally {

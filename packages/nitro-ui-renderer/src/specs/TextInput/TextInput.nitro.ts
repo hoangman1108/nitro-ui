@@ -29,6 +29,8 @@ export declare class TextInput extends View {
    * Replaces the text without emitting a native edit event. Equal values are ignored.
    * Preserves the selection within the new text's bounds and defers replacement
    * until keyboard composition finishes.
+   * Outside a React update the input lays itself out before the next draw, so
+   * {@linkcode View.getFrame} still returns the previous frame right after this call.
    */
   setText(text: string): void
   /**
@@ -48,8 +50,9 @@ export declare class TextInput extends View {
   /** Observes native selection or marked-text changes, including changes without a text edit. */
   addOnSelectionChangedListener(listener: (change: TextInputChange) => void): ListenerSubscription
   /**
-   * Requests a renderer layout pass when text or placeholder measurement changes.
-   * Includes programmatic updates. Remove the subscription when observation ends.
+   * Observes changes to the text or placeholder that can change the input's measured size.
+   * Includes programmatic updates. The input lays itself out; the listener only reports the change.
+   * Remove the subscription when observation ends.
    * @internal
    */
   addOnLayoutInvalidatedListener(listener: () => void): ListenerSubscription

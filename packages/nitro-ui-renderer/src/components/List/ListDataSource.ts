@@ -26,7 +26,7 @@ function isValidDimension(dimension: number | undefined): boolean {
   return dimension === undefined || (Number.isFinite(dimension) && dimension >= 0)
 }
 
-/** Content comparisons used by {@linkcode createListDataSource}. */
+/** Content comparisons used by a {@linkcode ListDataSource}. */
 export interface ListDataSourceConfig<Types> {
   /**
    * Return true to skip updating a retained row's content. Without a comparison,
@@ -60,7 +60,10 @@ export interface ListDataSourceSnapshot<Types> {
  * A source may feed multiple lists. Unmounting removes only that list's subscription.
  * Call {@linkcode release} to explicitly empty and invalidate a source that is still
  * referenced. Component-owned sources can otherwise be garbage collected.
- * @see {@linkcode createListDataSource}
+ * @example
+ * const source = new ListDataSource<{ message: { text: string } }>()
+ * source.replaceData([{ key: 'first', type: 'message', data: { text: 'Hello' } }])
+ * source.insertItem(1, { key: 'second', type: 'message', data: { text: 'World' } })
  */
 export class ListDataSource<Types> {
   private snapshot: ListDataSourceSnapshot<Types> = {
@@ -281,17 +284,4 @@ export class ListDataSource<Types> {
       listener(snapshot)
     }
   }
-}
-
-/**
- * Creates an empty, JavaScript-owned {@linkcode ListDataSource}.
- * @example
- * const source = createListDataSource<{ message: { text: string } }>()
- * source.replaceData([{ key: 'first', type: 'message', data: { text: 'Hello' } }])
- * source.insertItem(1, { key: 'second', type: 'message', data: { text: 'World' } })
- */
-export function createListDataSource<Types>(
-  config: ListDataSourceConfig<Types> = {},
-): ListDataSource<Types> {
-  return new ListDataSource<Types>(config)
 }

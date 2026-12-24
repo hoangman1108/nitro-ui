@@ -20,7 +20,6 @@ export type ScaleStyleProps = {
   scale?: number;
   scaleX?: number;
   scaleY?: number;
-  scaleZ?: number;
 };
 
 export type RotationStyleProps = {

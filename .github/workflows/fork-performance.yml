@@ -131,7 +131,7 @@ jobs:
           bun install --frozen-lockfile --ignore-scripts
           python3 -I scripts/performance/prepare.py "$PWD" baseline
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
-      - uses: margelo/adc@09956980c08fe6790198c721fc0a9da500778407 # v0.5.1
+      - uses: margelo/adc@422653c134ae6a5d49452a4fcfd1889e1ba3d90d # v0.5.1 plus margelo/adc#4 and margelo/adc#5, which adds the architecture input
         with:
           api-key: ${{ secrets.ADC_API_KEY }}
           name: /check PR ${{ github.event.issue.number }} ${{ github.run_id }}
@@ -140,6 +140,10 @@ jobs:
           width: '720'
           height: '1600'
           dpi: '320'
+          # The APKs contain arm64-v8a libraries only, and ADC also runs x86_64 phones.
+          architecture: arm64
+          # ADC ends a queued lease after 900 s. Waiting a little longer puts its reason in the log.
+          provision-timeout-seconds: '960'
           command: |
             marker=$(cat /proc/sys/kernel/random/uuid)
             printf '::stop-commands::%s\n' "$marker"

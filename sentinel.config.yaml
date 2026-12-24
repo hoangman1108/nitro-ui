@@ -1,0 +1,42 @@
+# Sentinel settings for this repository. `/verify` installs the build that
+# .github/workflows/sentinel-verify-build.yml uploads for the pull request's head.
+verify_target:
+  app:
+    bundle_id: com.margelo.NitroUI-Example
+    platform: ios
+    device: iPhone 17
+  build:
+    workflow: sentinel-verify-build.yml
+    artifact: ios-simulator-app
+  # Run on every /verify, whatever the pull request changes: a smoke test of the app.
+  checks:
+    - title: App starts on Home
+      text: "The app starts on the Examples tab's Home screen with no red error screen, and its first row reads 'Scroll content offsets'."
+    - title: Three tabs
+      text: "The floating tab bar shows the tabs Examples, Typography and Split, and each opens its own screen."
+    - title: Home row and back
+      text: "On Home, tapping the 'Platform select' row opens the Platform select screen, showing 'Hello from iOS', and the header's back button returns to Home."
+    - title: Modal opens and closes
+      text: "On Home, tapping the 'Modal' row opens a modal with the rows Open another modal, Close, Close all and Replace, and its Close row returns to Home."
+    - title: Split notes
+      text: "On the Split tab, the list of notes reads River walk, Market list, Trip ideas and Reading notes, and tapping River walk opens a screen titled 'River walk'."
+
+verify:
+  # Upstream's iOS build job takes 20 to 46 minutes on this runner.
+  max_build_wait_minutes: 90
+  # Checks written from the pull request; a small app, so a few are enough.
+  max_pr_checks: 5
+
+# Who may start a review or `/verify` here. The id pins each entry to its account, so a renamed
+# login cannot be taken over (`gh api users/<login> --jq .id`).
+reviewers:
+  - { login: mrousavy, id: 15199031 }
+  - { login: hannojg, id: 16821682 }
+  - { login: DaveyEke, id: 157598952 }
+  - { login: lauridskern, id: 8788856 }
+  - { login: patrickkabwe, id: 64147010 }
+  - { login: riteshshukla04, id: 75062358 }
+  - { login: kirillzyusko, id: 22820318 }
+  - { login: artus9033, id: 10586109 }
+  - { login: ArekChr, id: 24796318 }
+  - { login: marcinszalski-callstack, id: 264969103 }

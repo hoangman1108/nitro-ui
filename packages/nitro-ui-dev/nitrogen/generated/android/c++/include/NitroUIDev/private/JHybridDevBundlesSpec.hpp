@@ -14,13 +14,13 @@
 #include <NitroUIDev/private/JHybridDevBundlesSpecJavaPart.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
 #include <NitroModules/JSIConverter+JString.hpp>
-#include <NitroModules/JNIConverter+Primitives.hpp>
-#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <NitroUIDev/private/JCallback_void_std__string_bool.hpp>
-#include <NitroModules/JNIConverter+Callback.hpp>
-#include <NitroUIDev/private/JCallback_void.hpp>
 #include <NitroModules/JNIConverter+Optional.hpp>
 #include <NitroModules/JSIConverter+JOptional.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
+#include <NitroUIDev/private/JCallback_void_std__string.hpp>
+#include <NitroModules/JNIConverter+Callback.hpp>
+#include <NitroUIDev/private/JCallback_void.hpp>
 #include <NitroUIDev/private/JHybridDevBundlesSpec.hpp>
 
 namespace margelo::nitro::dev {
@@ -76,10 +76,11 @@ namespace margelo::nitro::dev {
   public:
     // Constructor and static members
     static jni::local_ref<jni::JString> getServerURL();
-    static jboolean isSavedBundle();
+    static jni::local_ref<JOptional<jni::JString>> getBundleID();
+    static jboolean isOfflineBundle();
     static jboolean hasAppBundle();
-    static void showLauncher(const jni::local_ref<JCallback<margelo::nitro::dev::JCallback_void_std__string_bool::JavaPart>>& onOpen, const jni::local_ref<JOptional<JCallback<margelo::nitro::dev::JCallback_void::JavaPart>>>& onClose);
-    static void openAfterRestart(const jni::local_ref<jni::JString>& serverURL, jboolean useSavedBundle);
+    static void showLauncher(const jni::local_ref<JCallback<margelo::nitro::dev::JCallback_void_std__string::JavaPart>>& onOpen, const jni::local_ref<JOptional<JCallback<margelo::nitro::dev::JCallback_void::JavaPart>>>& onClose);
+    static void openAfterRestart(const jni::local_ref<jni::JString>& serverURL);
     static void hideLauncher();
 
   protected:

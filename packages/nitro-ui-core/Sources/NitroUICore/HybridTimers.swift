@@ -1,6 +1,7 @@
 internal import Foundation
 internal import NitroModules
 internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 
 final class HybridTimers: HybridTimersSpec {
   // Timer events run on the main queue like JavaScript, but deinit can run on
@@ -35,7 +36,7 @@ final class HybridTimers: HybridTimersSpec {
       do {
         try callback.callSync()
       } catch {
-        margelo.nitro.GlobalErrorHandler.reportError(.timer, error.toCpp())
+        UncaughtErrorReporter.report(.timer, error)
       }
     }
     if repeats {

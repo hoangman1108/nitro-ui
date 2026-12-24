@@ -1,6 +1,6 @@
 import { createRef } from 'react'
 import { expect, render, waitFor } from 'nitro-ui-harness'
-import { createListDataSource, List, Text, type ListItem, type ListRenderers, type ViewDefinitionMap } from 'nitro-ui-renderer'
+import { List, ListDataSource, Text, type ListItem, type ListRenderers, type ViewDefinitionMap } from 'nitro-ui-renderer'
 
 type Rows = { row: { title: string; revision: number } }
 
@@ -28,7 +28,7 @@ export async function prepareListEquivalentUpdate() {
       <Text ref={index === 0 ? label : undefined}>{item.data.title}</Text>
     ),
   }
-  const source = createListDataSource<Rows>({
+  const source = new ListDataSource<Rows>({
     isContentEqualByType: {
       row: (previous, next) => previous.data.title === next.data.title,
     },

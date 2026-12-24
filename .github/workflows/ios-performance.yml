@@ -19,6 +19,7 @@ on:
         type: boolean
         default: false
   pull_request:
+    # The fixture links only these two layout packages. Other paths cannot change its result.
     paths:
       - 'packages/nitro-ui-layout-yoga/**'
       - 'packages/nitro-ui-layout/**'
@@ -27,6 +28,11 @@ on:
 
 permissions:
   contents: read
+
+# A newer push replaces the comparison of the same pull request. Manual runs never cancel each other.
+concurrency:
+  group: ios-performance-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   compare:

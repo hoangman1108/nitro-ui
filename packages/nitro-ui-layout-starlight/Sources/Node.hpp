@@ -23,5 +23,7 @@ struct NLNode final : sl::LayoutObject {
   void* measureContext = nullptr;
   NLFrameCallback applyFrame = nullptr;
   void* frameContext = nullptr;
+  // The viewport of the last solve with this node as the root.
+  bool hasViewport = false;
   sl::Constraints previousConstraints;
 };

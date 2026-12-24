@@ -36,7 +36,7 @@ sources = Path(__file__).resolve().parent
 default_workload = sources / "workloads.tsx"
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("checkout", type=Path)
-parser.add_argument("arm", choices=("baseline", "candidate"))
+parser.add_argument("arm", choices=("baseline", "candidate", "otamemory"))
 parser.add_argument("--workload", type=Path, default=default_workload,
                     help="Harness workload to embed in both APKs")
 args = parser.parse_args()
@@ -65,6 +65,8 @@ shutil.copytree(sources / "assets", benchmark / "assets", dirs_exist_ok=True)
 config_path = app / "app.json"
 config = json.loads(config_path.read_text())
 config["entry"] = "src/performance/entry.tsx"
+if "nitro-ota" in manifest["dependencies"]:
+    config["ota"] = {"enabled": True}
 config_path.write_text(json.dumps(config, indent=2) + "\n")
 
 release = app / "android/app/src/release"

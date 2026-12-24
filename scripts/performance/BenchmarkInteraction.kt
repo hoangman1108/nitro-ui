@@ -1,12 +1,17 @@
 package com.margelo.nitroui.example
 
+import android.app.Instrumentation
 import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Debug
+import android.os.Handler
+import android.os.Looper
 import android.os.Process
 import android.os.SystemClock
 import android.util.Base64
@@ -15,13 +20,16 @@ import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.view.inputmethod.EditorInfo
 import android.view.inspector.WindowInspector
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ScrollView
+import android.widget.TextView
 import com.callstack.performanceanalytics.CallstackPerformanceAnalytics
 import com.callstack.performanceanalytics.ThreadBenchmark
+import com.margelo.nitroui.runtime.NitroActivity
 import java.util.UUID
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.EmptyCoroutineContext
@@ -32,7 +40,7 @@ import kotlin.math.abs
 import kotlin.math.min
 import org.json.JSONObject
 
-/** Drives a mounted Nitro view on the Android main looper: one native edit or move per vsync, or one tap per round of photos. */
+/** Drives a mounted Nitro view on the Android main looper: one native edit, move or link per vsync, or one tap per round of photos. */
 class BenchmarkInteraction : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     val pending = goAsync()
@@ -63,9 +71,13 @@ private suspend fun measure(context: Context, action: String): JSONObject {
   nextFrame(deadline)
   val scope = UUID.randomUUID().toString()
   val gesture = when (action) {
-    "text-input" -> textEdits(root)
-    "scroll" -> scrollDrag(root)
+    "text-input" -> textEdits(root, deadline, selfSizing = false)
+    "self-sizing-input" -> textEdits(root, deadline, selfSizing = true)
+    // A pan that recognizes simultaneously with scrolling takes the same drag as a plain scroll.
+    "scroll", "pan-with-scroll" -> scrollDrag(root)
+    "pan-in-scroll" -> panDrag(root)
     "images", "hardware-images" -> photoRounds(root, deadline)
+    "links" -> linkDeliveries(root)
     else -> error("Unknown interaction")
   }
   val window: ThreadBenchmark.Result
@@ -104,6 +116,13 @@ private suspend fun nextFrame(deadline: Long) {
   }
 }
 
+/** Runs [block] as its own main looper message, the way the platform delivers an IME edit, and resumes after it. */
+private suspend fun betweenFrames(looper: Handler, block: () -> Unit) {
+  suspendCoroutine<Unit> { continuation ->
+    looper.post { continuation.resumeWith(runCatching(block)) }
+  }
+}
+
 private class Gesture(
   val steps: Int,
   val step: suspend (Int) -> Unit,
@@ -121,16 +140,57 @@ private fun touch(root: View, downAt: Long, at: Long, action: Int, x: Float, y: 
   }
 }
 
-private fun textEdits(root: View): Gesture {
+/**
+ * Types into the mounted TextInput. The self-sizing screen keeps the text as typed and takes the editor's width from it.
+ * Its edits arrive the way an IME's do, as main looper messages between frames, so the layout pass the editor asks
+ * for runs in the frame that draws the edit.
+ */
+private fun textEdits(root: View, deadline: Long, selfSizing: Boolean): Gesture {
   val editor = root.descendants().filterIsInstance<EditText>().single()
   check(editor.requestFocus()) { "The mounted TextInput could not take focus" }
   val connection = editor.onCreateInputConnection(EditorInfo()) ?: error("Missing TextInput input connection")
   val input = "sphinxofblackquartzjudgemyvow"
+  val emptyWidth = editor.width
+  val looper = Handler(Looper.getMainLooper())
+  // The text length and the editor's width, in pairs, for each frame that is about to draw.
+  val drawn = IntArray(256)
+  var drawnCount = 0
+  val recordFrame = ViewTreeObserver.OnPreDrawListener {
+    if (drawnCount < drawn.size) {
+      drawn[drawnCount] = editor.length()
+      drawn[drawnCount + 1] = editor.width
+      drawnCount += 2
+    }
+    true
+  }
+  if (selfSizing) editor.viewTreeObserver.addOnPreDrawListener(recordFrame)
   return Gesture(input.length, { index ->
-    check(connection.commitText(input[index].toString(), 1)) { "Native IME edit failed" }
+    val edit = { check(connection.commitText(input[index].toString(), 1)) { "Native IME edit failed" } }
+    if (selfSizing) {
+      betweenFrames(looper, edit)
+      // The next frame draws the last edit. Its measure and draw belong in the window like every other edit's.
+      if (index == input.lastIndex) nextFrame(deadline)
+    } else {
+      edit()
+    }
   }, {
     connection.closeConnection()
-    check(editor.text.toString() == input.uppercase(java.util.Locale.ROOT)) { "The native editor did not apply every transformed edit" }
+    if (selfSizing) {
+      editor.viewTreeObserver.removeOnPreDrawListener(recordFrame)
+      check(editor.text.toString() == input) { "The native editor did not apply every edit" }
+      var length = 0
+      var width = emptyWidth
+      for (at in 0 until drawnCount step 2) {
+        if (drawn[at] > length) {
+          check(drawn[at + 1] > width) { "A frame drew new text at the native editor's old width" }
+        }
+        length = drawn[at]
+        width = drawn[at + 1]
+      }
+      check(length == input.length) { "No frame drew the last edit" }
+    } else {
+      check(editor.text.toString() == input.uppercase(java.util.Locale.ROOT)) { "The native editor did not apply every transformed edit" }
+    }
   })
 }
 
@@ -157,6 +217,32 @@ private fun scrollDrag(root: View): Gesture {
     touch(root, downAt, now, action, x, y, "The app did not handle the scroll gesture")
   }, {
     check(scroll.scrollY - initialY > viewport / 4) { "The scroll gesture did not move the native viewport" }
+  })
+}
+
+/** Drags sideways across a pan in the scroll view's content. Every move goes to the pan, and the scroll view stays. */
+private fun panDrag(root: View): Gesture {
+  val scroll = root.descendants().filterIsInstance<ScrollView>().single()
+  check(scroll.height > 0 && scroll.canScrollVertically(1)) { "The mounted ScrollView has no scrollable content" }
+  val location = IntArray(2)
+  scroll.getLocationInWindow(location)
+  val y = location[1] + scroll.height * 0.5f
+  val initialY = scroll.scrollY
+  var downAt = 0L
+  val moves = 48
+  return Gesture(moves + 2, { frame ->
+    val action = when (frame) {
+      0 -> MotionEvent.ACTION_DOWN
+      moves + 1 -> MotionEvent.ACTION_UP
+      else -> MotionEvent.ACTION_MOVE
+    }
+    val now = SystemClock.uptimeMillis()
+    if (frame == 0) downAt = now
+    val fraction = minOf(frame, moves).toFloat() / moves
+    val x = location[0] + scroll.width * (0.8f - 0.6f * fraction)
+    touch(root, downAt, now, action, x, y, "The app did not handle the pan gesture")
+  }, {
+    check(scroll.scrollY == initialY) { "The pan gesture scrolled the native viewport" }
   })
 }
 
@@ -214,6 +300,25 @@ private fun photoRounds(root: View, deadline: Long): Gesture {
       put("nativeHeapBytes", memory.getMemoryStat("summary.native-heap").toLong() * 1024)
       put("graphicsBytes", memory.getMemoryStat("summary.graphics").toLong() * 1024)
     }
+  })
+}
+
+// Keep in step with scenarios/links.tsx.
+private const val LINKS = 24
+
+/** Delivers one link per frame through the Activity that owns the scene. */
+private fun linkDeliveries(root: View): Gesture {
+  var context = root.findViewById<View>(android.R.id.content).context
+  while (context !is NitroActivity) context = (context as ContextWrapper).baseContext
+  val activity = context
+  val instrumentation = Instrumentation()
+  val last = "nitroui-example://items/$LINKS"
+  return Gesture(LINKS, { index ->
+    val url = Uri.parse("nitroui-example://items/${index + 1}")
+    val intent = Intent(Intent.ACTION_VIEW, url)
+    instrumentation.callActivityOnNewIntent(activity, intent)
+  }, {
+    check(root.descendants().filterIsInstance<TextView>().any { it.text.toString() == last }) { "The screen does not show the last link" }
   })
 }
 

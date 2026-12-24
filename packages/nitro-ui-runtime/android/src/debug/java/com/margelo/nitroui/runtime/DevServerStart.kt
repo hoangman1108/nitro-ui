@@ -6,7 +6,6 @@ import com.facebook.jni.CppException
 import com.margelo.nitro.dev.DevBundleLoad
 import com.margelo.nitro.dev.DevErrors
 import com.margelo.nitro.dev.DevSession
-import com.margelo.nitro.renderer.HybridApplication
 
 /** Loads Debug JavaScript from the dev server. Release builds compile an empty copy, so they contain no dev tools. */
 internal object DevServerStart {
@@ -27,16 +26,16 @@ internal object DevServerStart {
       return open(activity, result)
     }
     if (waiting != null) waiting = activity
-    else DevSession.showLauncher(activity.cacheDir) { serverURL, useSavedBundle -> load(activity, serverURL, useSavedBundle) }
+    else DevSession.showLauncher(activity) { serverURL -> load(activity, serverURL) }
     // A reload's server opens right away, so the old runtime closes while the new scripts download.
     activity.session.close()
   }
 
-  private fun load(activity: NitroActivity, serverURL: String, useSavedBundle: Boolean) {
+  private fun load(activity: NitroActivity, serverURL: String) {
     waiting = activity
     DevSession.hideLauncher()
     DevSession.downloads.execute {
-      val result = runCatching { DevSession.load(serverURL, useSavedBundle) }
+      val result = runCatching { DevSession.load(serverURL) }
       main.post {
         val current = checkNotNull(waiting)
         waiting = null
@@ -56,7 +55,7 @@ internal object DevServerStart {
   private fun runScripts(activity: NitroActivity, load: DevBundleLoad) {
     val runtime = JSRuntime(activity)
     activity.session.runtime = runtime
-    DevSession.prepare(load.serverURL, load is DevBundleLoad.Ready && load.fromCache)
+    DevSession.prepare(load)
     try {
       runtime.evaluateFile(load.client.absolutePath, "${load.serverURL}/client.js")
     } catch (error: CppException) {
@@ -82,8 +81,7 @@ internal object DevServerStart {
       return
     }
     DevSession.markAppLoaded()
-    val window = HybridApplication.createWindow()
-    activity.session.window = window
+    val window = activity.session.createWindow()
     window.makeKeyAndVisible()
     DevSession.save(load)
   }

@@ -11,6 +11,7 @@ import androidx.annotation.Keep
 import com.facebook.jni.HybridData
 import com.facebook.proguard.annotations.DoNotStrip
 import dalvik.annotation.optimization.FastNative
+import com.margelo.nitro.core.Callback
 import com.margelo.nitro.renderer.HybridWindowScene
 import com.margelo.nitro.core.HybridObject
 
@@ -31,8 +32,22 @@ abstract class HybridWindowSceneSpec: HybridObject() {
   @get:Keep
   abstract val windows: Array<HybridWindowSpec>
 
-  // Methods
+  @get:DoNotStrip
+  @get:Keep
+  abstract val initialURLs: Array<String>
 
+  @get:DoNotStrip
+  @get:Keep
+  abstract val activationState: SceneActivationState
+
+  // Methods
+  @DoNotStrip
+  @Keep
+  abstract fun addOnOpenURLListener(listener: Callback<(url: String) -> Unit>): ListenerSubscription
+
+  @DoNotStrip
+  @Keep
+  abstract fun addOnActivationStateChangedListener(listener: Callback<(state: SceneActivationState) -> Unit>): ListenerSubscription
 
   // Default implementation of `HybridObject.toString()`
   override fun toString(): String {

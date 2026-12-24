@@ -1,9 +1,11 @@
 import { afterAll, beforeEach, mock } from 'bun:test'
 import type { ReactNode } from 'react'
+import type { RendererContextValue } from '../src/testing'
 import type { HybridObject } from 'nitro-core'
 import type { View as NativeView, CornerCurve } from '../src/specs/View.nitro'
 import type { Corner } from '../src/specs/Corner'
 import type { Frame } from '../src/specs/Frame'
+import type { Size } from '../src/specs/Size'
 import type { GestureRecognizer } from '../src/specs/Gestures/GestureRecognizer.nitro'
 import type { ListItemDescriptor, ListView as NativeListView } from '../src/specs/ListView.nitro'
 
@@ -34,6 +36,7 @@ class FakeView implements NativeView {
   clipsToBounds = false
   readonly layoutNodePtr = nextNode++
   frame: Frame = { x: 0, y: 0, width: 320, height: 60 }
+  readonly sizeListeners = new Set<(size: Size) => void>()
   parent?: FakeView
   children: FakeView[] = []
   text?: string
@@ -203,27 +206,37 @@ mock.module('../src/hybrids', () => ({
   Label: FakeLabel,
 }))
 mock.module('../src/specs/ListView.nitro', () => ({ ListView: FakeListView }))
+mock.module('../src/specs/ViewSizeObserver.nitro', () => ({
+  ViewSizeObserver: {
+    subscribe(view: NativeView, listener: (size: Size) => void) {
+      const { sizeListeners } = fakeView(view)
+      sizeListeners.add(listener)
+      return { remove: () => { sizeListeners.delete(listener) } }
+    },
+  },
+}))
 // The renderer reads Platform for the iOS-only Text renderer hint. Loading the real module needs native Nitro Modules.
 mock.module('nitro-ui-core', () => ({ Platform: { OS: 'android' } }))
 const { createNitroRenderer } = await import('../src/NitroRendererHostConfig')
-const { RendererContext } = await import('../src/contexts/RendererContext')
+const { RootProviders } = await import('../src/testing')
 const { Text } = await import('../src/components/Text')
+const { View } = await import('../src/components/View')
 const { List } = await import('../src/components/List/List')
-const { createListDataSource } = await import('../src/components/List/ListDataSource')
+const { ListDataSource } = await import('../src/components/List/ListDataSource')
 
 function mount() {
   const root = new FakeView('root')
   const nitroRenderer = createNitroRenderer(root)
   const counts = { portals: 0 }
   // List creates one portal per bound cell on each of its renders.
-  const renderer: typeof nitroRenderer = {
-    ...nitroRenderer,
+  const renderer: RendererContextValue = {
+    flushSync: nitroRenderer.flushSync,
     createPortal: (children, container, key) => {
       counts.portals += 1
       return nitroRenderer.createPortal(children, container, key)
     },
   }
-  const reconciler = renderer.reconciler
+  const reconciler = nitroRenderer.reconciler
   const fail = (error: unknown) => { throw error }
   const fiber = reconciler.createContainer({ rootView: root }, 1, null, false, false, 'test', fail, fail, fail, () => {}, null)
   return {
@@ -231,7 +244,7 @@ function mount() {
     renderer: renderer,
     counts: counts,
     render(content: ReactNode) {
-      const element = <RendererContext value={renderer}>{content}</RendererContext>
+      const element = <RootProviders renderer={renderer}>{content}</RootProviders>
       reconciler.updateContainerSync(element, fiber, null, null)
       reconciler.flushSyncWork()
     },
@@ -260,4 +273,4 @@ function listView(): FakeListView {
 beforeEach(() => { created.length = 0 })
 
 
-export { FakeView, FakeListView, List, Text, createListDataSource, created, fakeView, listView, mount, texts }
+export { FakeView, FakeListView, List, ListDataSource, Text, View, created, fakeView, listView, mount, texts }

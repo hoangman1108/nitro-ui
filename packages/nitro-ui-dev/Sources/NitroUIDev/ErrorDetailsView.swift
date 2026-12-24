@@ -5,6 +5,11 @@ final class ErrorDetailsView: UIScrollView {
   private let card = ErrorSourceCard()
   private lazy var stackSection = ErrorStackView(scrollView: self)
 
+  var showsMessage: Bool {
+    get { card.showsMessage }
+    set { card.showsMessage = newValue }
+  }
+
   var isExpanded = false {
     didSet {
       let expanded = isExpanded

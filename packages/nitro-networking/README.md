@@ -1,6 +1,6 @@
 # NitroUI Networking
 
-The runtime calls `installNetworkingGlobals()` from `nitro-networking/installNetworkingGlobals` at startup to install `fetch`, `Headers`, `AbortController`, `AbortSignal`, and `ReadableStream`. Importing `nitro-networking` on its own leaves globals untouched.
+The runtime imports `nitro-networking/globals` at startup to install `fetch`, `Headers`, `AbortController`, `AbortSignal`, and `ReadableStream`. Importing `nitro-networking` on its own leaves globals untouched. To install them without the full runtime, import `nitro-networking/globals` after `nitro-ui-runtime/core`.
 
 ## Fetch
 

@@ -9,6 +9,10 @@
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroUIRenderer/private/JGestureRecognizerState.hpp>
+#include <NitroUIRenderer/private/JPoint.hpp>
+#include <NitroUIRenderer/private/JHybridViewSpec.hpp>
+#include <NitroModules/JNIConverter+HybridObject.hpp>
+#include <NitroModules/JSIConverter+JHybridObject.hpp>
 
 namespace margelo::nitro::renderer {
 
@@ -21,6 +25,7 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridProperty("numberOfTouches", &JHybridGestureRecognizerSpec::getNumberOfTouches);
       clazz.registerHybridProperty("isEnabled", &JHybridGestureRecognizerSpec::getIsEnabled, &JHybridGestureRecognizerSpec::setIsEnabled);
       clazz.registerHybridProperty("state", &JHybridGestureRecognizerSpec::getState);
+      clazz.registerHybridMethod("location", &JHybridGestureRecognizerSpec::location);
     });
     return hybridClass;
   }
@@ -78,6 +83,10 @@ namespace margelo::nitro::renderer {
   }
 
   // Methods
-
+  jni::local_ref<JPoint> JHybridGestureRecognizerSpec::location(const jni::local_ref<JHybridViewSpecJavaPart>& inView) {
+    static const auto __method = CxxPart::getClass()->getMethod<jni::local_ref<JPoint>(jni::alias_ref<JHybridViewSpecJavaPart> /* inView */)>("location");
+    auto __result = __method(_javaPart, inView);
+    return __result;
+  }
 
 } // namespace margelo::nitro::renderer

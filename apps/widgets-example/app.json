@@ -1,0 +1,7 @@
+{
+  "name": "WidgetsExample",
+  "scheme": "nitrowidgets",
+  "ios": {
+    "appGroup": "group.com.margelo.nitroui.widgetsexample"
+  }
+}

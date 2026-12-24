@@ -17,6 +17,18 @@ const fenceOpeningPattern = /^ {0,3}(`{3,}|~{3,})/
 const fenceClosingPattern = /^ {0,3}(`{3,}|~{3,})[ \t]*$/
 const figureImportPattern = /^import \{ (\w+) \} from '@\/components\/figures\/[\w/-]+'$/
 const figurePattern = /^<(\w+) \/>$/
+// The converter requires these exact imports before the corresponding tags.
+// Tags occupy their own lines and accept one double-quoted prop. The values
+// exclude ampersands to keep unconverted MDX entities out of the Markdown.
+const calloutComponent = {
+  importLine: "import { Callout } from 'fumadocs-ui/components/callout'",
+  openPattern: /^<Callout title="([^"&]+)">$/,
+  close: '</Callout>',
+}
+const copyPromptComponent = {
+  importLine: "import { CopyPrompt } from '@/components/copy-prompt'",
+  pattern: /^<CopyPrompt prompt="([^"&]+)" \/>$/,
+}
 const anchorPattern = /<a id="[\w-]+" href="([^"]+)">([^<]*)<\/a>/g
 const spanPattern = /<span id="[\w-]+">([^<]*)<\/span>/g
 const linkPattern = /\]\(([^)]*)\)/g
@@ -162,11 +174,14 @@ function folderItems(content: Content, folder: string): NavigationItem[] {
 function convertBody(file: string, firstLine: number, body: string, path: string, pathsBySlug: Map<string, string>): string {
   const lines: string[] = []
   const figures = new Set<string>()
+  const componentImports = new Set<string>()
+  let callout: string[] | undefined
   let fence: string | undefined
   for (const [index, line] of body.split('\n').entries()) {
     const location = `${file}:${firstLine + index}`
+    const output = callout ?? lines
     if (fence !== undefined) {
-      lines.push(line)
+      output.push(line)
       const closing = fenceClosingPattern.exec(line)?.[1]
       if (closing !== undefined && closing.startsWith(fence)) fence = undefined
       continue
@@ -174,7 +189,7 @@ function convertBody(file: string, firstLine: number, body: string, path: string
     const opening = fenceOpeningPattern.exec(line)?.[1]
     if (opening !== undefined) {
       fence = opening
-      lines.push(line)
+      output.push(line)
       continue
     }
     // Figures are interactive site components with no Markdown equivalent.
@@ -185,12 +200,39 @@ function convertBody(file: string, firstLine: number, body: string, path: string
     }
     const figure = figurePattern.exec(line)?.[1]
     if (figure !== undefined && figures.has(figure)) continue
+    if (line === calloutComponent.importLine || line === copyPromptComponent.importLine) {
+      componentImports.add(line)
+      continue
+    }
+    const title = calloutComponent.openPattern.exec(line)?.[1]
+    if (title !== undefined && componentImports.has(calloutComponent.importLine) && callout === undefined) {
+      const heading = convertLine(location, title, path, pathsBySlug)
+      callout = [`**${heading}**`, '']
+      continue
+    }
+    if (line === calloutComponent.close && callout !== undefined) {
+      if (callout.at(-1) === '') callout.pop()
+      for (const quoteLine of callout) {
+        const quoted = quoteLine === '' ? '>' : `> ${quoteLine}`
+        lines.push(quoted)
+      }
+      lines.push('')
+      callout = undefined
+      continue
+    }
+    const prompt = copyPromptComponent.pattern.exec(line)?.[1]
+    if (prompt !== undefined && componentImports.has(copyPromptComponent.importLine)) {
+      output.push('```text', prompt, '```')
+      continue
+    }
     if (/^(import|export)\b/.test(line)) throw new Error(`${location}: unsupported MDX statement: ${line}`)
-    const previous = lines.at(-1)
+    const previous = output.at(-1)
     if (line.trim() === '' && (previous === undefined || previous.trim() === '')) continue
-    lines.push(convertLine(location, line, path, pathsBySlug))
+    const converted = convertLine(location, line, path, pathsBySlug)
+    output.push(converted)
   }
   if (fence !== undefined) throw new Error(`${file} has an unclosed code fence.`)
+  if (callout !== undefined) throw new Error(`${file} has an unclosed Callout.`)
   while (lines.at(-1)?.trim() === '') lines.pop()
   return lines.join('\n')
 }
