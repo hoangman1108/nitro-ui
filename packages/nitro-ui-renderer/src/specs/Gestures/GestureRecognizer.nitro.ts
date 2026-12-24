@@ -1,10 +1,18 @@
 import { Android, iOS, type HybridObject } from "nitro-core";
 import type { View } from "../View.nitro";
+import type { Point } from "./PanGestureRecognizer.nitro";
 
 export * from "#nitro/GestureRecognizer";
 
 /** Called synchronously before recognition. Return false to fail this attempt. */
 export type GestureShouldBegin<T extends GestureRecognizer> = (recognizer: T, view: View) => boolean;
+
+/**
+ * Called synchronously with another gesture that touches the same view hierarchy, such as an ancestor's gesture or
+ * a scroll view's `panGestureRecognizer`. Matches the `UIGestureRecognizerDelegate` method of the
+ * same name. Compare `other` with `===`.
+ */
+export type GestureRelation<T extends GestureRecognizer> = (recognizer: T, other: GestureRecognizer) => boolean;
 
 // https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.property
 export enum GestureRecognizerState {
@@ -50,4 +58,10 @@ export declare class GestureRecognizer extends HybridObject {
     isEnabled: boolean;
 
     readonly state: GestureRecognizerState
+
+    /**
+     * Returns where the touch is in the coordinate system of the given view.
+     * With several touches, this is their centroid.
+     */
+    location(inView: View): Point;
 }

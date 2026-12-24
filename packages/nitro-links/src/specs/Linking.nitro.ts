@@ -14,6 +14,12 @@ export * from '#nitro/Linking'
   },
 })
 export declare class Linking extends HybridObject {
+  /** Checks whether an installed app can handle a URL, subject to platform query restrictions. */
+  static canOpenURL(url: string): Promise<boolean>
+
+  /** Opens this app's page in the system settings. */
+  static openSettings(): Promise<void>
+
   /**
    * Opens a URL in the app that handles it, such as the browser for `https` URLs.
    * Rejects when no app can open the URL.

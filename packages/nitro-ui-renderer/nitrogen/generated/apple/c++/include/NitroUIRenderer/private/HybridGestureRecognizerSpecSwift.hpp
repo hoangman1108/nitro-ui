@@ -61,6 +61,7 @@ namespace margelo::nitro::renderer {
     void setIsEnabled(bool isEnabled);
     ::NitroUIRenderer::GestureRecognizerState getState();
     // Methods
+    ::NitroUIRenderer::Point location(const ::NitroUIRenderer::HybridViewSpec_cxx& inView);
 
   protected:
     const std::shared_ptr<const HybridClass>& getHybridClass() override {

@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-glass",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "dependencies": {
     "nitro-core": "catalog:",
     "react": "19.3.0",
@@ -31,5 +31,6 @@
     "type": "git",
     "url": "git+https://github.com/margelo/nitro-ui.git",
     "directory": "packages/nitro-ui-glass"
-  }
+  },
+  "nitroUIAppExtension": false
 }

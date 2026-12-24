@@ -8,13 +8,15 @@
 internal import NitroModules
 internal import UIKit
 
-final class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec, HybridGestureRecognizer {
+final class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec, HybridGestureRecognizer, DelegatedGestureRecognizer {
   var gestureRecognizer: UIPanGestureRecognizer = UIPanGestureRecognizer()
-  private lazy var recognitionDelegate = GestureRecognizerDelegate(self) { recognizer, view in
-    try recognizer.gestureRecognizerShouldBegin?.callSync((recognizer, view)) ?? true
-  }
+  private lazy var recognitionDelegate = GestureRecognizerDelegate(self)
   weak var owner: (any HybridViewSpec)?
   var gestureRecognizerShouldBegin: (any Callback<(any HybridPanGestureRecognizerSpec, any HybridViewSpec), Bool>)?
+  var shouldRecognizeSimultaneouslyWith: (any Callback<(any HybridPanGestureRecognizerSpec, any HybridGestureRecognizerSpec), Bool>)?
+  var shouldRequireFailureOf: (any Callback<(any HybridPanGestureRecognizerSpec, any HybridGestureRecognizerSpec), Bool>)?
+  var shouldBeRequiredToFailBy: (any Callback<(any HybridPanGestureRecognizerSpec, any HybridGestureRecognizerSpec), Bool>)?
+  var spec: any HybridPanGestureRecognizerSpec { self }
   var onPan: any Callback<(any HybridPanGestureRecognizerSpec, any HybridViewSpec), Void>?
   
   override init() throws {
@@ -26,6 +28,9 @@ final class HybridPanGestureRecognizer : HybridPanGestureRecognizerSpec, HybridG
 
   func dispose() {
     gestureRecognizerShouldBegin = nil
+    shouldRecognizeSimultaneouslyWith = nil
+    shouldRequireFailureOf = nil
+    shouldBeRequiredToFailBy = nil
     onPan = nil
     disposeGestureRecognizer()
   }

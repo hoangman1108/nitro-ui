@@ -1,5 +1,7 @@
 internal import Foundation
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import NitroUIRenderer
 internal import UIKit
 
@@ -186,7 +188,7 @@ final class HybridNavigationStack: HybridNavigationStackSpec {
       do {
         try listener.callSync(removedCountValue)
       } catch {
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.report(.uiCallback, error)
       }
     }
   }

@@ -96,7 +96,9 @@ bun run release --version <version>
 
 This updates the package versions and lockfile and writes `.release/*.tgz` with native sources, materialized headers and exact dependency versions, including the host compiler packages. Test the archives in a separate app, then land the version bump on `main`.
 
-The GitHub release groups Conventional Commits since the last release tag by type, with a bold area label for each commit scope. A scope like `renderer/list` puts the commit under a List subarea of Renderer. Commits whose type or area is `chore`, `ci`, `docs`, `release`, `test` or `triage` are left out, such as `ci: ...`, `fix(ci): ...`, `docs(navigation): ...` and `test(performance): ...`. Commits marked with `!` or a `BREAKING CHANGE:` footer go under breaking changes. For upgrade notes specific to a release, add `scripts/release-notes/<version>.md` in the version bump. To preview the notes:
+The GitHub release groups Conventional Commits since the last release tag by type, with a bold area label for each commit scope. A scope like `renderer/list` puts the commit under a List subarea of Renderer. Commits whose type or area is `chore`, `ci`, `docs`, `release`, `test` or `triage` are left out, such as `ci: ...`, `fix(ci): ...`, `docs(navigation): ...` and `test(performance): ...`. Commits marked with `!` or a `BREAKING CHANGE:` footer go under breaking changes. For upgrade notes specific to a release, add `scripts/release-notes/<version>.md` in the version bump. To exclude specific pull requests from that release's generated notes, list their numbers in `omitPullRequests` in `scripts/release-notes/<version>.json`.
+
+Preview the notes with these commands.
 
 ```sh
 git fetch origin --tags

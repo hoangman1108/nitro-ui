@@ -12,6 +12,8 @@
 #include <fbjni/fbjni.h>
 #include <stdexcept>
 #include <NitroLinks/private/JHybridLinkingSpecJavaPart.hpp>
+#include <NitroModules/JNIConverter+Primitives.hpp>
+#include <NitroModules/JSIConverter+JNIPrimitives.hpp>
 #include <NitroModules/JNIConverter+Promise.hpp>
 #include <NitroModules/JSIConverter+JTypedPromise.hpp>
 #include <NitroModules/JNIConverter+String.hpp>
@@ -70,6 +72,8 @@ namespace margelo::nitro::links {
 
   public:
     // Constructor and static members
+    static jni::local_ref<JTypedPromise<jni::local_ref<jni::JBoolean>>> canOpenURL(const jni::local_ref<jni::JString>& url);
+    static jni::local_ref<JTypedPromise<void>> openSettings();
     static jni::local_ref<JTypedPromise<void>> openURL(const jni::local_ref<jni::JString>& url);
 
   protected:

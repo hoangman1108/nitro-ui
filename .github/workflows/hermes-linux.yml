@@ -6,6 +6,8 @@ on:
     paths: &compiler-inputs
       - packages/nitro-hermes/hermes
       - packages/nitro-hermes/scripts/build-shermes.ts
+      - packages/nitro-hermes/scripts/hermes-2411.*
+      - packages/nitro-hermes/Tests/delta-bytecode.sh
       - packages/nitro-hermes/compilers/*/package.json
       - scripts/hermesCompilers.ts
       - .github/workflows/hermes-linux.yml
@@ -61,6 +63,7 @@ jobs:
           "$output/package/bin/hermesc" -emit-binary -out "$output/test.hbc" "$output/test.js"
           "$output/package/bin/shermes" -emit-c -o "$output/test.c" "$output/test.js"
           test -s "$output/test.hbc" && test -s "$output/test.c"
+          bash packages/nitro-hermes/Tests/delta-bytecode.sh "$output/package/bin/hermesc" "$output"
       - name: Stage new Linux compiler version for approval
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: bun scripts/hermesCompilers.ts --stage

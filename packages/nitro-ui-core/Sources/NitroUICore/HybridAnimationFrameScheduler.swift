@@ -1,6 +1,7 @@
 internal import Foundation
 internal import NitroModules
 internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import QuartzCore
 
 /// Owns frame requests separately from the platform display link.
@@ -53,7 +54,7 @@ final class HybridAnimationFrameScheduler: HybridAnimationFrameSchedulerSpec {
       do {
         try callback?.callSync(timestampMs)
       } catch {
-        margelo.nitro.GlobalErrorHandler.reportError(.animationFrame, error.toCpp())
+        UncaughtErrorReporter.report(.animationFrame, error)
       }
     }
 

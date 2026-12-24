@@ -64,13 +64,15 @@ abstract class HybridDevBundlesSpec: HybridObject() {
     // Static Methods
     fun getServerURL(): String
 
-    fun isSavedBundle(): Boolean
+    fun getBundleID(): String?
+
+    fun isOfflineBundle(): Boolean
 
     fun hasAppBundle(): Boolean
 
-    fun showLauncher(onOpen: Callback<(serverURL: String, useSavedBundle: Boolean) -> Unit>, onClose: Callback<() -> Unit>?): Unit
+    fun showLauncher(onOpen: Callback<(serverURL: String) -> Unit>, onClose: Callback<() -> Unit>?): Unit
 
-    fun openAfterRestart(serverURL: String, useSavedBundle: Boolean): Unit
+    fun openAfterRestart(serverURL: String): Unit
 
     fun hideLauncher(): Unit
   }
@@ -92,8 +94,15 @@ abstract class HybridDevBundlesSpec: HybridObject() {
     @JvmStatic
     @DoNotStrip
     @Keep
-    private fun isSavedBundle_cxx(): Boolean {
-      return HybridDevBundles.isSavedBundle()
+    private fun getBundleID_cxx(): String? {
+      return HybridDevBundles.getBundleID()
+    }
+
+    @JvmStatic
+    @DoNotStrip
+    @Keep
+    private fun isOfflineBundle_cxx(): Boolean {
+      return HybridDevBundles.isOfflineBundle()
     }
 
     @JvmStatic
@@ -106,15 +115,15 @@ abstract class HybridDevBundlesSpec: HybridObject() {
     @JvmStatic
     @DoNotStrip
     @Keep
-    private fun showLauncher_cxx(onOpen: Callback<(serverURL: String, useSavedBundle: Boolean) -> Unit>, onClose: Callback<() -> Unit>?): Unit {
+    private fun showLauncher_cxx(onOpen: Callback<(serverURL: String) -> Unit>, onClose: Callback<() -> Unit>?): Unit {
       HybridDevBundles.showLauncher(onOpen, onClose)
     }
 
     @JvmStatic
     @DoNotStrip
     @Keep
-    private fun openAfterRestart_cxx(serverURL: String, useSavedBundle: Boolean): Unit {
-      HybridDevBundles.openAfterRestart(serverURL, useSavedBundle)
+    private fun openAfterRestart_cxx(serverURL: String): Unit {
+      HybridDevBundles.openAfterRestart(serverURL)
     }
 
     @JvmStatic

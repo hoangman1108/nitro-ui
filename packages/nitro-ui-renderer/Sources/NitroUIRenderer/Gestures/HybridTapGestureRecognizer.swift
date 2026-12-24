@@ -8,13 +8,15 @@
 internal import NitroModules
 internal import UIKit
 
-final class HybridTapGestureRecognizer : HybridTapGestureRecognizerSpec, HybridGestureRecognizer {
+final class HybridTapGestureRecognizer : HybridTapGestureRecognizerSpec, HybridGestureRecognizer, DelegatedGestureRecognizer {
   var gestureRecognizer: UITapGestureRecognizer = UITapGestureRecognizer()
-  private lazy var recognitionDelegate = GestureRecognizerDelegate(self) { recognizer, view in
-    try recognizer.gestureRecognizerShouldBegin?.callSync((recognizer, view)) ?? true
-  }
+  private lazy var recognitionDelegate = GestureRecognizerDelegate(self)
   weak var owner: (any HybridViewSpec)?
   var gestureRecognizerShouldBegin: (any Callback<(any HybridTapGestureRecognizerSpec, any HybridViewSpec), Bool>)?
+  var shouldRecognizeSimultaneouslyWith: (any Callback<(any HybridTapGestureRecognizerSpec, any HybridGestureRecognizerSpec), Bool>)?
+  var shouldRequireFailureOf: (any Callback<(any HybridTapGestureRecognizerSpec, any HybridGestureRecognizerSpec), Bool>)?
+  var shouldBeRequiredToFailBy: (any Callback<(any HybridTapGestureRecognizerSpec, any HybridGestureRecognizerSpec), Bool>)?
+  var spec: any HybridTapGestureRecognizerSpec { self }
   var onTap: any Callback<(any HybridTapGestureRecognizerSpec, any HybridViewSpec), Void>?
   
   override init() throws {
@@ -26,6 +28,9 @@ final class HybridTapGestureRecognizer : HybridTapGestureRecognizerSpec, HybridG
 
   func dispose() {
     gestureRecognizerShouldBegin = nil
+    shouldRecognizeSimultaneouslyWith = nil
+    shouldRequireFailureOf = nil
+    shouldBeRequiredToFailBy = nil
     onTap = nil
     disposeGestureRecognizer()
   }

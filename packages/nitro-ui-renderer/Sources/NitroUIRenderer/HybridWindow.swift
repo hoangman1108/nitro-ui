@@ -1,4 +1,6 @@
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 final class HybridWindow: HybridWindowSpec {
@@ -35,6 +37,19 @@ final class HybridWindow: HybridWindowSpec {
   func hideSplashScreen() throws {
     guard let window = window as? SplashScreenWindow else { return }
     window.hideSplashScreen()
+  }
+
+  func addOnClosedListener(listener: any Callback<(), Void>) throws -> ListenerSubscription {
+    guard let window = window as? SplashScreenWindow else {
+      throw RuntimeError("Closed listeners require a window created by NitroUI.")
+    }
+    return window.addOnClosedListener {
+      do {
+        try listener.callSync()
+      } catch {
+        UncaughtErrorReporter.report(.uiCallback, error)
+      }
+    }
   }
 
   func dispose() {

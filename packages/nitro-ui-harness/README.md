@@ -1,6 +1,6 @@
 # nitro-ui-harness
 
-Runs tests inside your NitroUI app on an iOS simulator or Android emulator. Tests run in the app's Hermes runtime, so they can call native modules, render real native views, and use everything your app uses.
+Runs tests inside your NitroUI app on an iOS simulator, an Android emulator, or a physical device. Tests run in the app's Hermes runtime, so they can call native modules, render real native views, and use everything your app uses.
 
 ## Setup
 
@@ -41,7 +41,7 @@ The command builds the Debug app, installs it, and launches it with the harness 
 | Option | Description |
 | --- | --- |
 | `--platform ios\|android` | Required. |
-| `--device <id>` | A simulator UDID or name, or an adb serial. |
+| `--device <id>` | A simulator UDID or name, a connected iPhone's UDID, or an adb serial. |
 | `--skip-build` | Installs the last Debug build instead of building. |
 | `-t, --test-name-pattern <regex>` | Runs only tests whose full name matches. |
 | `--test-timeout <ms>` | Default timeout for each test and hook. Defaults to 5000. |
@@ -52,7 +52,7 @@ The command exits with status 1 when a test or file fails.
 
 ### Test servers
 
-Tests that need a host server, such as a local HTTP server for networking tests, can list it in `app.json`. The command starts each server before the run, waits until its port accepts connections, and stops it afterwards. A server that already listens on the port is reused. On Android, the port is forwarded with `adb reverse`, so tests on every platform reach it at `http://127.0.0.1:<port>`.
+Tests that need a host server, such as a local HTTP server for networking tests, can list it in `app.json`. The command starts each server before the run, waits until its port accepts connections, and stops it afterwards. A server that already listens on the port is reused. On Android, the port is forwarded with `adb reverse`, so tests on every platform reach it at `http://127.0.0.1:<port>`. An iPhone can't reach these servers, so the command stops if `app.json` lists any.
 
 ```json
 {

@@ -13,7 +13,21 @@ import NitroModules
 final class HybridScrollView: HybridScrollViewSpec {
   typealias AllowedChildrenType = any ScrollViewContent
 
-  let view = UIScrollView()
+  let view: NitroScrollView
+
+  /// Wraps the scroll view's own pan, which UIKit owns.
+  private let scrollPan: HybridScrollPanGestureRecognizer
+
+  var panGestureRecognizer: any HybridGestureRecognizerSpec { scrollPan }
+
+  override init() throws {
+    let scrollView = NitroScrollView()
+    view = scrollView
+    scrollPan = try HybridScrollPanGestureRecognizer(scrollView.panGestureRecognizer)
+    try super.init()
+    scrollPan.owner = self
+    view.owner = self
+  }
 
   private var scrollDelegate: ScrollEventDelegate?
 

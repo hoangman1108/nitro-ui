@@ -6,6 +6,8 @@ final class ErrorViewController: UIViewController {
   private let gradient = CAGradientLayer()
   private let detailsView = ErrorDetailsView()
   private let positionLabel = UILabel()
+  private let subtitleLabel = UILabel()
+  private var subtitleIsWholeMessage = false
   private let occurrenceBadge = UIButton(type: .system)
   private var gradientColor = UIColor.systemPink
   private lazy var previousButton = pageButton("Previous error", symbol: "chevron.left", action: #selector(showPrevious))
@@ -65,6 +67,11 @@ final class ErrorViewController: UIViewController {
     view.layer.insertSublayer(gradient, at: 0)
 
     navigationItem.leftBarButtonItem = expandButton
+    if #available(iOS 26, *) {
+      subtitleLabel.font = UINavigationBarAppearance().subtitleTextAttributes[.font] as? UIFont
+      subtitleLabel.adjustsFontForContentSizeCategory = true
+      navigationItem.subtitleView = subtitleLabel
+    }
     var badgeStyle: UIButton.Configuration
     if #available(iOS 26, *) {
       badgeStyle = .glass()
@@ -136,6 +143,9 @@ final class ErrorViewController: UIViewController {
     }
     gradient.frame = CGRect(x: 0, y: 0, width: view.bounds.width, height: 280)
     CATransaction.commit()
+    // Show the message in the card only when the subtitle doesn't already show all of it.
+    detailsView.showsMessage = subtitleIsWholeMessage == false
+      || subtitleLabel.intrinsicContentSize.width > subtitleLabel.bounds.width
     let height = compactHeight()
     if preferredContentSize.height != height {
       preferredContentSize.height = height
@@ -220,8 +230,8 @@ final class ErrorViewController: UIViewController {
     let oldHeight = preferredContentSize.height
     UIView.performWithoutAnimation {
       updateContents()
-      view.layoutIfNeeded()
       navigationController?.navigationBar.layoutIfNeeded()
+      view.layoutIfNeeded()
     }
     guard let sheet = navigationController?.sheetPresentationController else { return }
     if view.window != nil && navigationController?.transitionCoordinator == nil && oldHeight != preferredContentSize.height {
@@ -241,9 +251,10 @@ final class ErrorViewController: UIViewController {
       var title = AttributedString(report.title)
       title.foregroundColor = textColor
       navigationItem.attributedTitle = title
-      var subtitle = AttributedString(report.summary.components(separatedBy: .newlines).first ?? "")
-      subtitle.foregroundColor = textColor
-      navigationItem.attributedSubtitle = subtitle
+      let lines = report.summary.components(separatedBy: .newlines)
+      subtitleLabel.text = lines.count == 1 ? lines[0] : lines[0] + "…"
+      subtitleLabel.textColor = textColor
+      subtitleIsWholeMessage = lines.count == 1
     }
     detailsView.update(report)
     occurrenceBadge.configuration?.title = String(report.occurrences)

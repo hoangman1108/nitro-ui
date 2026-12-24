@@ -13,17 +13,19 @@ export * from '#nitro/DevBundles'
 export declare class DevBundles extends HybridObject {
   /** Returns the server selected by the native launcher. */
   static getServerURL(): string
-  /** Whether native startup loaded the saved scripts for this server. */
-  static isSavedBundle(): boolean
+  /** The ID of the app bundle native startup loaded, or `undefined` when the server sent none. */
+  static getBundleID(): string | undefined
+  /** Whether native startup opened this server's stored bundle because the server didn't answer. */
+  static isOfflineBundle(): boolean
   /** Whether native startup has run the app bundle. */
   static hasAppBundle(): boolean
   /**
-   * Lists available servers and saved bundles, then calls {@linkcode onOpen} with the chosen URL and whether to open its saved bundle first.
+   * Lists available servers and saved bundles, then calls {@linkcode onOpen} with the chosen server's URL.
    * Shows a close button when {@linkcode onClose} is set.
    */
-  static showLauncher(onOpen: (serverURL: string, useSavedBundle: boolean) => void, onClose?: () => void): void
+  static showLauncher(onOpen: (serverURL: string) => void, onClose?: () => void): void
   /** Makes the next {@linkcode showLauncher} call select this server, even in a new runtime. */
-  static openAfterRestart(serverURL: string, useSavedBundle: boolean): void
+  static openAfterRestart(serverURL: string): void
   /** Closes the saved bundle list. */
   static hideLauncher(): void
 }

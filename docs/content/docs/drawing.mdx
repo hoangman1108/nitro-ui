@@ -1,0 +1,51 @@
+---
+title: 2D drawing
+description: Draw charts, custom shapes, paths, and shaders on a GPU canvas with nitro-ui-tgfx.
+---
+
+Views draw solid and linear-gradient backgrounds, borders, and shadows. For charts, custom shapes, paths, and shaders, we recommend [`nitro-ui-tgfx`](https://www.npmjs.com/package/nitro-ui-tgfx). It's a declarative canvas backed by Tencent's [tgfx](https://github.com/Tencent/tgfx), and its components use the same names as react-native-skia's. It draws with Metal on iOS and with Vulkan or OpenGL ES on 64-bit Android.
+
+## Install
+
+```sh
+bun add nitro-ui-tgfx
+bun run nitro-ui prepare
+```
+
+NitroUI finds the package through your app's dependencies, so `app.json` needs no `modules` entry. Rebuild the native app afterwards.
+
+## Draw on a canvas
+
+`Canvas` takes NitroUI's `layout` and `style` props. Its children draw in the canvas's coordinates. A `style.background` color fills the canvas.
+
+```tsx title="src/Chart.tsx"
+import { Canvas, Circle, LinearGradient, Path, Rect } from 'nitro-ui-tgfx'
+
+export function Chart() {
+  return (
+    <Canvas layout={{ height: 200 }} style={{ background: 0xf2f2f7ff }}>
+      <Rect x={16} y={120} width={40} height={64}>
+        <LinearGradient start={{ x: 16, y: 120 }} end={{ x: 16, y: 184 }} colors={['#7366FF', '#FF6CAB']} />
+      </Rect>
+      <Path path="M16 100 q60 -80 120 -20 t120 -40" color="#5856D6" style="stroke" strokeWidth={4} />
+      <Circle cx={256} cy={40} r={8} color="#FF9500" />
+    </Canvas>
+  )
+}
+```
+
+The canvas also draws text, images, and runtime SkSL shaders, and exports PNG, JPEG, WebP, SVG, and PDF. The [react-native-tgfx docs](https://tgfx.margelo.com/docs) cover the full API and apply to nitro-ui-tgfx, apart from the [NitroUI differences](https://tgfx.margelo.com/docs/nitro-ui).
+
+## Limitations
+
+NitroUI has no worklet runtime or Reanimated, so some parts of the API don't work yet:
+
+- `useClock`, `createClock`, `useVideo`, `createVideoPlayer`, `useCameraFrame`, and `createCameraFrameSink` throw an error.
+- A shared value passed as a prop is drawn with the value it has when the canvas commits.
+- Images, fonts, and videos load from file paths, URLs, `data:` URIs, or base64 strings. Numeric asset IDs are refused.
+
+To update a shape without rendering React, call `set()` on its [node handle](https://tgfx.margelo.com/docs/imperative).
+
+## Migrate from react-native-skia
+
+Port `@shopify/react-native-skia` drawing to nitro-ui-tgfx. Most components and hooks keep their Skia names. Paths are SVG strings and shaders are SkSL source strings instead of Skia objects. The [Skia migration reference](https://github.com/margelo/react-native-tgfx/blob/main/.claude/skills/rn-tgfx/references/migration-from-skia.md) maps each component and hook.

@@ -10,10 +10,10 @@
 // Forward declaration of `HybridDevBundlesSpec_cxx` to properly resolve imports.
 namespace NitroUIDev { class HybridDevBundlesSpec_cxx; }
 namespace swift { class String; }
-#include <NitroModules/Callback.hpp>
 #ifndef SWIFT_SWIFT_H
 namespace swift { template <class T> class Optional; }
 #endif
+#include <NitroModules/Callback.hpp>
 #include <NitroModules/Result.hpp>
 // Forward declaration of `HybridDevErrorsSpec_cxx` to properly resolve imports.
 namespace NitroUIDev { class HybridDevErrorsSpec_cxx; }
@@ -49,11 +49,11 @@ namespace margelo::nitro::dev::swift_bridge {
   // Distinct specializations prevent duplicate Swift metadata across module headers.
   struct ResultTag {};
   using Result_void = Result<void, margelo::nitro::dev::swift_bridge::ResultTag>;
-  using Callback_void_swift__String_bool = Callback<void(const swift::String&, bool)>;
-  Result<void, margelo::nitro::dev::swift_bridge::ResultTag> callSync_Callback_void_swift__String_bool(const Callback_void_swift__String_bool& callback, const void* NON_NULL param0, bool param1) noexcept;
-  Promise<void> callAsync_Callback_void_swift__String_bool(const Callback_void_swift__String_bool& callback, const void* NON_NULL param0, bool param1);
-  void callAndForget_Callback_void_swift__String_bool(const Callback_void_swift__String_bool& callback, const void* NON_NULL param0, bool param1);
-  Callback_void_swift__String_bool create_Callback_void_swift__String_bool(std::function<Result<void, margelo::nitro::dev::swift_bridge::ResultTag>(const void* NON_NULL param0, bool param1)> closure);
+  using Callback_void_swift__String = Callback<void(const swift::String&)>;
+  Result<void, margelo::nitro::dev::swift_bridge::ResultTag> callSync_Callback_void_swift__String(const Callback_void_swift__String& callback, const void* NON_NULL param0) noexcept;
+  Promise<void> callAsync_Callback_void_swift__String(const Callback_void_swift__String& callback, const void* NON_NULL param0);
+  void callAndForget_Callback_void_swift__String(const Callback_void_swift__String& callback, const void* NON_NULL param0);
+  Callback_void_swift__String create_Callback_void_swift__String(std::function<Result<void, margelo::nitro::dev::swift_bridge::ResultTag>(const void* NON_NULL param0)> closure);
   using Callback_void = Callback<void()>;
   Result<void, margelo::nitro::dev::swift_bridge::ResultTag> callSync_Callback_void(const Callback_void& callback) noexcept;
   Callback_void create_Callback_void(std::function<Result<void, margelo::nitro::dev::swift_bridge::ResultTag>()> closure);

@@ -79,7 +79,12 @@ internal class ErrorReport(val message: String, val title: String) {
   fun accentColor(style: DevStyle): Int = if (isWarning) style.yellow else style.pink
 
   val summary: String
-    get() = displayMessage.lines().takeWhile { it.trim().startsWith("at ") == false }.joinToString("\n").trim()
+    get() {
+      val text = displayMessage.lines().takeWhile { it.trim().startsWith("at ") == false }.joinToString("\n").trim()
+      // The title already says whether it's an error or a warning.
+      val name = listOf("Error: ", "Warning: ").firstOrNull { text.startsWith(it) } ?: return text
+      return text.removePrefix(name)
+    }
 }
 
 private fun JSONArray.objects(): List<JSONObject> = List(length()) { index -> getJSONObject(index) }

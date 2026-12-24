@@ -7,7 +7,7 @@ import { ViewExample } from '@/components/figures/renderer-examples'
 
 <ViewExample />
 
-Use `layout` for size, spacing, and alignment. Use `style` for paint properties such as `background`, `borderColor`, and `cornerRadius`. A container can draw a solid color or a <a id="draw-a-gradient" href="/docs/components/view/draw-a-gradient">linear gradient</a> behind its children.
+Use `layout` for size, spacing, and alignment. Use `style` for paint properties such as `background`, `borderColor`, and `cornerRadius`. A container can draw a solid color or a <a id="draw-a-gradient" href="/docs/components/view/draw-a-gradient">linear gradient</a> behind its children. For charts and custom shapes, see [2D drawing](/docs/drawing).
 
 ```tsx
 import { Text, View } from 'nitro-ui-renderer'
@@ -33,6 +33,29 @@ Pass `gestureRecognizers` to attach touch handlers. The `ref` exposes the native
 | `gestureRecognizers` | `GestureRecognizer[]` | Attach these recognizers to the native view. [Gestures](/docs/gestures) |
 | `isUserInteractionEnabled` | `boolean` | Set to `false` to disable touch interaction on the view. |
 | `ref` | React ref | Access the native container as `ViewRef`. |
+
+## Read the size a parent gives a view
+
+Attach the `ref` from `useViewSize()` to the view you want to measure. Its `size` is `undefined` on the first render. Once layout runs, the hook returns the view's width and height in points, including padding and borders. A width or height of zero is a valid measurement.
+
+```tsx
+import { View, useViewSize } from 'nitro-ui-renderer'
+
+export function HalfBar() {
+  const { ref, size } = useViewSize()
+  return (
+    <View ref={ref} layout={{ height: 24 }}>
+      {size !== undefined && (
+        <View layout={{ width: size.width / 2, height: size.height }} style={{ background: '#6756d8' }} />
+      )}
+    </View>
+  )
+}
+```
+
+Keep the measured view mounted while waiting for its size. Let the parent or the view's own layout determine the dimensions you use to draw its children. Otherwise, a child can change its parent's measurement on every render.
+
+Moving the view without resizing it leaves the size unchanged. When the ref detaches, the hook stops observing the view and keeps the last measurement. When the ref attaches again, the hook measures the current view.
 
 ## Android box shadows
 

@@ -46,6 +46,16 @@ function isUnmapped(mappings: string, line: number, column: number) {
   return mapped === false
 }
 
+/** Finds where a file imports a module. The line is one-based and the column zero-based, as in Rolldown's locations. */
+function importPosition(source: string, specifier: string) {
+  for (const [index, line] of source.split('\n').entries()) {
+    for (const match of line.matchAll(/\b(?:from|import|require)\s*\(?\s*(['"])(.*?)\1/g)) {
+      if (match[2] === specifier) return { line: index + 1, column: match.index + match[0].length - specifier.length - 2 }
+    }
+  }
+  return undefined
+}
+
 export class SourceMaps {
   private maps = new Map<string, SourceMap | Location>()
 
@@ -96,10 +106,13 @@ export class SourceMaps {
   async buildError(error: BundleError) {
     const diagnostic = error.errors?.find((error) => error.loc?.file != null)
     if (diagnostic?.loc?.file == null) return stripVTControlCharacters(error.message)
-    const { file, line, column } = diagnostic.loc
+    const { file } = diagnostic.loc
     const message = stripVTControlCharacters(diagnostic.message)
     const source = await readFile(file, 'utf8').catch(() => undefined)
     if (source == null) return message
+    // Rolldown resolves imports after the React Compiler ran, so its position is in the compiled code.
+    const original = diagnostic.code === 'UNRESOLVED_IMPORT' && diagnostic.exporter !== undefined ? importPosition(source, diagnostic.exporter) : undefined
+    const { line, column } = original ?? diagnostic.loc
     const url = this.register({ file: resolve(file), code: source, line, column: column + 1 })
     return `${message.split('\n')[0]}\n    at compile (${url}:1:1)`
   }

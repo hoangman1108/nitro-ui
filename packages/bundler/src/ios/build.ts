@@ -34,7 +34,11 @@ async function bootIPhone(signal: AbortSignal) {
   const device = iphones.find((device) => device.state === 'Booted') ?? iphones[0]
   if (device == null) throw new Error('Install an iPhone simulator in Xcode first.')
 
-  if (device.state !== 'Booted') await run(['xcrun', 'simctl', 'boot', device.udid], { signal })
+  if (device.state !== 'Booted') {
+    // A cold boot can take a while, and nothing else shows until it finishes.
+    console.log(`Booting ${device.name}…`)
+    await run(['xcrun', 'simctl', 'boot', device.udid], { signal })
+  }
   await run(['xcrun', 'simctl', 'bootstatus', device.udid, '-b'], { signal })
   return device
 }

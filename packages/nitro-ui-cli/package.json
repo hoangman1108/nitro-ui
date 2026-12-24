@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-cli",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "CLI and native build integration for NitroUI applications.",
   "dependencies": {
     "nitro-core": "catalog:",
@@ -16,12 +16,17 @@
     "nitro-networking": "workspace:*",
     "nitro-ui-renderer": "workspace:*",
     "nitro-ui-runtime": "workspace:*",
+    "nitro-ui-swiftui": "workspace:*",
+    "prompts": "2.4.2",
+    "rolldown": "catalog:",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/bun": "^1.4.2"
+    "@types/bun": "^1.4.2",
+    "@types/prompts": "^2.4.9"
   },
   "scripts": {
+    "test": "bun test",
     "typecheck": "tsc --project tsconfig.tools.json"
   },
   "publishConfig": {

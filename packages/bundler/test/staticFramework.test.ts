@@ -170,6 +170,11 @@ test('an export getter in an unknown form fails the build', () => {
   expect(() => plainExports('chunk.js', code, ['value'])).toThrow('Rolldown defined the export "value" of chunk.js in a form the release bundler doesn\'t know.')
 })
 
+test('a CommonJS default export via module.exports is preserved as-is', () => {
+  const code = `const value = { version: 1 };\nmodule.exports = value;`
+  expect(plainExports('chunk.js', code, ['default'])).toBe(code)
+})
+
 test('an export that is not defined in a known form fails the build', () => {
   const code = `var value = 1;\n__export(exports, { value: () => value });`
   expect(() => plainExports('chunk.js', code, ['value'])).toThrow('Rolldown exported "value" from chunk.js in a form the release bundler doesn\'t know.')

@@ -14,6 +14,7 @@
     "safe-areas",
     "gestures",
     "animations",
+    "drawing",
     "---Keyboard---",
     "...keyboard",
     "---Navigation---",
@@ -21,8 +22,11 @@
     "---App development---",
     "native-modules",
     "runtime",
+    "app-state",
     "networking",
+    "linking",
     "storage",
+    "environment-variables",
     "builds",
     "bundler-plugins"
   ]

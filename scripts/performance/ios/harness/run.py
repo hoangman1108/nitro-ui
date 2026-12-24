@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import time
 
-WORKLOADS = ["mount", "update", "list-equivalent-update", "text-update-label", "text-update-core-text", "memoized-rerender"]
+WORKLOADS = ["mount", "update", "list-equivalent-update", "text-update-label", "text-update-core-text", "memoized-rerender", "symbol-update"]
 INTERACTIONS = ["self-sizing-input"]
 # The commit after each display link callback draws that callback's edit. A frame that draws two edits counts once.
 TYPED_CHARACTERS = 29

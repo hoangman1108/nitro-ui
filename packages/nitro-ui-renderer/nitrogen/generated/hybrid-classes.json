@@ -356,6 +356,20 @@
         ]
       }
     },
+    "ViewSizeObserver": {
+      "android": {
+        "implementation": {
+          "className": "HybridViewSizeObserver"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridViewSizeObserver"
+        },
+        "language": "swift"
+      }
+    },
     "Window": {
       "android": {
         "implementation": {

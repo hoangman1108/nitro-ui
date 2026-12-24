@@ -1,13 +1,13 @@
 {
   "name": "nitro-ui-runtime",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "dependencies": {
     "nitro-core": "catalog:",
     "nitro-ui-core": "workspace:*",
     "nitro-networking": "workspace:*"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests/core && tsc --noEmit -p tests/networking"
   },
   "publishConfig": {
     "tag": "latest",
@@ -26,6 +26,10 @@
     ".": {
       "types": "./src/globals.d.ts",
       "default": "./src/index.ts"
+    },
+    "./core": {
+      "types": "./src/coreGlobals.d.ts",
+      "default": "./src/core.ts"
     },
     "./internal": "./src/internal.ts",
     "./package.json": "./package.json"

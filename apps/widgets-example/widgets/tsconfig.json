@@ -1,0 +1,7 @@
+{
+  "extends": "nitro-ui-cli/tsconfig.json",
+  "compilerOptions": {
+    "jsxImportSource": "nitro-ui-widgets"
+  },
+  "include": ["."]
+}

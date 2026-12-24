@@ -114,6 +114,11 @@ workspace build then runs the layout package build, which consumes `shermes`.
 builds it also uses `shermes` to compile React and the renderer to C for Xcode
 or the Android NDK to build and link.
 
+The host build applies [Hermes #2411](https://github.com/meta/hermes/pull/2411)
+to a build-directory copy of `LiteralBufferBuilder.cpp`. This fixes OTA compilation
+with `-base-bytecode` when objects share keys but have different prototypes.
+The compiler package version includes the patch. The submodule stays clean.
+
 Build tooling can depend on the `nitro-hermes` workspace package and import
 its paths without knowing where this package lives in the repository:
 

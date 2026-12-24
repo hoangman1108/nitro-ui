@@ -25,7 +25,7 @@ let package = Package(
       name: name,
       dependencies: [
         .product(name: "NitroModules", package: "nitro-core"),
-        .product(name: "MMKV", package: "MMKV"),
+        .product(name: "MMKVAppExtension-static", package: "MMKV"),
       ],
       path: ".",
       exclude: excludes(keeping: sources) + ["\(publicHeaders)/module.modulemap"],

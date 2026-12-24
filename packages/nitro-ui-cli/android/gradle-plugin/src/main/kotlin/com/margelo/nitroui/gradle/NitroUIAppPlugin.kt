@@ -3,9 +3,12 @@ package com.margelo.nitroui.gradle
 import com.android.build.api.artifact.SingleArtifact
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+import com.android.build.api.variant.BuildConfigField
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import com.google.gson.Gson
+import com.google.gson.GsonBuilder
 import java.io.File
+import java.io.Serializable
 import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
@@ -29,8 +32,18 @@ class NitroUIAppPlugin : Plugin<Project> {
     return project.file(configPath)
   }
 
+  private fun readConfiguration(configDirectory: File): AppConfiguration {
+    val configurationFile = File(configDirectory, "packages.json")
+    val reader = configurationFile.reader()
+    val gson = Gson()
+    return reader.use { gson.fromJson(it, AppConfiguration::class.java) }
+  }
+
   private fun configureApp(project: Project) {
     val configDirectory = configDirectory(project)
+    val config = readConfiguration(configDirectory)
+    val applicationRoot = project.file(config.projectRoot)
+    val cliFile = File(config.cliDirectory, "src/cli.ts")
     val abiProperty = project.providers.gradleProperty("nitroUIAbis")
     val abiList = abiProperty.getOrElse("arm64-v8a,x86_64")
     val abis = abiList.split(',')
@@ -43,11 +56,30 @@ class NitroUIAppPlugin : Plugin<Project> {
     android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
     val kotlin = project.extensions.getByType(KotlinAndroidProjectExtension::class.java)
     kotlin.jvmToolchain(17)
+    // Public `.env` values reach native code as BuildConfig fields and manifest placeholders.
+    android.buildFeatures.buildConfig = true
     val components = project.extensions.getByType(ApplicationAndroidComponentsExtension::class.java)
     val selector = components.selector()
     val variants = selector.all()
     components.onVariants(variants) { variant ->
       val capitalized = variant.name.replaceFirstChar { it.uppercase() }
+      val environment = project.providers.of(NitroUIEnvironment::class.java) { source ->
+        source.parameters.bun.set(config.bun)
+        source.parameters.cli.set(cliFile.absolutePath)
+        source.parameters.root.set(applicationRoot.absolutePath)
+        source.parameters.production.set(bundlesForProduction(android, variant.buildType, variant.debuggable))
+        if (config.envFile != null) source.parameters.envFile.set(config.envFile)
+      }
+      // Gson writes JSON string literals, which are also valid Java string literals.
+      val literals = GsonBuilder().disableHtmlEscaping().create()
+      val fields = environment.map { values ->
+        values.mapValues { (_, value) ->
+          val field: BuildConfigField<out Serializable> = BuildConfigField("String", literals.toJson(value), null)
+          field
+        }
+      }
+      variant.buildConfigFields?.putAll(fields)
+      variant.manifestPlaceholders.putAll(environment)
       val apkDirectory = variant.artifacts.get(SingleArtifact.APK)
       val artifactLoader = variant.artifacts.getBuiltArtifactsLoader()
       val metadataFile = File(configDirectory, "apks/${variant.name}.json")
@@ -60,12 +92,21 @@ class NitroUIAppPlugin : Plugin<Project> {
     }
   }
 
+  /**
+   * Whether the runtime library builds a production JavaScript bundle for this app build type. The runtime has only
+   * debug and release build types, so another build type uses the first of its `matchingFallbacks` the runtime has.
+   * Native code then gets the same `.env` mode as JavaScript, even for a debuggable build type that falls back to release.
+   */
+  private fun bundlesForProduction(android: ApplicationExtension, buildTypeName: String?, debuggable: Boolean): Boolean {
+    val buildType = buildTypeName?.let { android.buildTypes.findByName(it) } ?: return debuggable == false
+    val candidates = listOf(buildType.name) + buildType.matchingFallbacks
+    val runtimeBuildType = candidates.firstOrNull { it == "debug" || it == "release" } ?: return debuggable == false
+    return runtimeBuildType == "release"
+  }
+
   private fun configureRuntime(project: Project) {
     val configDirectory = configDirectory(project)
-    val configurationFile = File(configDirectory, "packages.json")
-    val reader = configurationFile.reader()
-    val gson = Gson()
-    val config = reader.use { gson.fromJson(it, AppConfiguration::class.java) }
+    val config = readConfiguration(configDirectory)
     val applicationRoot = project.file(config.projectRoot)
     val components = project.extensions.getByType(LibraryAndroidComponentsExtension::class.java)
     val cliFile = File(config.cliDirectory, "src/cli.ts")
@@ -84,6 +125,8 @@ class NitroUIAppPlugin : Plugin<Project> {
     components.onVariants { variant ->
       val capitalized = variant.name.replaceFirstChar { it.uppercase() }
       val production = variant.debuggable == false
+      val ota = production && config.otaEnabled
+      val variantName = variant.name
       val assetsDirectory = project.layout.buildDirectory.dir("generated/nitroUI/assets/${variant.name}")
       val imagesDirectory = project.layout.buildDirectory.dir("generated/nitroUI/images/${variant.name}")
       val resourcesDirectory = project.layout.buildDirectory.dir("generated/nitroUI/res/${variant.name}")
@@ -97,6 +140,33 @@ class NitroUIAppPlugin : Plugin<Project> {
           task.outputs.file(sourceMap)
           task.inputs.files(File(config.hermescPath), File(config.shermesPath))
         }
+        if (ota) {
+          task.outputs.dir(project.layout.buildDirectory.dir("generated/nitroUI/framework/${variant.name}/ota"))
+          task.inputs.file(File(configDirectory, "packages.json"))
+          val androidNativeInputs = project.fileTree(config.androidProject) { tree ->
+            tree.include(
+              "build.gradle",
+              "build.gradle.kts",
+              "settings.gradle",
+              "settings.gradle.kts",
+              "gradle.properties",
+              "**/build.gradle",
+              "**/build.gradle.kts",
+              "**/proguard-rules.pro",
+              "**/AndroidManifest.xml",
+              "**/*.kt",
+              "**/*.java",
+              "**/*.c",
+              "**/*.cpp",
+              "**/*.h",
+              "**/*.hpp",
+              "**/*.cmake",
+              "**/CMakeLists.txt",
+            )
+            tree.exclude("**/build/**", ".gradle/**")
+          }
+          task.inputs.files(androidNativeInputs)
+        }
         task.workingDir(applicationRoot)
         task.executable(config.bun)
         for (lockfile in lockfiles) {
@@ -106,17 +176,37 @@ class NitroUIAppPlugin : Plugin<Project> {
           task.inputs.files(patchFiles)
         }
         task.inputs.property("production", production)
+        // The OTA channel is baked into Release builds, so a new channel must rebundle.
+        if (ota) task.inputs.property("otaChannel", System.getenv("NITRO_OTA_CHANNEL") ?: "")
         task.inputs.property("bun", config.bun)
         task.inputs.property("applicationRoot", applicationRoot.absolutePath)
+        task.inputs.property("envFile", config.envFile ?: "")
+        if (config.envFile != null) task.inputs.file(config.envFile)
         val appSources = project.fileTree(applicationRoot) { tree ->
-          tree.include("**/*.ts", "**/*.tsx", "**/*.js", "**/*.cjs", "**/*.mjs", "**/*.json", "**/*.css", "**/*.svg", "**/*.png", "**/*.jpg", "**/*.jpeg")
+          tree.include("**/*.ts", "**/*.tsx", "**/*.js", "**/*.cjs", "**/*.mjs", "**/*.json", "**/*.css", "**/*.svg", "**/*.png", "**/*.jpg", "**/*.jpeg", "**/*.webp")
           tree.include(fontSource)
+          tree.include(".env", ".env.*")
           tree.exclude("node_modules/**", ".nitro/**", "android/**", "ios/**", ".git/**")
         }
         task.inputs.files(appSources)
         for (directory in sourceDirectories) {
           val sources = project.fileTree(directory) { tree ->
             tree.include("src/**", "Generated/*.ts", "nitrogen/generated/shared/javascript/**", "package.json")
+            if (ota) {
+              tree.include(
+                "nitro.json",
+                "CMakeLists.txt",
+                "android/**",
+                "cpp/**",
+                "Sources/**",
+                "Generated/**",
+                "include/**",
+                "nitrogen/generated/android/**",
+                "nitrogen/generated/shared/**",
+                "third-party/**",
+              )
+              tree.exclude("**/build/**", "android/.gradle/**")
+            }
             tree.include(fontSource)
           }
           task.inputs.files(sources)
@@ -129,6 +219,10 @@ class NitroUIAppPlugin : Plugin<Project> {
             cliFile.absolutePath, "bundle", "--root", applicationRoot.absolutePath,
             "--output", destination.absolutePath, "--android-assets-dir", images.absolutePath, "--platform", "android",
           )
+          if (config.envFile != null) {
+            arguments.add("--env-file")
+            arguments.add(config.envFile)
+          }
           if (production) {
             val framework = task.frameworkSource.get().asFile
             arguments.add("--release")
@@ -136,6 +230,10 @@ class NitroUIAppPlugin : Plugin<Project> {
             arguments.add(framework.absolutePath)
             arguments.add("--sourcemap-output")
             arguments.add(sourceMap.get().asFile.absolutePath)
+          }
+          if (ota) {
+            arguments.add("--build-configuration")
+            arguments.add(variantName)
           }
           task.setArgs(arguments)
         }
@@ -161,6 +259,8 @@ class NitroUIAppPlugin : Plugin<Project> {
 
 private data class AppConfiguration(
   val projectRoot: String,
+  val androidProject: String,
+  val otaEnabled: Boolean,
   val cliDirectory: String,
   val bundlerDirectory: String,
   val bun: String,
@@ -168,6 +268,8 @@ private data class AppConfiguration(
   val shermesPath: String,
   val packages: Map<String, String>,
   val modules: List<AppModule>,
+  /** Set by `nitro-ui prepare --env-file` to replace the `.env` files in the app root. */
+  val envFile: String?,
 )
 
 private data class AppModule(val directory: String)

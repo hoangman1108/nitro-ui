@@ -7,9 +7,12 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.FragmentContainerView
+import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.RuntimeResources
+import com.margelo.nitro.core.callSync
 import com.margelo.nitro.navigation.ShadowLayoutNode
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -126,6 +129,27 @@ class SplashScreenTest {
     runLayout()
     assertTrue("Expected the child to keep its layout request", host.getChildAt(1).isLayoutRequested)
     assertFalse(window.shouldKeepSplashScreen())
+  }
+
+  @Test fun closingTheWindowCallsItsClosedListenersOnce() {
+    var calls = 0
+    window.addOnClosedListener(
+      Callback.native {
+        calls += 1
+        Unit
+      }
+    )
+    val removed =
+      window.addOnClosedListener(
+        Callback.native {
+          calls += 10
+          Unit
+        }
+      )
+    removed.remove.callSync()
+    window.close()
+    window.close()
+    assertEquals(1, calls)
   }
 
   @Test fun aHiddenRootDoesNotKeepTheSplashScreen() {

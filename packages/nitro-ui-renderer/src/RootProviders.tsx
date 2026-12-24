@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 import { RendererContext, type RendererContextValue } from './contexts/RendererContext'
 import { RootContext } from './contexts/RootContext'
+import { WindowSceneContext } from './hooks/useWindowScene'
+import type { WindowScene } from './specs/WindowScene.nitro'
 import type { ViewController } from './specs/ViewController.nitro'
 
 export interface RootProvidersProps {
@@ -11,6 +13,7 @@ export interface RootProvidersProps {
    * reads it. Components that do then fail with the "must be used inside a NitroUI root" error.
    */
   viewController?: ViewController
+  scene?: WindowScene
   children: ReactNode
 }
 
@@ -21,7 +24,9 @@ export interface RootProvidersProps {
 export function RootProviders(props: RootProvidersProps): ReactNode {
   return (
     <RendererContext value={props.renderer}>
-      <RootContext value={props.viewController}>{props.children}</RootContext>
+      <RootContext value={props.viewController}>
+        <WindowSceneContext value={props.scene}>{props.children}</WindowSceneContext>
+      </RootContext>
     </RendererContext>
   )
 }

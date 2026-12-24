@@ -19,6 +19,11 @@ void initializeMMKVPlatform() {
   }
 }
 
+std::string appGroupMMKVDirectory(const std::string&) {
+  // HybridMMKV opens App Group stores only on Apple platforms.
+  throw std::logic_error("App Groups exist only on iOS.");
+}
+
 std::array<std::uint8_t, 32> digestMMKVId(std::string_view id) {
   if (id.size() > static_cast<std::size_t>(std::numeric_limits<jsize>::max())) {
     throw std::invalid_argument("MMKV ID is too large.");

@@ -62,6 +62,24 @@ abstract class HybridLongPressGestureRecognizerSpec: HybridGestureRecognizerSpec
   @get:Keep
   @set:DoNotStrip
   @set:Keep
+  abstract var shouldRecognizeSimultaneouslyWith: Callback<(recognizer: HybridLongPressGestureRecognizerSpec, other: HybridGestureRecognizerSpec) -> Boolean>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var shouldRequireFailureOf: Callback<(recognizer: HybridLongPressGestureRecognizerSpec, other: HybridGestureRecognizerSpec) -> Boolean>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
+  abstract var shouldBeRequiredToFailBy: Callback<(recognizer: HybridLongPressGestureRecognizerSpec, other: HybridGestureRecognizerSpec) -> Boolean>?
+
+  @get:DoNotStrip
+  @get:Keep
+  @set:DoNotStrip
+  @set:Keep
   abstract var onLongPress: Callback<(recognizer: HybridLongPressGestureRecognizerSpec, view: HybridViewSpec) -> Unit>?
 
   // Methods

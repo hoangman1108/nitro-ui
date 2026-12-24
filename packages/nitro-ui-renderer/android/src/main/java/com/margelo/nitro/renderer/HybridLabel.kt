@@ -117,11 +117,25 @@ private constructor(
     }
   }
 
+  /** Shows the downloaded font and lays the text out again, or throws why the font never arrived. */
+  internal fun fontSettled() {
+    applyFont()
+    nativeState.invalidateLayout()
+  }
+
   private fun applyFont() {
     val asset = font
     if (asset != null) {
-      label.typeface = AssetFonts.load(asset)
-      return
+      val typeface = AssetFonts.load(asset, this)
+      if (typeface != null) {
+        label.typeface = typeface
+        return
+      }
+      // The system font only stands in until the download finishes, so Android 8 skips the weight it can't show.
+      if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.P) {
+        label.typeface = Typeface.DEFAULT
+        return
+      }
     }
     if (fontWeight == FontWeight.REGULAR) {
       label.typeface = Typeface.DEFAULT

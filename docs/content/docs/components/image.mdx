@@ -1,6 +1,6 @@
 ---
 title: Image
-description: Display a bundled asset or an image loaded by native code.
+description: Display a bundled asset, an SF Symbol or Material Symbol, or an image loaded by native code.
 ---
 
 import { ImageExample } from '@/components/figures/renderer-examples'
@@ -41,6 +41,65 @@ Set `tintColor` in `style` to paint every visible pixel of the image in one colo
 <Image image={pin} resizeMode="contain" layout={{ width: 24, height: 24 }} style={{ tintColor: '#007aff' }} />
 ```
 
+## Show an SF Symbol
+
+On iOS, pass a symbol's name as `{ sfSymbol }`. The name is type-checked against the SF Symbols catalog. Add `weight` to match the text beside the symbol and `scale` to pick its small, medium or large variant. Set `tintColor` to color it.
+
+```tsx
+<Image image={{ sfSymbol: 'star.fill', weight: 'semibold' }} resizeMode="contain" layout={{ width: 20, height: 20 }} style={{ tintColor: '#ff9500' }} />
+```
+
+Symbols with the same name, weight and scale share one native image, so an inline object doesn't load the symbol again when the component renders. With `resizeMode="contain"` the symbol fills the frame. With `center` it keeps its natural size, which `scale` changes.
+
+SF Symbols exist only on iOS, and Android throws for an `{ sfSymbol }` source. Use `Platform.select` to pass a [Material Symbol](#show-a-material-symbol) or another image there:
+
+```tsx
+import { Platform } from 'nitro-ui-core'
+
+<Image image={Platform.select({ ios: { sfSymbol: 'star.fill' }, android: { materialSymbol: 'star', fill: true } })} resizeMode="contain" layout={{ width: 20, height: 20 }} />
+```
+
+## Show a Material Symbol
+
+[Material Symbols](https://fonts.google.com/icons) come from the `nitro-ui-material-symbols` package. Its bundler plugin replaces each `{ materialSymbol }` source with the icon's SVG when the app is built, so the app contains only the icons it uses. They're vectors on both platforms.
+
+```sh
+bun add nitro-ui-material-symbols
+```
+
+Add the plugin to `app.json`, and add the package to `compilerOptions.types` in `tsconfig.json` to type-check the names:
+
+```json title="app.json"
+{
+  "bundler": {
+    "plugins": ["nitro-ui-material-symbols/bundler"]
+  }
+}
+```
+
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "types": ["nitro-ui-runtime", "nitro-ui-material-symbols"]
+  }
+}
+```
+
+Pass the icon's name, and optionally `fill`, `weight` and `style`. The icons are black, so set `tintColor` to color them.
+
+```tsx
+<Image image={{ materialSymbol: 'favorite', fill: true, style: 'rounded' }} resizeMode="contain" layout={{ width: 24, height: 24 }} style={{ tintColor: '#ff2d55' }} />
+```
+
+| Option | Values |
+| --- | --- |
+| `materialSymbol` | The icon's name, such as `'arrow_back'`. |
+| `fill` | `true` for the filled variant. Defaults to `false`. |
+| `weight` | `100` to `700` in steps of 100. Defaults to `400`. Other weights need the matching package, for example `bun add @material-symbols/svg-300`. |
+| `style` | `'outlined'` (default), `'rounded'` or `'sharp'`. |
+
+The build reads the source, so write it as an object literal. A name in a variable, or a source built from another object, fails the build. A misspelled name or a missing weight package fails it too, pointing at the line. Rebuild the native app after adding an icon in a Debug build, as with any new image file. The same sources work as [tab bar icons](/docs/navigation/components/tab-screen#screen-options).
+
 ## Load images in a recycled cell
 
 The `image` prop accepts a native image or an `ImageLoader`. Passing a loader lets the native view request the image when it becomes visible and drop it when it goes offscreen. On iOS, a view on a screen that is covered or on another tab keeps its image, so it is there when the screen returns. Passing an already loaded image keeps it in memory while the view references it. A bundled asset import gives you a loader you can pass directly to each cell.
@@ -68,7 +127,7 @@ The prop applies when the view decodes an `ImageLoader`'s image for its own size
 
 | Prop | Type | Use |
 | --- | --- | --- |
-| `image` | `Image` or `ImageLoader` | Display a native image or load one as the view becomes visible. Bundled image imports provide a loader. |
+| `image` | `Image`, `ImageLoader` or `SymbolSource` | Display a native image, load one as the view becomes visible, or show an SF Symbol or Material Symbol. Bundled image imports provide a loader. [SF Symbols](#show-an-sf-symbol) · [Material Symbols](#show-a-material-symbol) |
 | `resizeMode` | `ResizeMode` | Fit the image using `cover` (default), `contain`, `center`, or `stretch`. |
 | `decodeSize` | `'view'` or `'original'` | Decode eligible images to the measured frame by default. Choose `original` to retain full resolution. The `center` mode always uses source resolution. |
 | `androidEnableHardwareBitmap` | `boolean` | Android only. Keep the view's decode in graphics memory, which about halves the memory of a displayed photo. Off by default. [Trade-offs](#keep-photos-in-graphics-memory-on-android) |

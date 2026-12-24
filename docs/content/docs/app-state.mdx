@@ -1,0 +1,79 @@
+---
+title: App state
+description: Find out whether the app is in the foreground and react when it moves to the background.
+---
+
+Read `Application.state` from `nitro-ui-core` or `nitro-ui-renderer`. Both packages share the same application lifecycle. Use it to pause work, such as polling, while the app is in the background and to refresh data when it returns.
+
+On iOS, the state follows the most active scene. On Android, it covers all activities in the process. A change to a single window may leave the application state unchanged.
+
+## States
+
+| State | Meaning |
+| --- | --- |
+| `'active'` | The app is in the foreground and receiving events. |
+| `'inactive'` | The app is visible but not receiving events, such as while the app switcher or a system dialog is shown. |
+| `'background'` | The app is not visible. |
+
+## Read the current state
+
+```tsx
+import { Application } from 'nitro-ui-core'
+
+if (Application.state === 'active') refresh()
+```
+
+## Listen for changes
+
+`addOnStateChangedListener` reports changes after you subscribe. When the app returns from the background, the listener receives `'inactive'` before `'active'`. During the callback, `Application.state` matches the state passed to the listener.
+
+Remove the subscription when you no longer need it.
+
+```tsx
+import { useEffect } from 'react'
+import { Application } from 'nitro-ui-core'
+
+useEffect(() => {
+  const subscription = Application.addOnStateChangedListener((state) => {
+    if (state === 'active') refresh()
+  })
+  return subscription.remove
+}, [])
+```
+
+On Android, the app reports leaving the foreground after a short delay. Rotating the screen recreates the Activity, and the delay keeps that from showing up as a change.
+
+## Observe a single window scene
+
+Use `useWindowScene()` when work belongs to one window. For example, a video should pause when its window moves to the background even if another window keeps the app active.
+
+`registerApp` provides the scene automatically. If you create your own window with `Application.registerRoot`, pass its scene to `renderRoot(element, controller, scene)`.
+
+```tsx
+import { useLayoutEffect } from 'react'
+import { useWindowScene, type SceneActivationState } from 'nitro-ui-renderer'
+
+function useVideoPlayback(setPlaying: (playing: boolean) => void) {
+  const scene = useWindowScene()
+  useLayoutEffect(() => {
+    function update(state: SceneActivationState) {
+      setPlaying(state === 'foreground-active')
+    }
+
+    const subscription = scene.addOnActivationStateChangedListener(update)
+    update(scene.activationState)
+    return subscription.remove
+  }, [scene, setPlaying])
+}
+```
+
+| `scene.activationState` | iOS window scene | Android host Activity |
+| --- | --- | --- |
+| `'foreground-active'` | Active in the foreground | Resumed |
+| `'foreground-inactive'` | In the foreground but inactive | Started or paused |
+| `'background'` | In the background | Created or stopped |
+| `'unattached'` | Connecting or disconnected | Before creation or after destruction |
+
+On Android, the scene follows the Activity without the delay used by `Application.state`. When Android recreates the Activity, the same scene and its subscriptions follow the replacement. You can see `'unattached'` during this transition.
+
+On iOS, call `super` if you override lifecycle methods in `NitroUISceneDelegate` so the scene receives the transitions.

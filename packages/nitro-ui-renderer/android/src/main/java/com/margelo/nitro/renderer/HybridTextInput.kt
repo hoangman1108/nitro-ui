@@ -6,7 +6,7 @@ import android.view.Gravity
 import android.view.inputmethod.InputMethodManager
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.ErrorSource
-import com.margelo.nitro.core.GlobalErrorHandler
+import com.margelo.nitro.core.UncaughtErrorReporter
 import com.margelo.nitro.core.callOnUI
 import com.margelo.nitro.core.callSync
 
@@ -34,7 +34,7 @@ private constructor(
         try {
           callback.callSync(edit)
         } catch (error: Throwable) {
-          GlobalErrorHandler.reportError(ErrorSource.UI_CALLBACK, error)
+          UncaughtErrorReporter.report(ErrorSource.UI_CALLBACK, error)
           current
         }
       }

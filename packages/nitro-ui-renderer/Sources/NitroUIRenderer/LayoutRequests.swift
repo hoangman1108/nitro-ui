@@ -1,4 +1,6 @@
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 /// The layout passes that native views asked for with ``View/invalidateLayout()``. Main thread only.
@@ -27,6 +29,7 @@ final class LayoutRequests {
   private var isFlushScheduled = false
   /// Whether a pass is laying out a tree right now.
   private(set) var isRunning = false
+  private(set) var suppressesAnimations = false
   // The passes that ran from a view controller's layout in this turn of the run loop.
   private var layoutPasses = 0
   #if DEBUG
@@ -56,6 +59,8 @@ final class LayoutRequests {
     layoutPasses += 1
     // UIKit also lays this view out inside its own animation blocks, such as the one that moves what follows the
     // keyboard. The new frames belong to the content and must not animate along.
+    suppressesAnimations = UIView.areAnimationsEnabled
+    defer { suppressesAnimations = false }
     UIView.performWithoutAnimation { runPending() }
   }
 
@@ -101,7 +106,7 @@ final class LayoutRequests {
         + "Call invalidateLayout() only when the content's size changed, not every time the view receives a frame "
         + "in setFrame or layoutSubviews."
       let error = RuntimeError(message)
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     #endif
   }
 

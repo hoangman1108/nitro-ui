@@ -93,6 +93,10 @@ The React subtree belongs to the recycled cell. A cell that displayed a bookmark
 
 For photos, give the image a bounded frame and set `recyclingKey` to the identity of the photo. The native image view clears its previous image when that key changes, including while the new image loads. [Image](/docs/components/image#load-images-in-a-recycled-cell)
 
+## Drag inside a row
+
+For a reorder handle, attach the pan to the handle so a drag elsewhere on the row can scroll. For a swipe action on the whole row, [check the drag direction before the pan begins](/docs/gestures#handle-drags-inside-scrolling-content).
+
 ## Size the viewport and rows
 
 A vertical list fills the available width and measures each cell's height from its content. A horizontal list fills the available height and measures the cell's width. Give the parent a bounded size on both axes. If the rows have a known size, supply `height` or `width` on the item in points. Let variable-height text rows measure themselves so wrapping and text edits can change their height.

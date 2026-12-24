@@ -22,6 +22,26 @@ namespace margelo::nitro::links {
 
   // Static methods
 
+  Promise<bool> HybridLinkingSpecSwift::canOpenURL(const swift::String& url) {
+    auto __result = withCxxResult<Promise<bool>>([&](void* __outResult) {
+      return ::NitroLinks::HybridLinkingSpec_cxx::canOpenURL(url, __outResult);
+    });
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+    return std::move(__result.value());
+  }
+
+  Promise<void> HybridLinkingSpecSwift::openSettings() {
+    auto __result = withCxxResult<Promise<void>>([&](void* __outResult) {
+      return ::NitroLinks::HybridLinkingSpec_cxx::openSettings(__outResult);
+    });
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+    return std::move(__result.value());
+  }
+
   Promise<void> HybridLinkingSpecSwift::openURL(const swift::String& url) {
     auto __result = withCxxResult<Promise<void>>([&](void* __outResult) {
       return ::NitroLinks::HybridLinkingSpec_cxx::openURL(url, __outResult);
@@ -34,6 +54,8 @@ namespace margelo::nitro::links {
 
   const std::shared_ptr<const HybridClass>& HybridLinkingSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
+      clazz.registerStaticHybridMethod("canOpenURL", &HybridLinkingSpecSwift::canOpenURL);
+      clazz.registerStaticHybridMethod("openSettings", &HybridLinkingSpecSwift::openSettings);
       clazz.registerStaticHybridMethod("openURL", &HybridLinkingSpecSwift::openURL);
     });
     return hybridClass;

@@ -2,7 +2,7 @@
 
 #include "WebSocketConnection.hpp"
 #include <NitroModules/Dispatcher.hpp>
-#include <NitroModules/GlobalErrorHandler.hpp>
+#include <NitroUIErrors/UncaughtErrorReporter.hpp>
 #include <NitroUINetworking/HybridWebSocketSpec.hpp>
 #include <deque>
 #include <map>
@@ -47,7 +47,7 @@ public:
     try {
       callback.callSync(args...);
     } catch (...) {
-      GlobalErrorHandler::reportError(ErrorSource::JSCallback,
+      nitroui::UncaughtErrorReporter::report(ErrorSource::JSCallback,
                                       std::current_exception());
     }
   }

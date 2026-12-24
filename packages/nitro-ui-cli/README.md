@@ -11,11 +11,11 @@ bun run start
 `bun run start` starts the dev server that Debug builds load JavaScript from. Press `i` or `a` in it to build and open the app on iOS or Android, or `shift+i` or `shift+a` to open the last build without building. To build without the dev server:
 
 ```sh
-bun run ios --device <simulator-UDID>
+bun run ios --device <simulator-or-iPhone-UDID>
 bun run android --device <adb-serial>
 ```
 
-Use `xcrun simctl list devices booted` to find a running simulator. You can also open `ios/NitroUI.xcodeproj` in Xcode, select a simulator, and run the app after installing dependencies. For Android, use `adb devices` to find a connected device or running emulator, or open `android/` in Android Studio.
+Pass `--list-devices` instead of `--device` to choose from the connected devices, booted simulators and running emulators. To find an ID yourself, use `xcrun simctl list devices booted` to find a running simulator, or `xcrun devicectl list devices` to find a connected iPhone. You can also open `ios/NitroUI.xcodeproj` in Xcode, select a simulator, and run the app after installing dependencies. For Android, use `adb devices` to find a connected device or running emulator, or open `android/` in Android Studio.
 
 The package includes the [guides](https://nitro-ui.com/docs) as Markdown in `docs/`. `package-docs.md` indexes them with the SDK package READMEs.
 
@@ -144,4 +144,4 @@ bun run nitro-ui test --platform ios
 bun run nitro-ui test --platform android -t 'Storage'
 ```
 
-`nitro-ui test` builds and installs the Debug app, then runs `*.harness.ts(x)` files inside it on a simulator or emulator. See [nitro-ui-harness](../nitro-ui-harness/README.md).
+`nitro-ui test` builds and installs the Debug app, then runs `*.harness.ts(x)` files inside it on a simulator, an emulator, or a physical device. See [nitro-ui-harness](../nitro-ui-harness/README.md).

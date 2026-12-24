@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "classes": {
+    "SwiftUITree": {
+      "apple": {
+        "implementation": {
+          "className": "HybridSwiftUITree"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

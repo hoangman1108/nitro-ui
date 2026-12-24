@@ -12,6 +12,13 @@ internal import NitroUIRendererAppleCxx
 // of imported C++ types from their metadata accessors, which Swift emits as hidden.
 // NitroUIRenderer-Swift-Cxx-Umbrella.hpp renames those calls to these exported functions.
 
+/// Exported copy of `$sSo7margeloO5nitroO00197Callback__cxxLRef__cxxConstNitroUIRendererHybridLongPressGestureRecognizerSpec_cxx__cxxLRef__cxxConstNitroUIRendererHybridGestureRecognizerSpec_cxxCBool_hpIAAeEbaACiaCBahJBbthzbIdwEjlakBekJCaaEeadhVMa`, the type metadata accessor of `margelo.nitro.Callback<((__cxxLRef<__cxxConst<NitroUIRenderer.HybridLongPressGestureRecognizerSpec_cxx>>, __cxxLRef<__cxxConst<NitroUIRenderer.HybridGestureRecognizerSpec_cxx>>) -> CBool)>`.
+@_silgen_name("nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridLongPressGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx")
+public func __nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridLongPressGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx(_ request: UInt) -> (UnsafeRawPointer, UInt) {
+  // Imported C++ records' metadata is always complete (MetadataState::Complete).
+  return (unsafeBitCast(margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridLongPressGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx.self as Any.Type, to: UnsafeRawPointer.self), 0)
+}
+
 /// Exported copy of `$sSo7margeloO5nitroO00183Callback__cxxLRef__cxxConstNitroUIRendererHybridLongPressGestureRecognizerSpec_cxx__cxxLRef__cxxConstNitroUIRendererHybridViewSpec_cxxCBool_mwCCEdrbaJChaGyhDJaxgAbIduEilakBekDAaaBdadhVMa`, the type metadata accessor of `margelo.nitro.Callback<((__cxxLRef<__cxxConst<NitroUIRenderer.HybridLongPressGestureRecognizerSpec_cxx>>, __cxxLRef<__cxxConst<NitroUIRenderer.HybridViewSpec_cxx>>) -> CBool)>`.
 @_silgen_name("nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridLongPressGestureRecognizerSpec_cxx___NitroUIRenderer__HybridViewSpec_cxx")
 public func __nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridLongPressGestureRecognizerSpec_cxx___NitroUIRenderer__HybridViewSpec_cxx(_ request: UInt) -> (UnsafeRawPointer, UInt) {
@@ -19,11 +26,25 @@ public func __nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__Hy
   return (unsafeBitCast(margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridLongPressGestureRecognizerSpec_cxx___NitroUIRenderer__HybridViewSpec_cxx.self as Any.Type, to: UnsafeRawPointer.self), 0)
 }
 
+/// Exported copy of `$sSo7margeloO5nitroO00191Callback__cxxLRef__cxxConstNitroUIRendererHybridPanGestureRecognizerSpec_cxx__cxxLRef__cxxConstNitroUIRendererHybridGestureRecognizerSpec_cxxCBool_gcIDHdEbaIHhaAAahBAbnhAbCdEGjlakFdkHBaaEeadhVMa`, the type metadata accessor of `margelo.nitro.Callback<((__cxxLRef<__cxxConst<NitroUIRenderer.HybridPanGestureRecognizerSpec_cxx>>, __cxxLRef<__cxxConst<NitroUIRenderer.HybridGestureRecognizerSpec_cxx>>) -> CBool)>`.
+@_silgen_name("nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridPanGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx")
+public func __nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridPanGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx(_ request: UInt) -> (UnsafeRawPointer, UInt) {
+  // Imported C++ records' metadata is always complete (MetadataState::Complete).
+  return (unsafeBitCast(margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridPanGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx.self as Any.Type, to: UnsafeRawPointer.self), 0)
+}
+
 /// Exported copy of `$sSo7margeloO5nitroO00176Callback__cxxLRef__cxxConstNitroUIRendererHybridPanGestureRecognizerSpec_cxx__cxxLRef__cxxConstNitroUIRendererHybridViewSpec_cxxCBool_ljCFBdrbaHIgaExhFHaxgBbCdJFilakFdkBzaBdadhVMa`, the type metadata accessor of `margelo.nitro.Callback<((__cxxLRef<__cxxConst<NitroUIRenderer.HybridPanGestureRecognizerSpec_cxx>>, __cxxLRef<__cxxConst<NitroUIRenderer.HybridViewSpec_cxx>>) -> CBool)>`.
 @_silgen_name("nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridPanGestureRecognizerSpec_cxx___NitroUIRenderer__HybridViewSpec_cxx")
 public func __nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridPanGestureRecognizerSpec_cxx___NitroUIRenderer__HybridViewSpec_cxx(_ request: UInt) -> (UnsafeRawPointer, UInt) {
   // Imported C++ records' metadata is always complete (MetadataState::Complete).
   return (unsafeBitCast(margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridPanGestureRecognizerSpec_cxx___NitroUIRenderer__HybridViewSpec_cxx.self as Any.Type, to: UnsafeRawPointer.self), 0)
+}
+
+/// Exported copy of `$sSo7margeloO5nitroO00191Callback__cxxLRef__cxxConstNitroUIRendererHybridTapGestureRecognizerSpec_cxx__cxxLRef__cxxConstNitroUIRendererHybridGestureRecognizerSpec_cxxCBool_gcIDHdEbaIHhaAAahBAbnhAbCdEGjlakFdkHBaaEeadhVMa`, the type metadata accessor of `margelo.nitro.Callback<((__cxxLRef<__cxxConst<NitroUIRenderer.HybridTapGestureRecognizerSpec_cxx>>, __cxxLRef<__cxxConst<NitroUIRenderer.HybridGestureRecognizerSpec_cxx>>) -> CBool)>`.
+@_silgen_name("nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx")
+public func __nitro_NitroUIRenderer_metadata_Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx(_ request: UInt) -> (UnsafeRawPointer, UInt) {
+  // Imported C++ records' metadata is always complete (MetadataState::Complete).
+  return (unsafeBitCast(margelo.nitro.renderer.swift_bridge.Callback_bool___NitroUIRenderer__HybridTapGestureRecognizerSpec_cxx___NitroUIRenderer__HybridGestureRecognizerSpec_cxx.self as Any.Type, to: UnsafeRawPointer.self), 0)
 }
 
 /// Exported copy of `$sSo7margeloO5nitroO00176Callback__cxxLRef__cxxConstNitroUIRendererHybridTapGestureRecognizerSpec_cxx__cxxLRef__cxxConstNitroUIRendererHybridViewSpec_cxxCBool_ljCFBdrbaHIgaExhFHaxgBbCdJFilakFdkBzaBdadhVMa`, the type metadata accessor of `margelo.nitro.Callback<((__cxxLRef<__cxxConst<NitroUIRenderer.HybridTapGestureRecognizerSpec_cxx>>, __cxxLRef<__cxxConst<NitroUIRenderer.HybridViewSpec_cxx>>) -> CBool)>`.

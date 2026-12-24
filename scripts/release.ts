@@ -45,7 +45,7 @@ const rootContents: unknown = await Bun.file(rootManifestPath).json()
 const rootManifest = rootSchema.parse(rootContents)
 const directory = join(root, 'packages')
 const packageDirectories = await readdir(directory)
-const sharedPackages = new Set(['nitro-ffigen', 'nitro-hermes', 'nitro-links', 'nitro-mmkv', 'nitro-networking'])
+const sharedPackages = new Set(['nitro-ffigen', 'nitro-hermes', 'nitro-links', 'nitro-mmkv', 'nitro-networking', 'nitro-ota'])
 const packages = []
 for (const name of packageDirectories) {
   const source = join(directory, name)
@@ -129,12 +129,16 @@ for (const item of packages) {
     case 'create-nitro-ui':
       files.push('template')
       break
+    case 'nitro-ota':
     case 'nitro-mmkv':
       files.push('Package.swift', 'ios', 'android', 'cpp', 'nitrogen/generated')
       break
     case 'nitro-links':
     case 'nitro-ui-glass':
       files.push('Package.swift', 'ios', 'android', 'nitrogen/generated')
+      break
+    case 'nitro-ui-widgets':
+      files.push('Package.swift', 'ios', 'extension', 'nitrogen/generated')
       break
     case 'nitro-ui-layout':
       // This package exposes generated declarations rather than a JavaScript entry.

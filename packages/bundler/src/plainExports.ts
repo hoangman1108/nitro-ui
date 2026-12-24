@@ -44,6 +44,7 @@ export function plainExports(fileName: string, code: string, exportNames: string
   for (const statement of program.body) {
     const plain = plainExportName(statement)
     if (plain !== undefined) exported.add(plain)
+    if (isModuleExportsAssignment(statement)) exported.add('default')
     const getter = exportGetter(statement, fileName)
     if (getter === undefined) continue
     exported.add(getter.name)
@@ -268,6 +269,14 @@ function propertyName(key: ESTree.PropertyKey) {
   if (key.type === 'Identifier') return key.name
   if (key.type === 'Literal' && typeof key.value === 'string') return key.value
   return undefined
+}
+
+/** Recognizes a top-level `module.exports = value`, which Rolldown emits for CommonJS default-export entry chunks. */
+function isModuleExportsAssignment(statement: ESTree.Statement | ESTree.Directive) {
+  if (statement.type !== 'ExpressionStatement' || statement.expression.type !== 'AssignmentExpression') return false
+  const target = statement.expression.left
+  if (target.type !== 'MemberExpression' || target.computed) return false
+  return target.object.type === 'Identifier' && target.object.name === 'module' && target.property.type === 'Identifier' && target.property.name === 'exports'
 }
 
 /** The name of a top-level `exports.name = value`, which Rolldown emits for a binding it knows is never reassigned. */

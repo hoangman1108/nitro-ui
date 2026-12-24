@@ -44,14 +44,15 @@ export async function buildAndroidApp(options: {
   abi: string | undefined
   variant: string | undefined
   build: boolean
+  envFile: string | undefined
 }): Promise<AndroidApp> {
-  const { root, release, device, abi, variant, build } = options
+  const { root, release, device, abi, variant, build, envFile } = options
   let selectedAbi = abi
   if (device !== undefined && selectedAbi === undefined) {
     selectedAbi = await deviceOutput([findAdb(), '-s', device, 'shell', 'getprop', 'ro.product.cpu.abi'], root)
   }
   if (selectedAbi !== undefined) abiSchema.parse(selectedAbi)
-  if (build) await prepare(root, false)
+  if (build) await prepare(root, false, envFile)
   const config = await readAppConfig(root)
   const project = resolve(root, config.android.project)
   const defaultVariant = release ? config.android.releaseVariant : config.android.debugVariant
@@ -98,11 +99,12 @@ export async function buildAndroid(options: {
   launchOnly: boolean
   abi: string | undefined
   variant: string | undefined
+  envFile: string | undefined
 }): Promise<void> {
-  const { root, release, device, buildOnly, launchOnly, abi, variant } = options
+  const { root, release, device, buildOnly, launchOnly, abi, variant, envFile } = options
   if (buildOnly === false && device === undefined) throw new Error('Specify --device <adb serial>, or use --build-only.')
   if (buildOnly && launchOnly) throw new Error('Use either --build-only or --launch-only.')
-  const app = await buildAndroidApp({ root: root, release: release, device: device, abi: abi, variant: variant, build: launchOnly === false })
+  const app = await buildAndroidApp({ root: root, release: release, device: device, abi: abi, variant: variant, build: launchOnly === false, envFile: envFile })
   if (launchOnly === false) console.log(`Built ${app.applicationId}: ${app.apk}`)
   if (buildOnly || device === undefined) return
   const adb = findAdb()

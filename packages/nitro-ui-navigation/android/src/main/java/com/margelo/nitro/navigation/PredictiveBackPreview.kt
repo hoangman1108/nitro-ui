@@ -14,7 +14,7 @@ import androidx.core.view.OneShotPreDrawListener
 import androidx.core.view.doOnPreDraw
 import com.margelo.nitro.core.Callback
 import com.margelo.nitro.core.ErrorSource
-import com.margelo.nitro.core.GlobalErrorHandler
+import com.margelo.nitro.core.UncaughtErrorReporter
 import com.margelo.nitro.core.RuntimeResources
 import com.margelo.nitro.core.callSync
 
@@ -114,7 +114,7 @@ internal class PredictiveBackPreview(
         )
       } catch (error: Throwable) {
         callbackFailed = true
-        GlobalErrorHandler.reportError(ErrorSource.NATIVE_CALLBACK, error)
+        UncaughtErrorReporter.report(ErrorSource.NATIVE_CALLBACK, error)
         null
       }
     if (restored) return

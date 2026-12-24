@@ -58,6 +58,8 @@ namespace margelo::nitro::links {
     // Properties
     // Methods
     // Static methods
+    static Promise<bool> canOpenURL(const swift::String& url);
+    static Promise<void> openSettings();
     static Promise<void> openURL(const swift::String& url);
 
   protected:

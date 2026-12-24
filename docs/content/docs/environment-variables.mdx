@@ -1,0 +1,86 @@
+---
+title: Environment variables
+description: Read build-time values such as API URLs from .env files.
+---
+
+Put values that differ between builds, such as API URLs, in `.env` files in the app root. Only keys that start with `NITRO_PUBLIC_` reach the app.
+
+```sh
+# .env
+NITRO_PUBLIC_API_URL=https://api.example.com
+```
+
+```ts
+const response = await fetch(`${process.env.NITRO_PUBLIC_API_URL}/users`)
+```
+
+Anything an app ships can be read out of it, so never put a secret in a `NITRO_PUBLIC_` key. Other keys in the same files stay out of the app.
+
+## Files and modes
+
+Debug builds and the dev server load `development` values. Release builds load `production` values. For each mode the CLI reads these files from the app root, and later files win:
+
+1. `.env`
+2. `.env.local`
+3. `.env.development` or `.env.production`
+4. `.env.development.local` or `.env.production.local`
+
+`.local` files hold values for one machine, and the starter's `.gitignore` leaves them out of Git. The files are parsed the way Bun reads them, without expanding `$` references.
+
+To build with one file instead, for example for a staging build, pass `--env-file`. The path is relative to the app root, and the file replaces the default files in both modes.
+
+```sh
+bun run android --build-only --release --env-file .env.staging
+```
+
+`nitro-ui start`, `prepare`, `ios`, `android`, `test` and `bundle` accept `--env-file`.
+
+Values only come from `.env` files, never from variables set in the shell. On CI, write the values to a file such as `.env.production.local`, or pass `--env-file`.
+
+## Read values
+
+The bundler replaces each `process.env.NITRO_PUBLIC_*` read with its value as a string when it builds the app. Nothing is looked up at runtime, so write out the whole `process.env.NITRO_PUBLIC_API_URL` expression. Destructuring `process.env` or reading a key by a computed name gives `undefined`. Assigning or deleting a public key fails the build, since every read would still get the value from the file. Copy it into a local variable to change it, for example in a test.
+
+The dev server loads the files once, so restart it after editing a `.env` file.
+
+## Android
+
+The Gradle plugin adds each public key to the app's `BuildConfig` and as a manifest placeholder. A build gets the same mode's values as its JavaScript bundle: Debug builds `development`, Release builds `production`. Other build types get the mode of the first of their `matchingFallbacks` that is `debug` or `release`, which is also the JavaScript bundle they ship.
+
+```kotlin
+val apiUrl = BuildConfig.NITRO_PUBLIC_API_URL
+```
+
+```xml
+<meta-data android:name="api_url" android:value="${NITRO_PUBLIC_API_URL}" />
+```
+
+Gradle reads the `.env` files on every build, so an edit takes effect in the next build, including builds started from Android Studio. Those builds use the `--env-file` of the last command that prepared the native projects: `prepare`, `ios`, `android` or `test`.
+
+## iOS
+
+`nitro-ui prepare` adds each public key to `.nitro/NitroUI.xcconfig`, the build settings of the starter's Xcode targets. The Debug configuration gets `development` values and every other configuration `production` values, matching the bundle each one ships. `Info.plist` and other build settings can use them:
+
+```xml
+<key>APIURL</key>
+<string>$(NITRO_PUBLIC_API_URL)</string>
+```
+
+Xcode reads build settings before a build starts. When a build started from Xcode finds that the `.env` files changed since then, it updates the settings and stops with an error, so native code and JavaScript never ship different values. Build again to continue. `nitro-ui ios` prepares the project first, so its builds do not stop.
+
+An xcconfig file cannot hold `$`, line breaks or spaces at either end of a value, so a key with such a value is left out of the build settings with a warning. JavaScript still gets it.
+
+Builds started from Xcode use the `--env-file` of the last command that prepared the native projects: `prepare`, `ios`, `android` or `test`.
+
+## Types
+
+`nitro-ui prepare` and `nitro-ui start` write `nitro-env.d.ts` to the app root. It types each public key on `process.env`: a key is a `string` when every build sets it, and optional otherwise. The file lists key names, never values, and ignores `.local` files, so you can commit it.
+
+The starter's `tsconfig.json` includes `nitro-env.d.ts`. In an app created before, add it to `include`:
+
+```json
+{
+  "extends": "nitro-ui-cli/tsconfig.json",
+  "include": ["src", "nitro-env.d.ts"]
+}
+```

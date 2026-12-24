@@ -1,4 +1,5 @@
 import { Android, iOS, type HybridObject } from 'nitro-core'
+import type { ListenerSubscription } from './ListenerSubscription'
 import type { Screen } from './Screen.nitro'
 import type { ViewController } from './ViewController.nitro'
 import type { WindowScene } from './WindowScene.nitro'
@@ -43,4 +44,11 @@ export declare class Window extends HybridObject {
    * @see {@linkcode showSplashScreen}
    */
   hideSplashScreen(): void
+
+  /**
+   * Calls the listener once when the window is gone for good while the application keeps running,
+   * so its React root can unmount. iOS closes it when its scene disconnects. Android closes
+   * it when its Activity finishes and the runtime keeps running.
+   */
+  addOnClosedListener(listener: () => void): ListenerSubscription
 }

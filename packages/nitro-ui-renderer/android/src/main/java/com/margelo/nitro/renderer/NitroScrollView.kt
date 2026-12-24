@@ -16,12 +16,20 @@ import kotlin.math.abs
 class NitroScrollView(context: Context) : ScrollView(context), GestureHost {
   override var observeTouch: ((MotionEvent) -> Unit)? = null
 
+  override var touchArbiter: TouchArbiter? = null
+
   /** Called with the content offset in pixels when either axis scrolls. */
   var onContentOffsetChange: ((x: Int, y: Int) -> Unit)? = null
+
+  /** Stands in for `UIScrollView.panGestureRecognizer`. */
+  val scrollPan = HybridScrollPanGestureRecognizer(this)
 
   private val horizontal = HorizontalScroller(context)
   private var downX = 0f
   private var downY = 0f
+
+  /** Whether a drag scrolled or overscrolled the view during the current `onTouchEvent`. */
+  private var dragged = false
 
   init {
     horizontal.clipChildren = false
@@ -46,22 +54,60 @@ class NitroScrollView(context: Context) : ScrollView(context), GestureHost {
 
   override fun dispatchTouchEvent(event: MotionEvent): Boolean {
     if (!isEnabled) return false
-    observeTouch?.invoke(event)
-    val handled = super.dispatchTouchEvent(event)
-    return handled || observeTouch != null
+    if (scrollPan.arbiter?.deliveredAction != event.actionMasked) scrollPan.updateLocation(this, event)
+    return dispatchObserved(event) { dispatchScrolling(it) }
   }
 
-  override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
+  private fun dispatchScrolling(event: MotionEvent): Boolean {
     when (event.actionMasked) {
       MotionEvent.ACTION_DOWN -> {
         downX = event.x
         downY = event.y
+        scrollPan.touchStarted(event)
       }
-      // ScrollView takes any drag past the touch slop vertically. Leave mostly sideways drags to the content scroller.
-      MotionEvent.ACTION_MOVE ->
-        if (horizontal.scrolls && abs(event.x - downX) > abs(event.y - downY)) return false
+      MotionEvent.ACTION_MOVE -> {
+        if (scrollPan.state != GestureRecognizerState.FAILED) {
+          scrollPan.moved(event, event.x - downX, event.y - downY)
+        }
+        return super.dispatchTouchEvent(event)
+      }
     }
-    return super.onInterceptTouchEvent(event)
+    try {
+      return super.dispatchTouchEvent(event)
+    } finally {
+      val action = event.actionMasked
+      if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) scrollPan.touchEnded(event)
+    }
+  }
+
+  internal fun canScrollContent() = canScrollVertically(1) || canScrollVertically(-1) || horizontal.scrolls
+
+  override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
+    // ScrollView also takes ACTION_DOWN while a fling runs. A disabled pan leaves every touch to the content.
+    if (!scrollPan.isEnabled) return false
+    if (event.actionMasked == MotionEvent.ACTION_MOVE) {
+      // ScrollView takes any drag past the touch slop vertically. Leave mostly sideways drags to the content scroller.
+      if (horizontal.scrolls && abs(event.x - downX) > abs(event.y - downY)) return false
+      if (!scrollPan.mayStart()) return false
+    }
+    val intercepted = super.onInterceptTouchEvent(event)
+    if (intercepted) scrollPan.started(tookTouch = event.actionMasked == MotionEvent.ACTION_MOVE)
+    return intercepted
+  }
+
+  override fun onTouchEvent(event: MotionEvent): Boolean {
+    if (!scrollPan.isEnabled) return false
+    // A drag that starts on the scroll view itself waits for, or loses to, gestures here and in its ancestors.
+    if (event.actionMasked == MotionEvent.ACTION_MOVE && !scrollPan.mayContinue()) return true
+    dragged = false
+    val handled = super.onTouchEvent(event)
+    if (dragged) scrollPan.started(tookTouch = false)
+    return handled
+  }
+
+  override fun onOverScrolled(scrollX: Int, scrollY: Int, clampedX: Boolean, clampedY: Boolean) {
+    super.onOverScrolled(scrollX, scrollY, clampedX, clampedY)
+    dragged = true
   }
 
   override fun computeHorizontalScrollRange() = horizontal.horizontalRange()
@@ -104,11 +150,37 @@ private class HorizontalScroller(context: Context) : HorizontalScrollView(contex
   val scrolls: Boolean
     get() = canScrollHorizontally(1) || canScrollHorizontally(-1)
 
+  private val scrollPan: HybridScrollPanGestureRecognizer?
+    get() = (parent as? NitroScrollView)?.scrollPan
+
+  /** Whether a drag scrolled or overscrolled the view during the current `onTouchEvent`. */
+  private var dragged = false
+
   // HorizontalScrollView takes sideways drags even when the content fits, which would block vertical scrolling and
   // sideways gestures in the content.
-  override fun onInterceptTouchEvent(event: MotionEvent) = scrolls && super.onInterceptTouchEvent(event)
+  override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
+    val pan = scrollPan
+    if (!scrolls || pan?.isEnabled == false) return false
+    if (event.actionMasked == MotionEvent.ACTION_MOVE && pan != null && !pan.mayStart()) return false
+    val intercepted = super.onInterceptTouchEvent(event)
+    if (intercepted) pan?.started(tookTouch = event.actionMasked == MotionEvent.ACTION_MOVE)
+    return intercepted
+  }
 
-  override fun onTouchEvent(event: MotionEvent) = scrolls && super.onTouchEvent(event)
+  override fun onTouchEvent(event: MotionEvent): Boolean {
+    val pan = scrollPan
+    if (!scrolls || pan?.isEnabled == false) return false
+    if (event.actionMasked == MotionEvent.ACTION_MOVE && pan?.mayContinue() == false) return true
+    dragged = false
+    val handled = super.onTouchEvent(event)
+    if (dragged) pan?.started(tookTouch = false)
+    return handled
+  }
+
+  override fun onOverScrolled(scrollX: Int, scrollY: Int, clampedX: Boolean, clampedY: Boolean) {
+    super.onOverScrolled(scrollX, scrollY, clampedX, clampedY)
+    dragged = true
+  }
 
   override fun onScrollChanged(left: Int, top: Int, oldLeft: Int, oldTop: Int) {
     super.onScrollChanged(left, top, oldLeft, oldTop)

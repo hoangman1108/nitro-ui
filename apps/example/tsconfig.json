@@ -1,7 +1,7 @@
 {
   "extends": "../../config/tsconfig.hermes.json",
   "compilerOptions": {
-    "types": ["nitro-ui-bundler/client", "nitro-ui-runtime"]
+    "types": ["nitro-ui-bundler/client", "nitro-ui-runtime", "nitro-ui-material-symbols"]
   },
-  "include": ["src", "__tests__", "Modules/*/src"]
+  "include": ["src", "__tests__", "Modules/*/src", "nitro-env.d.ts"]
 }

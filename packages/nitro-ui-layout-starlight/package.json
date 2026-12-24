@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-layout-starlight",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Lynx Starlight layout provider for NitroUI.",
   "dependencies": {
     "nitro-ui-layout": "workspace:*"

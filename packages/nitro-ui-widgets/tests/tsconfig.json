@@ -1,0 +1,11 @@
+{
+  "extends": "../../../config/tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "nitro-ui-widgets",
+    "types": ["bun"]
+  },
+  "include": ["."]
+}

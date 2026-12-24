@@ -38,4 +38,9 @@ extension HybridGestureRecognizer {
       return GestureRecognizerState(gestureRecognizer.state)
     }
   }
+
+  func location(inView: any HybridViewSpec) throws -> Point {
+    let location = gestureRecognizer.location(in: inView.view)
+    return Point(location)
+  }
 }

@@ -1,10 +1,5 @@
-import { spawn } from 'bun'
 import { join } from 'node:path'
-import { createInterface } from 'node:readline'
-import { Readable } from 'node:stream'
 import { run } from '../run'
-
-let session: AbortController | undefined
 
 export function buildAndOpenAndroid(root: string, signal: AbortSignal) {
   return startAndroid(root, signal, true)
@@ -32,36 +27,5 @@ async function startAndroid(root: string, signal: AbortSignal, build: boolean) {
   const command = [join(root, 'node_modules', '.bin', 'nitro-ui'), 'android', '--device', serial]
   if (build === false) command.push('--launch-only')
   await run(command, { signal, cwd: root })
-  startAndroidLogs(adb, serial, signal)
   console.log('Android app running.')
-}
-
-const levels: Record<string, string> = { V: 'verbose', D: 'debug', I: 'info', W: 'warning', E: 'error', F: 'fault' }
-
-/** Replaces the CLI's Android log session after a successful build. */
-function startAndroidLogs(adb: string, serial: string, shutdown: AbortSignal) {
-  session?.abort()
-  const controller = new AbortController()
-  session = controller
-  const signal = AbortSignal.any([shutdown, controller.signal])
-  // `NitroUI` is the JavaScript console and `NitroUIDev` the dev tools. `-T 1` skips older lines.
-  const logs = spawn([adb, '-s', serial, 'logcat', '-v', 'tag', '-T', '1', 'NitroUI:V', 'NitroUIDev:V', '*:S'], {
-    signal, stdin: 'ignore', stdout: 'pipe', stderr: 'pipe',
-  })
-  const errors = new Response(logs.stderr).text()
-
-  async function forward() {
-    // `-v tag` prints "<level>/<tag>: <message>".
-    for await (const line of createInterface({ input: Readable.from(logs.stdout) })) {
-      const match = /^([VDIWEF])\/(NitroUI|NitroUIDev)\s*: (.*)$/.exec(line)
-      if (match == null) continue
-      const [, level, tag, message] = match
-      console.log(`[${tag === 'NitroUI' ? 'JS' : 'Android'}] ${levels[level!]} ${message}`)
-    }
-    if (signal.aborted === false) throw new Error((await errors).trim() || 'Android log stream stopped.')
-  }
-
-  forward().catch((error) => {
-    if (signal.aborted === false) console.error(error)
-  })
 }

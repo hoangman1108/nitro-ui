@@ -52,6 +52,10 @@ abstract class HybridScrollViewSpec: HybridViewSpec() {
   @set:Keep
   abstract var isNestedScrollingEnabled: Boolean?
 
+  @get:DoNotStrip
+  @get:Keep
+  abstract val panGestureRecognizer: HybridGestureRecognizerSpec
+
   // Methods
   @DoNotStrip
   @Keep

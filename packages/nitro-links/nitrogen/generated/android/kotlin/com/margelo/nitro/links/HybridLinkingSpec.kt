@@ -62,6 +62,10 @@ abstract class HybridLinkingSpec: HybridObject() {
 
 
     // Static Methods
+    fun canOpenURL(url: String): Promise<Boolean>
+
+    fun openSettings(): Promise<Unit>
+
     fun openURL(url: String): Promise<Unit>
   }
 
@@ -72,6 +76,20 @@ abstract class HybridLinkingSpec: HybridObject() {
       get() = HybridLinking
 
     // Static methods
+    @JvmStatic
+    @DoNotStrip
+    @Keep
+    private fun canOpenURL_cxx(url: String): Promise<Boolean> {
+      return HybridLinking.canOpenURL(url)
+    }
+
+    @JvmStatic
+    @DoNotStrip
+    @Keep
+    private fun openSettings_cxx(): Promise<Unit> {
+      return HybridLinking.openSettings()
+    }
+
     @JvmStatic
     @DoNotStrip
     @Keep

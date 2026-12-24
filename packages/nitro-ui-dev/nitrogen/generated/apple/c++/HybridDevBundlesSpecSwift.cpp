@@ -32,8 +32,18 @@ namespace margelo::nitro::dev {
     return std::move(__result.value());
   }
 
-  bool HybridDevBundlesSpecSwift::isSavedBundle() {
-    auto __result = ::NitroUIDev::HybridDevBundlesSpec_cxx::isSavedBundle();
+  swift::Optional<swift::String> HybridDevBundlesSpecSwift::getBundleID() {
+    auto __result = receiveSwiftResult<swift::Optional<swift::String>>([&](const void* __onResult) {
+      return ::NitroUIDev::HybridDevBundlesSpec_cxx::getBundleID(__onResult);
+    });
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+    return std::move(__result.value());
+  }
+
+  bool HybridDevBundlesSpecSwift::isOfflineBundle() {
+    auto __result = ::NitroUIDev::HybridDevBundlesSpec_cxx::isOfflineBundle();
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
@@ -48,7 +58,7 @@ namespace margelo::nitro::dev {
     return std::move(__result.value());
   }
 
-  void HybridDevBundlesSpecSwift::showLauncher(const Callback<void(const swift::String&, bool)>& onOpen, const swift::Optional<Callback<void()>>& onClose) {
+  void HybridDevBundlesSpecSwift::showLauncher(const Callback<void(const swift::String&)>& onOpen, const swift::Optional<Callback<void()>>& onClose) {
     auto __result = ([&](const void* onOpen) {
       return ::NitroUIDev::HybridDevBundlesSpec_cxx::showLauncher(onOpen, onClose);
     })(std::addressof(onOpen));
@@ -57,8 +67,8 @@ namespace margelo::nitro::dev {
     }
   }
 
-  void HybridDevBundlesSpecSwift::openAfterRestart(const swift::String& serverURL, bool useSavedBundle) {
-    auto __result = ::NitroUIDev::HybridDevBundlesSpec_cxx::openAfterRestart(serverURL, useSavedBundle);
+  void HybridDevBundlesSpecSwift::openAfterRestart(const swift::String& serverURL) {
+    auto __result = ::NitroUIDev::HybridDevBundlesSpec_cxx::openAfterRestart(serverURL);
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
@@ -74,7 +84,8 @@ namespace margelo::nitro::dev {
   const std::shared_ptr<const HybridClass>& HybridDevBundlesSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerStaticHybridMethod("getServerURL", &HybridDevBundlesSpecSwift::getServerURL);
-      clazz.registerStaticHybridMethod("isSavedBundle", &HybridDevBundlesSpecSwift::isSavedBundle);
+      clazz.registerStaticHybridMethod("getBundleID", &HybridDevBundlesSpecSwift::getBundleID);
+      clazz.registerStaticHybridMethod("isOfflineBundle", &HybridDevBundlesSpecSwift::isOfflineBundle);
       clazz.registerStaticHybridMethod("hasAppBundle", &HybridDevBundlesSpecSwift::hasAppBundle);
       clazz.registerStaticHybridMethod("showLauncher", &HybridDevBundlesSpecSwift::showLauncher);
       clazz.registerStaticHybridMethod("openAfterRestart", &HybridDevBundlesSpecSwift::openAfterRestart);

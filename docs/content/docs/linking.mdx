@@ -1,0 +1,62 @@
+---
+title: Linking
+description: Open URLs, receive deep links and open app settings.
+---
+
+## Receive links in a window
+
+Read `scene.initialURLs` during the first render to choose the initial screen. It contains every URL received before the root was created, or an empty array for a normal launch. Later links go to listeners on that scene and leave the initial URLs unchanged.
+
+```tsx
+import { useLayoutEffect, useState } from 'react'
+import { registerApp, Text, useWindowScene } from 'nitro-ui-renderer'
+
+function App() {
+  const scene = useWindowScene()
+  const [url, setURL] = useState(() => scene.initialURLs[0])
+
+  useLayoutEffect(() => {
+    const subscription = scene.addOnOpenURLListener(setURL)
+    return subscription.remove
+  }, [scene])
+
+  return <Text>{url ?? 'Home'}</Text>
+}
+
+registerApp(App)
+```
+
+`registerApp` provides the scene to the component tree. If you create your own window with `Application.registerRoot`, pass the scene to `renderRoot(element, controller, scene)`. You can also read `scene.initialURLs` and subscribe directly in the root callback, before React mounts. Listeners only receive URLs opened while subscribed.
+
+On iOS, each window scene receives its own custom URLs and universal links. A batch can contain several URLs with no defined order. Call `super` when overriding scene callbacks in a `NitroUISceneDelegate` subclass.
+
+On Android, use `NitroActivity` as your Activity's base class. The scene survives configuration changes. Call `super` when overriding `onNewIntent` so new links reach the scene.
+
+## Register incoming links
+
+On iOS, add your scheme to `CFBundleURLTypes` in `Info.plist`. Universal links also need the Associated Domains entitlement and an `apple-app-site-association` file on your domain.
+
+On Android, add an intent filter to your Activity with `android.intent.action.VIEW`, the `DEFAULT` and `BROWSABLE` categories, and your scheme or host. Verified app links also need `android:autoVerify="true"` and an `assetlinks.json` file on your domain. Set `android:launchMode="singleTask"` so links reach the Activity that is already running.
+
+## Open another app
+
+Install `nitro-links` as a direct app dependency matching your renderer version. The starter runs `nitro-ui prepare` during installation to discover the module. Rebuild the native app after installation.
+
+```ts
+import { Linking } from 'nitro-links'
+
+const url = 'https://nitro-ui.com'
+if (await Linking.canOpenURL(url)) {
+  await Linking.openURL(url)
+}
+```
+
+`canOpenURL()` can return `false` if the system restricts which apps you can query. On iOS, list custom schemes in `LSApplicationQueriesSchemes`. On Android 11 and later, declare the intents or packages in the manifest's `<queries>` element. `openURL()` rejects if no app can open the URL.
+
+## Open app settings
+
+```ts
+await Linking.openSettings()
+```
+
+This opens the Settings app. On Android, it shows your app's page. On iOS, it shows your app's settings only if the app has any.

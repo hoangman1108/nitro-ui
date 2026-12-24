@@ -6,6 +6,8 @@
 //
 
 internal import NitroModules
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 final class HybridImageView: HybridImageViewSpec, ViewLifecycleDelegate {
@@ -31,14 +33,7 @@ final class HybridImageView: HybridImageViewSpec, ViewLifecycleDelegate {
   }
 
   func setTintColor(color: Double?) throws {
-    guard let color else {
-      imageView.tint = nil
-      return
-    }
-    guard let rgba = UInt32(exactly: color) else {
-      throw RuntimeError("Invalid tint color \(color): expected an integer between 0 and 0xffffffff in 0xRRGGBBAA format.")
-    }
-    imageView.tint = UIColor(rgba: rgba)
+    imageView.tint = try color.map(UIColor.init(rgba:))
   }
 
   var image: Variant__any_HybridImageSpec___any_HybridImageLoaderSpec_? {
@@ -150,7 +145,7 @@ final class HybridImageView: HybridImageViewSpec, ViewLifecycleDelegate {
         try willHide()
       }
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
     imageLoader = nil
     image = nil

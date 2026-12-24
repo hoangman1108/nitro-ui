@@ -131,6 +131,26 @@ public final class HybridLinkingSpec_cxx {
 
   // Static methods
 
+  public class func canOpenURL(url: String, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
+    do {
+      let value = try HybridLinking.canOpenURL(url: url)
+      __outResult.initializeMemory(as: margelo.nitro.links.swift_bridge.Promise_bool.self, repeating: value.toCpp(), count: 1)
+      return bridge.Result_void.withValue()
+    } catch {
+      return bridge.Result_void.withError(error.toCpp())
+    }
+  }
+
+  public class func openSettings(__outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
+    do {
+      let value = try HybridLinking.openSettings()
+      __outResult.initializeMemory(as: margelo.nitro.links.swift_bridge.Promise_void.self, repeating: value.toCpp(), count: 1)
+      return bridge.Result_void.withValue()
+    } catch {
+      return bridge.Result_void.withError(error.toCpp())
+    }
+  }
+
   public class func openURL(url: String, __outResult: UnsafeMutableRawPointer) -> bridge.Result_void {
     do {
       let value = try HybridLinking.openURL(url: url)

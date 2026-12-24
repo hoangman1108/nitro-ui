@@ -45,6 +45,18 @@ namespace margelo::nitro::renderer {
     }
   }
 
+  ::NitroUIRenderer::ListenerSubscription HybridWindowSpecSwift::addOnClosedListener(const Callback<void()>& listener) {
+    auto __result = ([&](const void* listener) {
+      return receiveSwiftResult<::NitroUIRenderer::ListenerSubscription>([&](const void* __onResult) {
+        return _swiftPart.addOnClosedListener(listener, __onResult);
+      });
+    })(std::addressof(listener));
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+    return std::move(__result.value());
+  }
+
   // Constructor
 
   ::NitroUIRenderer::HybridWindowSpec_cxx HybridWindowSpecSwift::constructor(const ::NitroUIRenderer::HybridWindowSceneSpec_cxx& scene, const ::NitroUIRenderer::HybridViewControllerSpec_cxx& rootViewController) {
@@ -61,6 +73,7 @@ namespace margelo::nitro::renderer {
       clazz.registerHybridMethod("makeKeyAndVisible", &HybridWindowSpecSwift::makeKeyAndVisible);
       clazz.registerHybridMethod("showSplashScreen", &HybridWindowSpecSwift::showSplashScreen);
       clazz.registerHybridMethod("hideSplashScreen", &HybridWindowSpecSwift::hideSplashScreen);
+      clazz.registerHybridMethod("addOnClosedListener", &HybridWindowSpecSwift::addOnClosedListener);
       clazz.registerHybridConstructor(&HybridWindowSpecSwift::constructor);
     });
     return hybridClass;

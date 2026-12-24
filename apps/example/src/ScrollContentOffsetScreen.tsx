@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { GestureRecognizerState, LongPressGestureRecognizer, ScrollView, ScrollViewContent, View, useSafeAreaInsets } from 'nitro-ui-renderer'
 import { Text } from './Text'
+import { isTouchInside } from './isTouchInside'
 
 type OffsetCase = 'origin' | 'margin' | 'padding'
 
@@ -8,8 +9,9 @@ function CaseButton({ title, select }: { title: string; select: () => void }) {
   const press = useMemo(() => {
     const gesture = new LongPressGestureRecognizer()
     gesture.minimumPressDuration = 0
-    gesture.onLongPress = ({ state }) => {
-      if (state === GestureRecognizerState.Ended) select()
+    gesture.onLongPress = (recognizer, view) => {
+      if (recognizer.state !== GestureRecognizerState.Ended) return
+      if (isTouchInside(recognizer, view)) select()
     }
     return gesture
   }, [select])

@@ -1,0 +1,307 @@
+--- a/NitroUI.xcodeproj/project.pbxproj
++++ b/NitroUI.xcodeproj/project.pbxproj
+@@ -10,13 +10,40 @@
+ 		B8A55E013070000000000002 /* NitroUIFramework.c in Sources */ = {isa = PBXBuildFile; fileRef = B8A55E023070000000000002 /* NitroUIFramework.c */; settings = {COMPILER_FLAGS = "-w -fno-modules -DSTATIC_HERMES -DNDEBUG -fno-strict-aliasing -fno-strict-overflow -I\"$(NITRO_PROJECT_ROOT)/.nitro/native/nitro-hermes/Generated/include\" -I\"$(NITRO_PROJECT_ROOT)/.nitro/native/nitro-hermes/hermes/include\" -I\"$(NITRO_PROJECT_ROOT)/.nitro/native/nitro-ui-runtime/Sources/NitroUIRuntimeCxx/include\""; }; };
+ 		B8A55E013070000000000001 /* NitroUIImages.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B8A55E023070000000000001 /* NitroUIImages.xcassets */; };
+ 		B85AAA02305B23CA002C8DF6 /* NitroUIApp in Frameworks */ = {isa = PBXBuildFile; productRef = B85AAA01305B23CA002C8DF6 /* NitroUIApp */; };
++		C0DE00000000000000000001 /* NitroUIWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000002 /* NitroUIWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
++		C0DE00000000000000000003 /* NitroUIAppWidgets in Frameworks */ = {isa = PBXBuildFile; productRef = C0DE00000000000000000004 /* NitroUIAppWidgets */; };
+ /* End PBXBuildFile section */
+ 
++/* Begin PBXContainerItemProxy section */
++		C0DE00000000000000000005 /* PBXContainerItemProxy */ = {
++			isa = PBXContainerItemProxy;
++			containerPortal = B85AA9E0305B1D50002C8DF6 /* Project object */;
++			proxyType = 1;
++			remoteGlobalIDString = C0DE00000000000000000006;
++			remoteInfo = NitroUIWidgets;
++		};
++/* End PBXContainerItemProxy section */
++
++/* Begin PBXCopyFilesBuildPhase section */
++		C0DE00000000000000000007 /* Embed Foundation Extensions */ = {
++			isa = PBXCopyFilesBuildPhase;
++			buildActionMask = 2147483647;
++			dstPath = "";
++			dstSubfolderSpec = 13;
++			files = (
++				C0DE00000000000000000001 /* NitroUIWidgets.appex in Embed Foundation Extensions */,
++			);
++			name = "Embed Foundation Extensions";
++			runOnlyForDeploymentPostprocessing = 0;
++		};
++/* End PBXCopyFilesBuildPhase section */
++
+ /* Begin PBXFileReference section */
+ 		B8A55E023070000000000002 /* NitroUIFramework.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = NitroUIFramework.c; sourceTree = DERIVED_FILE_DIR; };
+ 		B8A55E023070000000000001 /* NitroUIImages.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = NitroUIImages.xcassets; sourceTree = DERIVED_FILE_DIR; };
+ 		AABBCCDD0000000000000001 = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "../.nitro/NitroUI.xcconfig"; sourceTree = "<group>"; };
+ 		B85AA9E8305B1D50002C8DF6 /* NitroUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "NitroUI.app"; sourceTree = BUILT_PRODUCTS_DIR; };
++		C0DE00000000000000000002 /* NitroUIWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NitroUIWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+ /* End PBXFileReference section */
+ 
+ /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+@@ -27,6 +54,13 @@
+ 			);
+ 			target = B85AA9E7305B1D50002C8DF6 /* NitroUI */;
+ 		};
++		C0DE00000000000000000008 /* Exceptions for "NitroUIWidgets" folder in "NitroUIWidgets" target */ = {
++			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
++			membershipExceptions = (
++				Info.plist,
++			);
++			target = C0DE00000000000000000006 /* NitroUIWidgets */;
++		};
+ /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+ 
+ /* Begin PBXFileSystemSynchronizedRootGroup section */
+@@ -38,6 +72,14 @@
+ 			path = "NitroUI";
+ 			sourceTree = "<group>";
+ 		};
++		C0DE00000000000000000009 /* NitroUIWidgets */ = {
++			isa = PBXFileSystemSynchronizedRootGroup;
++			exceptions = (
++				C0DE00000000000000000008 /* Exceptions for "NitroUIWidgets" folder in "NitroUIWidgets" target */,
++			);
++			path = NitroUIWidgets;
++			sourceTree = "<group>";
++		};
+ /* End PBXFileSystemSynchronizedRootGroup section */
+ 
+ /* Begin PBXFrameworksBuildPhase section */
+@@ -47,6 +89,12 @@
+ 				B85AAA02305B23CA002C8DF6 /* NitroUIApp in Frameworks */,
+ 			);
+ 		};
++		C0DE0000000000000000000A /* Frameworks */ = {
++			isa = PBXFrameworksBuildPhase;
++			files = (
++				C0DE00000000000000000003 /* NitroUIAppWidgets in Frameworks */,
++			);
++		};
+ /* End PBXFrameworksBuildPhase section */
+ 
+ /* Begin PBXGroup section */
+@@ -56,6 +104,7 @@
+ 				B8A55E023070000000000002 /* NitroUIFramework.c */,
+ 				B8A55E023070000000000001 /* NitroUIImages.xcassets */,
+ 				B85AA9EA305B1D50002C8DF6 /* NitroUI */,
++				C0DE00000000000000000009 /* NitroUIWidgets */,
+ 				B85AA9E9305B1D50002C8DF6 /* Products */,
+ 			);
+ 			sourceTree = "<group>";
+@@ -64,6 +113,7 @@
+ 			isa = PBXGroup;
+ 			children = (
+ 				B85AA9E8305B1D50002C8DF6 /* NitroUI.app */,
++				C0DE00000000000000000002 /* NitroUIWidgets.appex */,
+ 			);
+ 			name = Products;
+ 			sourceTree = "<group>";
+@@ -79,9 +129,13 @@
+ 				B85AA9E4305B1D50002C8DF6 /* Sources */,
+ 				B85AA9E5305B1D50002C8DF6 /* Frameworks */,
+ 				B85AA9E6305B1D50002C8DF6 /* Resources */,
++				C0DE00000000000000000007 /* Embed Foundation Extensions */,
+ 			);
+ 			buildRules = (
+ 			);
++			dependencies = (
++				C0DE0000000000000000000B /* PBXTargetDependency */,
++			);
+ 			fileSystemSynchronizedGroups = (
+ 				B85AA9EA305B1D50002C8DF6 /* NitroUI */,
+ 			);
+@@ -93,6 +147,30 @@
+ 			productReference = B85AA9E8305B1D50002C8DF6 /* NitroUI.app */;
+ 			productType = "com.apple.product-type.application";
+ 		};
++		C0DE00000000000000000006 /* NitroUIWidgets */ = {
++			isa = PBXNativeTarget;
++			buildConfigurationList = C0DE0000000000000000000C /* Build configuration list for PBXNativeTarget "NitroUIWidgets" */;
++			buildPhases = (
++				C0DE0000000000000000000D /* Bundle widgets */,
++				C0DE0000000000000000000E /* Sources */,
++				C0DE0000000000000000000A /* Frameworks */,
++				C0DE0000000000000000000F /* Resources */,
++			);
++			buildRules = (
++			);
++			dependencies = (
++			);
++			fileSystemSynchronizedGroups = (
++				C0DE00000000000000000009 /* NitroUIWidgets */,
++			);
++			name = NitroUIWidgets;
++			packageProductDependencies = (
++				C0DE00000000000000000004 /* NitroUIAppWidgets */,
++			);
++			productName = NitroUIWidgets;
++			productReference = C0DE00000000000000000002 /* NitroUIWidgets.appex */;
++			productType = "com.apple.product-type.app-extension";
++		};
+ /* End PBXNativeTarget section */
+ 
+ /* Begin PBXProject section */
+@@ -106,6 +184,9 @@
+ 					B85AA9E7305B1D50002C8DF6 = {
+ 						CreatedOnToolsVersion = 27.0;
+ 					};
++					C0DE00000000000000000006 = {
++						CreatedOnToolsVersion = 27.0;
++					};
+ 				};
+ 			};
+ 			buildConfigurationList = B85AA9E3305B1D50002C8DF6 /* Build configuration list for PBXProject "NitroUI" */;
+@@ -126,6 +207,7 @@
+ 			projectRoot = "";
+ 			targets = (
+ 				B85AA9E7305B1D50002C8DF6 /* NitroUI */,
++				C0DE00000000000000000006 /* NitroUIWidgets */,
+ 			);
+ 		};
+ /* End PBXProject section */
+@@ -137,6 +219,11 @@
+ 				B8A55E013070000000000001 /* NitroUIImages.xcassets in Resources */,
+ 			);
+ 		};
++		C0DE0000000000000000000F /* Resources */ = {
++			isa = PBXResourcesBuildPhase;
++			files = (
++			);
++		};
+ /* End PBXResourcesBuildPhase section */
+ 
+ /* Begin PBXShellScriptBuildPhase section */
+@@ -161,6 +248,25 @@
+ 			shellPath = /bin/sh;
+ 			shellScript = "\"$NITRO_BUN_BINARY\" \"$NITRO_CLI_PATH\" bundle --root \"$NITRO_PROJECT_ROOT\" --xcode\n";
+ 		};
++		C0DE0000000000000000000D /* Bundle widgets */ = {
++			isa = PBXShellScriptBuildPhase;
++			alwaysOutOfDate = 1;
++			buildActionMask = 2147483647;
++			files = (
++			);
++			inputFileListPaths = (
++			);
++			inputPaths = (
++			);
++			name = "Bundle widgets";
++			outputFileListPaths = (
++			);
++			outputPaths = (
++			);
++			runOnlyForDeploymentPostprocessing = 0;
++			shellPath = /bin/sh;
++			shellScript = "\"$NITRO_BUN_BINARY\" \"$NITRO_CLI_PATH\" bundle --widgets --root \"$NITRO_PROJECT_ROOT\" --xcode\n";
++		};
+ /* End PBXShellScriptBuildPhase section */
+ 
+ /* Begin PBXSourcesBuildPhase section */
+@@ -170,9 +276,78 @@
+ 				B8A55E013070000000000002 /* NitroUIFramework.c in Sources */,
+ 			);
+ 		};
++		C0DE0000000000000000000E /* Sources */ = {
++			isa = PBXSourcesBuildPhase;
++			files = (
++			);
++		};
+ /* End PBXSourcesBuildPhase section */
+ 
++/* Begin PBXTargetDependency section */
++		C0DE0000000000000000000B /* PBXTargetDependency */ = {
++			isa = PBXTargetDependency;
++			target = C0DE00000000000000000006 /* NitroUIWidgets */;
++			targetProxy = C0DE00000000000000000005 /* PBXContainerItemProxy */;
++		};
++/* End PBXTargetDependency section */
++
+ /* Begin XCBuildConfiguration section */
++		C0DE00000000000000000010 /* Debug configuration for PBXNativeTarget "NitroUIWidgets" */ = {
++			isa = XCBuildConfiguration;
++			baseConfigurationReference = AABBCCDD0000000000000001;
++			buildSettings = {
++				APPLICATION_EXTENSION_API_ONLY = YES;
++				CODE_SIGN_STYLE = Automatic;
++				CURRENT_PROJECT_VERSION = 1;
++				GENERATE_INFOPLIST_FILE = YES;
++				INFOPLIST_FILE = NitroUIWidgets/Info.plist;
++				INFOPLIST_KEY_CFBundleDisplayName = "Nitro Widgets";
++				LD_RUNPATH_SEARCH_PATHS = (
++					"$(inherited)",
++					"@executable_path/Frameworks",
++					"@executable_path/../../Frameworks",
++				);
++				MARKETING_VERSION = 1.0.0;
++				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -clang-header-expose-decls=has-expose-attr-or-stdlib";
++				PRODUCT_BUNDLE_IDENTIFIER = __BUNDLE_IDENTIFIER__.widgets;
++				PRODUCT_NAME = "$(TARGET_NAME)";
++				SKIP_INSTALL = YES;
++				SWIFT_EMIT_LOC_STRINGS = YES;
++				SWIFT_OBJC_INTEROP_MODE = objcxx;
++				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
++				SWIFT_VERSION = 6.0;
++				TARGETED_DEVICE_FAMILY = "1,2";
++			};
++			name = Debug;
++		};
++		C0DE00000000000000000011 /* Release configuration for PBXNativeTarget "NitroUIWidgets" */ = {
++			isa = XCBuildConfiguration;
++			baseConfigurationReference = AABBCCDD0000000000000001;
++			buildSettings = {
++				APPLICATION_EXTENSION_API_ONLY = YES;
++				CODE_SIGN_STYLE = Automatic;
++				CURRENT_PROJECT_VERSION = 1;
++				GENERATE_INFOPLIST_FILE = YES;
++				INFOPLIST_FILE = NitroUIWidgets/Info.plist;
++				INFOPLIST_KEY_CFBundleDisplayName = "Nitro Widgets";
++				LD_RUNPATH_SEARCH_PATHS = (
++					"$(inherited)",
++					"@executable_path/Frameworks",
++					"@executable_path/../../Frameworks",
++				);
++				MARKETING_VERSION = 1.0.0;
++				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -clang-header-expose-decls=has-expose-attr-or-stdlib";
++				PRODUCT_BUNDLE_IDENTIFIER = __BUNDLE_IDENTIFIER__.widgets;
++				PRODUCT_NAME = "$(TARGET_NAME)";
++				SKIP_INSTALL = YES;
++				SWIFT_EMIT_LOC_STRINGS = YES;
++				SWIFT_OBJC_INTEROP_MODE = objcxx;
++				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
++				SWIFT_VERSION = 6.0;
++				TARGETED_DEVICE_FAMILY = "1,2";
++			};
++			name = Release;
++		};
+ 		B85AA9FC305B1D52002C8DF6 /* Debug configuration for PBXNativeTarget "NitroUI" */ = {
+ 			isa = XCBuildConfiguration;
+ 			baseConfigurationReference = AABBCCDD0000000000000001;
+@@ -357,6 +530,14 @@
+ /* End XCBuildConfiguration section */
+ 
+ /* Begin XCConfigurationList section */
++		C0DE0000000000000000000C /* Build configuration list for PBXNativeTarget "NitroUIWidgets" */ = {
++			isa = XCConfigurationList;
++			buildConfigurations = (
++				C0DE00000000000000000010 /* Debug configuration for PBXNativeTarget "NitroUIWidgets" */,
++				C0DE00000000000000000011 /* Release configuration for PBXNativeTarget "NitroUIWidgets" */,
++			);
++			defaultConfigurationName = Release;
++		};
+ 		B85AA9E3305B1D50002C8DF6 /* Build configuration list for PBXProject "NitroUI" */ = {
+ 			isa = XCConfigurationList;
+ 			buildConfigurations = (
+@@ -387,6 +568,10 @@
+ 			isa = XCSwiftPackageProductDependency;
+ 			productName = NitroUIApp;
+ 		};
++		C0DE00000000000000000004 /* NitroUIAppWidgets */ = {
++			isa = XCSwiftPackageProductDependency;
++			productName = NitroUIAppWidgets;
++		};
+ /* End XCSwiftPackageProductDependency section */
+ 	};
+ 	rootObject = B85AA9E0305B1D50002C8DF6 /* Project object */;

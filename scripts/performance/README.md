@@ -6,17 +6,25 @@ The workflow builds the example app from the PR base and head. Each APK embeds t
 
 The repository has two kinds of benchmark. Use this harness for anything that involves native work, layout or presented frames. For the cost of framework JavaScript alone, such as a data structure or a comparison that runs per update, add a case to the [JS performance tests](js/README.md). They compile the code with Static Hermes and run on the CI runner without a device.
 
+For the peak RSS of a full OTA download and a patch on a low-memory device, run the [OTA memory comparison](ota-memory/README.md). It uses a fresh Android process for each transfer.
+
 ## Running the comparison
 
 The comparison runs automatically when a same-repository PR opens, reopens, or receives new commits. Each comparison runs on its own GitHub-hosted runner and leases its own phone, so comparisons of different PRs run in parallel. A newer push cancels the comparison still queued or running for the same PR. A manual workflow dispatch accepts two Git refs, a maximum pair count and a precision target. The npm SDK depends on `com.callstack:performance-analytics-android:0.2.1`. Gradle resolves it from Maven Central. ADC uses its own device credential. The run uploads its readings and SDK sessions as a workflow artifact that GitHub keeps for 30 days.
 
 Both workflows lease the phone with `architecture: arm64`, because the comparison builds `arm64-v8a` only and ADC also runs x86_64 phones. The lease waits for an ARM64 phone, also while functional tests hold the only one. ADC ends a lease that is still queued after 15 minutes, so that is the longest a comparison waits before it fails.
 
-Each automatic run measures 64 pairs for the renderer suite. For a manual run select `renderer_suite`. It measures cold startup and a color-scheme change, then exercises the standard MMKV workload, a renderer mount, retained updates, repeated native view frame writes, warm image rebinds, native IME text editing, a touch-driven scroll and photo mounting with and without hardware bitmaps. The interaction driver reads Android frame-deadline counts from PerformanceAnalytics for the tagged gesture. Its ratio of janky frames to total frames measures missed deadlines. The host records dropped reports and checks counter coverage. A green comparison requires complete coverage and no confirmed regressions. For instruction counts, frame-paced durations, scroll jank, MMKV cycles and photo mount time, an interval that still reaches above the limit also triggers **needs review**. The other durations and cycle counts are too noisy on ADC to rule out a regression at 64 pairs. [Calibration](#which-metrics-must-rule-out-a-regression) · [Benchmark definitions and contribution guide](../../CONTRIBUTING.md#contributing-performance-coverage)
+Each automatic run measures 64 pairs for the renderer suite. For a manual run select `renderer_suite`. It measures cold startup and a color-scheme change, then exercises the standard MMKV workload, a renderer mount, retained updates, repeated native view frame writes, warm image rebinds, native IME text editing, a touch-driven scroll, a sideways pan inside a scroll view, a pan that recognizes simultaneously with scrolling and photo mounting with and without hardware bitmaps. The interaction driver reads Android frame-deadline counts from PerformanceAnalytics for the tagged gesture. Its ratio of janky frames to total frames measures missed deadlines. The host records dropped reports and checks counter coverage. A green comparison requires complete coverage and no confirmed regressions. For instruction counts, the text input and scroll durations and scroll jank, an interval that still reaches above the limit also triggers **needs review**. The other durations, the cycle counts and photo process CPU time are too noisy on ADC to rule out a regression at 64 pairs. [Calibration](#which-metrics-must-rule-out-a-regression) · [Benchmark definitions and contribution guide](../../CONTRIBUTING.md#contributing-performance-coverage)
 
 The equivalent list update scenario replaces 1,024 rows with equivalent data once per frame for 24 frames. After measurement it verifies that the visible native label was retained and that a real text and height change still reaches the cell. Cycles and instructions participate in the regression check. Frame-paced elapsed time is reported separately.
 
+The `view-size` scenario changes the width of a parent 31 times. Each of 64 rows uses `useViewSize()` to draw a bar at half the available width. After measurement it checks the native bars kept their identities and reached the final width. The timings and counters are diagnostics. The suite includes this scenario when both checkouts have the hook. For prebuilt APKs that both support it, set `NITRO_BENCHMARK_VIEW_SIZE=1`.
+
 The `self-sizing-input` scenario types 29 characters, one per frame, into a `TextInput` that takes its width from its text, above a list of 64 rows. No React state changes on an edit, so the measured work is the edit and the layout pass the input requests for itself. Each edit arrives as a main looper message between two frames, the way an IME delivers it, so that layout pass runs in the frame that draws the edit. The `text-input` scenario still makes its edits inside a frame callback. After measurement it verifies the text and that no frame drew new text at the native editor's old width. Cycles and instructions participate in the regression check. Frame-paced elapsed time and frame counts are reported separately. The iOS Release Harness types into the same screen with its own native driver and reports such frames as a count. [iOS typing scenario](ios/README.md#typing-into-a-self-sizing-input)
+
+The `pan-in-scroll` scenario drags sideways across a pan that covers the content of a vertical scroll view, one move per frame for 48 frames. The pan takes every move, so each one goes through the gesture dispatch of a pan inside a scroll view on Android. The native driver checks that the scroll view kept its offset, and the scenario checks that the pan began, changed and ended with the drag. Cycles and instructions participate in the regression check. Frame-paced elapsed time and frame counts are reported separately.
+
+The `pan-with-scroll` scenario drags up across a pan that covers the content of a vertical scroll view, one move per frame for 48 frames. The pan's `shouldRecognizeSimultaneouslyWith` accepts the scroll view's `panGestureRecognizer`, so on Android the scroll view takes the drag and the pan keeps getting every move from the gesture arbiter. The native driver checks that the scroll view moved, and the scenario checks that the pan began, changed and ended with the drag and that the relation was asked. Cycles and instructions participate in the regression check. Frame-paced elapsed time and frame counts are reported separately.
 
 The `box-shadow-mount` scenario mounts 48 views across four widths using the default Android outset renderer. It checks the native view geometry after measurement and reports the timings and counters as diagnostics. To compare the default shared, bilinearly filtered masks with the previous renderer in a visual or app benchmark, set `style.androidBoxShadowRenderer` to `'renderEffect'` on the views being measured. Keep the shadow geometry and workload the same across modes. [Android box shadows](../../docs/content/docs/components/view/index.mdx#android-box-shadows)
 
@@ -47,6 +55,8 @@ adc run --purpose ci --form-factor phone --api-level 35 --architecture arm64 --w
     --baseline ../baseline ../baseline.apk --candidate ../candidate ../candidate.apk
 python3 scripts/performance/analyze.py --session ../performance-run/session.json ../performance-run/raw.jsonl
 ```
+
+For a local comparison of scene URL delivery, set `NITRO_BENCHMARK_SCENE_URLS=1` when running `run.py --suite` below. Both APKs must support `WindowScene.addOnOpenURLListener`. For the first A/A run, build both from the revision that introduces it. The driver sends 24 intents to the Activity, one per frame, then checks the rendered URL and the number of deliveries.
 
 Use the same APKs for the fixed renderer comparison that CI runs.
 
@@ -170,35 +180,41 @@ The candidate missed 355 of 1,176 scroll frame deadlines. The baseline missed 0 
 
 ### Which metrics must rule out a regression
 
-On December 9 and 10, 2026, sixteen comparisons of fourteen unrelated pull requests measured the suite with 22 to 24 primary metrics at 64 pairs on ARM64 ADC devices. None came out green. One confirmed a regression in update instructions. The other fifteen ended **needs review**, with one to nine metrics whose upper bound was above +5%, and no metric was among them every time. Three of those pull requests changed only iOS sources or a functional test, so both arms ran the same Android code. Their comparisons had three, five and six metrics above the limit.
+Since December 11, 2026, every comparison leases its own ADC device, so comparisons of different pull requests run in parallel. From December 11 to 13, 53 comparisons measured the suite to its fixed endpoint of 64 pairs on ARM64 ADC devices: 48 runs for 38 pull requests and 5 manual runs, each with 32 to 40 primary outcomes. With the lists the report had then, 40 came out green and 9 confirmed a regression in an instruction count. The other 4 ended **needs review** only because the upper bound of `mmkvCycles` or `imagesElapsedMs` was above +5%. None of those four pull requests changed MMKV, and `mmkvInstructions` stayed within 0.01% in all 53 comparisons. Of the two that crossed on `imagesElapsedMs`, one changed only the Android list and the other measured a change of +0.01%.
 
-The table gives the median half-width of the simultaneous interval over these runs, in percentage points, and how often its upper bound was above the limit.
+The table gives the median half-width of the simultaneous interval over these runs, in percentage points, and how often its upper bound was above the limit. A confirmed regression has its whole interval above +5%.
 
 | Primary metric | Median half-width | Upper bound above +5% |
 |---|---:|---:|
-| `imageCacheRebindElapsedMs` | 7.1 | 12 of 16 |
-| `updateElapsedMs` | 6.3 | 12 of 16 |
-| `androidViewLayoutCycles` | 6.2 | 8 of 16 |
-| `mountElapsedMs` | 5.9 | 10 of 16 |
-| `selfSizingInputCycles` | 5.1 | 4 of 10 |
-| `textInputCycles` | 4.8 | 7 of 16 |
-| `listEquivalentUpdateCycles` | 4.0 | 6 of 16 |
-| `updateCycles` | 3.1 | 5 of 16 |
-| `imagesProcessCpuMs` | 3.0 | 1 of 16 |
-| `imageCacheRebindCycles` | 2.9 | 3 of 16 |
-| `mountCycles` | 2.6 | 2 of 16 |
-| `imagesElapsedMs` | 2.0 | 0 of 16 |
-| `mmkvCycles` | 2.0 | 0 of 16 |
-| `androidViewLayoutInstructions` | 1.5 | 1 of 16 |
-| The other seven instruction counts | 0.3 or less | 1 of 16, the confirmed regression |
-| `textInputElapsedMs`, `scrollElapsedMs` | 0.05 or less | 0 of 16 |
-| `scrollJankPct` | 0.0 | 0 of 16 |
+| `imageCacheRebindElapsedMs` | 8.5 | 43 of 53 |
+| `updateElapsedMs` | 7.7 | 39 of 53 |
+| `androidViewLayoutCycles` | 6.1 | 37 of 53, 2 confirmed regressions |
+| `mountElapsedMs` | 5.3 | 32 of 53 |
+| `scrollViewContentUpdateCycles` | 5.1 | 29 of 53 |
+| `selfSizingInputCycles` | 4.5 | 20 of 53 |
+| `textInputCycles` | 4.1 | 24 of 53 |
+| `listEquivalentUpdateCycles` | 3.5 | 18 of 53 |
+| `imageCacheRebindCycles` | 3.1 | 13 of 53 |
+| `updateCycles` | 3.0 | 11 of 53, 1 confirmed regression |
+| `mountCycles` | 2.5 | 7 of 53 |
+| `imagesProcessCpuMs` | 2.5 | 5 of 53 |
+| `scrollViewTextMountCycles` | 2.4 | 2 of 53 |
+| `mmkvCycles` | 2.3 | 3 of 53 |
+| `imagesElapsedMs` | 2.1 | 2 of 53 |
+| `androidViewLayoutInstructions` | 0.5 | 8 of 53, all confirmed regressions |
+| The other nine instruction counts | 0.3 or less | 3 of 53, all confirmed regressions |
+| `textInputElapsedMs`, `scrollElapsedMs` | 0.2 or less | 0 of 53 |
+| `scrollJankPct` | 0.0 | 0 of 53 |
 
-An interval that reaches several points to either side of an unchanged metric puts its upper bound above +5% by chance. The check therefore requires an upper bound within the margin only where the median half-width was at most 2.5 points, half the margin: the instruction counts, the frame-paced text input and scroll durations, scroll jank, MMKV cycles and photo mount time. Unpaced durations, renderer cycle counts and photo process CPU time fail the check when their whole interval is above +5%, like the startup and theme timings. Under this rule the same sixteen runs give fourteen green results, the confirmed regression, and one **needs review** for `androidViewLayoutInstructions`, which had moved by +3.0% with an interval of [+2.2%, +5.2%].
+The `memoizedRerender` counts were added on December 13 and ran in only two of these comparisons.
 
-The three comparisons of December 4 were green with 13 primary metrics. From 24 outcomes on, the shared error budget moves each bound out by one block, from the 8th and 25th of the 32 ordered blocks to the 7th and 26th. Halving an interval takes about four times the pairs. Bringing `imageCacheRebindElapsedMs` to 2.5 points would take about 500 pairs, more than three hours of measurement per comparison.
+A median half-width hides how wide the interval gets on a noisy device. `mmkvCycles` and `imagesElapsedMs` stayed near 2 points in most comparisons but reached 4.5 and 4.9 points in some, and each of their crossings came from a comparison whose half-width was above 3 points. The width follows the device, not the number of comparisons running at once. Over nine comparisons on one device the median half-width of `mmkvCycles` was 4.0 points, over eleven on another 1.8 points. It was 2.1 points in comparisons that overlapped ten or more others and 2.6 points in those that ran alone. `imagesElapsedMs` falls on a grid of 33 ms steps from 800 ms, about 4.2% each. One extra step in one launch moves its block by about 2.1%, so the interval is about 2.1 points to either side on a device that rarely misses a step and grows by whole steps on one that misses them more often. On December 9 and 10, sixteen comparisons that ran one at a time had a median half-width of 2.0 points for both metrics and no crossing.
 
-List a new duration or cycle count in `REGRESSION_ONLY` in the report. Remove it from there once comparisons on ADC show a median half-width of 2.5 points or less.
+The check therefore requires an upper bound within the margin only for metrics whose bound stayed within +5% in this sample except in a confirmed regression: the instruction counts, the text input and scroll durations and scroll jank. Outside a confirmed regression their half-width stayed at 2.7 points or less. The other durations, including photo mount time, the cycle counts and photo process CPU time fail the check only when their whole interval is above +5%, like the startup and theme timings. MMKV work stays bounded by `mmkvInstructions`. Under this rule the 53 comparisons give 44 green results and the 9 confirmed regressions.
+
+The three comparisons of December 4 were green with 13 primary metrics. From 24 outcomes on, the shared error budget moves each bound out by one block, from the 8th and 25th of the 32 ordered blocks to the 7th and 26th. Halving an interval takes about four times the pairs. Bringing `imageCacheRebindElapsedMs` to 2.5 points would take about 750 pairs, almost twelve times the current endpoint.
+
+List a new duration or cycle count in `REGRESSION_ONLY` in the report. Remove it from there once a sample of comparisons on ADC like this one shows its upper bound above +5% only with a confirmed regression. A low median half-width is not enough: `scrollViewTextMountCycles` had 2.4 points and still crossed twice.
 
 ## Physical Android Release calibration
 

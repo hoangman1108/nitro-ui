@@ -1,6 +1,6 @@
 {
   "name": "nitro-networking",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "dependencies": {
     "event-target-shim": "5.0.1",
     "nitro-core": "catalog:",
@@ -35,6 +35,10 @@
       "default": "./src/index.ts"
     },
     "./package.json": "./package.json",
+    "./globals": {
+      "types": "./src/networkingGlobals.d.ts",
+      "default": "./src/installGlobals.ts"
+    },
     "./installNetworkingGlobals": {
       "types": "./src/globals.d.ts",
       "default": "./src/installNetworkingGlobals.ts"

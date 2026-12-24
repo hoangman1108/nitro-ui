@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-renderer",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "dependencies": {
     "@types/react-reconciler": "0.34.1",
     "nitro-core": "catalog:",
@@ -8,7 +8,8 @@
     "nitro-ui-core": "workspace:*",
     "nitro-ui-layout": "workspace:*",
     "nitro-ui-runtime": "workspace:*",
-    "react-reconciler": "0.34.0"
+    "react-reconciler": "0.34.0",
+    "sf-symbols-typescript": "2.2.0"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
@@ -34,6 +35,10 @@
       "types": "./src/hybrids.ts",
       "default": "./src/hybrids.ts"
     },
+    "./symbols": {
+      "types": "./src/components/Image/SymbolSource.ts",
+      "default": "./src/components/Image/SymbolSource.ts"
+    },
     "./testing": {
       "types": "./src/testing.ts",
       "default": "./src/testing.ts"
@@ -48,5 +53,6 @@
     "type": "git",
     "url": "git+https://github.com/margelo/nitro-ui.git",
     "directory": "packages/nitro-ui-renderer"
-  }
+  },
+  "nitroUIAppExtension": false
 }

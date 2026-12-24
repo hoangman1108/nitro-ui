@@ -18,7 +18,7 @@ public protocol HybridGestureRecognizerSpec_protocol: HybridGestureRecognizerSpe
   var state: GestureRecognizerState { get }
 
   // Methods
-
+  func location(inView: (any HybridViewSpec)) throws -> Point
 
   // Static Properties
 

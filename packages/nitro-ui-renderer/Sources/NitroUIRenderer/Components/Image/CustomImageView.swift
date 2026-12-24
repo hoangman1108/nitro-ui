@@ -1,3 +1,5 @@
+internal import NitroModulesCxx
+internal import NitroUIErrorReporting
 internal import UIKit
 
 final class CustomImageView: UIImageView, ShadowContentHost {
@@ -128,7 +130,7 @@ final class CustomImageView: UIImageView, ShadowContentHost {
         if releasesContentWhenHidden { image = nil }
       }
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 
@@ -139,7 +141,7 @@ final class CustomImageView: UIImageView, ShadowContentHost {
     do {
       try delegate?.layoutSizeDidChange()
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 
@@ -151,7 +153,7 @@ final class CustomImageView: UIImageView, ShadowContentHost {
     do {
       try delegate?.displayTraitsDidChange()
     } catch {
-      UIErrorHandler.report(error)
+      UncaughtErrorReporter.report(.uiCallback, error)
     }
   }
 

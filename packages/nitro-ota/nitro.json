@@ -1,0 +1,23 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": [
+    "ota"
+  ],
+  "apple": {
+    "moduleName": "NitroOTA"
+  },
+  "android": {
+    "namespace": [
+      "ota"
+    ],
+    "cxxLibName": "NitroOTA"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm",
+    "**/test",
+    "**/cpp/tests"
+  ]
+}

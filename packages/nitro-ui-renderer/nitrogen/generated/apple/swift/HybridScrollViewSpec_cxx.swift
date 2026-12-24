@@ -169,6 +169,11 @@ public final class HybridScrollViewSpec_cxx: HybridViewSpec_cxx {
     __implementation.isNestedScrollingEnabled = isNestedScrollingEnabled
   }
 
+  public final func getPanGestureRecognizer() -> HybridGestureRecognizerSpec_cxx {
+    let value = __implementation.panGestureRecognizer
+    return value.getCxxWrapper()
+  }
+
   // Methods
 
   public final func setOnScroll(callback: (margelo.nitro.renderer.swift_bridge.Callback_void___NitroUIRenderer__ScrollEvent)?) -> bridge.Result_void {

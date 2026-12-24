@@ -67,14 +67,7 @@ public extension View {
   }
 
   func setBackgroundColor(color: Double?) throws {
-    guard let color else {
-      view.backgroundColor = nil
-      return
-    }
-    guard let rgba = UInt32(exactly: color) else {
-      throw RuntimeError("Invalid background color \(color): expected an integer between 0 and 0xffffffff in 0xRRGGBBAA format.")
-    }
-    view.backgroundColor = UIColor(rgba: rgba)
+    view.backgroundColor = try color.map(UIColor.init(rgba:))
   }
 
   var opacity: Double {
@@ -112,15 +105,8 @@ public extension View {
   }
   
   func setBorderColor(color: Double?) throws {
-    guard let color else {
-      styledContent.layer.borderColor = nil
-      return;
-    }
-    
-    guard let rgba = UInt32(exactly: color) else {
-      throw RuntimeError("Invalid background color \(color): expected an integer between 0 and 0xffffffff in 0xRRGGBBAA format.")
-    }
-    styledContent.layer.borderColor = UIColor(rgba: rgba).cgColor
+    let uiColor = try color.map(UIColor.init(rgba:))
+    styledContent.layer.borderColor = uiColor?.cgColor
   }
   
   var cornerRadius: Double {
@@ -298,6 +284,10 @@ public extension View where Self: HybridViewSpec {
   //MARK: Gestures
   func setGestureRecognizers(gestureRecognizers: [any HybridGestureRecognizerSpec]?) throws {
     let nextGestureRecognizers = gestureRecognizers ?? []
+    // UIKit owns a scroll view's pan. Adding it to another view would take scrolling away from the scroll view.
+    if nextGestureRecognizers.contains(where: { $0 is HybridScrollPanGestureRecognizer }) {
+      throw RuntimeError("A scroll view's panGestureRecognizer cannot be attached to a view.")
+    }
     for gesture in self.gestureRecognizers {
       let recognizer = gesture.gestureRecognizer
       view.removeGestureRecognizer(recognizer)

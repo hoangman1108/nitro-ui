@@ -24,10 +24,17 @@ import { Application, renderRoot, ViewController, Window } from "nitro-ui-render
 
 Application.registerRoot((scene) => {
   const viewController = new ViewController();
-  renderRoot(<App />, viewController);
-  return new Window(scene, viewController);
+  const unmount = renderRoot(<App />, viewController);
+  const window = new Window(scene, viewController);
+  window.addOnClosedListener(unmount);
+  return window;
 });
 ```
+
+The runtime can outlive a window, as when an iOS scene disconnects. The closed listener
+unmounts that window's React root, and the callback runs again for the next window.
+`registerApp` does this for you. On iOS a scene delegate that overrides
+`sceneDidDisconnect` has to call `super`, which closes the window.
 
 React roots provide `useSafeAreaInsets()`, which subscribes to the closest
 view controller's root view and returns its insets in points:
@@ -102,7 +109,8 @@ Application.registerRoot((scene) => {
   const controller = new ViewController()
   const window = new Window(scene, controller)
   window.showSplashScreen('launch_screen')
-  renderRoot(<ReadyApp window={window} />, controller)
+  const unmount = renderRoot(<ReadyApp window={window} />, controller)
+  window.addOnClosedListener(unmount)
   return window
 })
 ```
@@ -429,6 +437,15 @@ replaces the single edit decision callback; passing `undefined` removes it.
 
 `multiline` selects the UIKit backing view at construction. Use a new React `key`
 to change it; this creates a new native input and resets its editing state.
+
+## View size
+
+`useViewSize()` returns a callback ref and the native view's layout size in points.
+Attach the ref to one view. The size is `undefined` before the first layout.
+Detaching the ref stops observation and preserves the last measurement.
+Reattaching it measures the current view. Moving a view without resizing it
+leaves the measurement unchanged.
+See the [resizable chart](../../apps/example/src/ViewSizeScreen.tsx).
 
 `ViewController.addOnSizeChangedListener(listener)` observes native content-size
 changes in points. Read the initial dimensions with `view.getFrame()`; remove the

@@ -26,6 +26,12 @@ string(APPEND CMAKE_CXX_FLAGS_DEBUG " -O3 -DNDEBUG")
 add_subdirectory("${NITRO_HERMES}/hermes" hermes EXCLUDE_FROM_ALL)
 set(CMAKE_C_FLAGS_DEBUG "${NITRO_UI_C_FLAGS_DEBUG}")
 set(CMAKE_CXX_FLAGS_DEBUG "${NITRO_UI_CXX_FLAGS_DEBUG}")
+# Only Android calls into libNitroUIRuntime.so, through JNI_OnLoad and JNIEXPORT functions. Exporting the rest of its
+# C++ symbols made the dynamic linker read and resolve tens of thousands of them on every cold start, before the app's
+# JavaScript could run.
+set(CMAKE_C_VISIBILITY_PRESET hidden)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+set(CMAKE_VISIBILITY_INLINES_HIDDEN ON)
 
 add_subdirectory("${NITRO_UI_LAYOUT}" layout EXCLUDE_FROM_ALL)
 # Static Hermes uses NDEBUG to select the VM object layout.
@@ -63,6 +69,7 @@ foreach(MODULE IN LISTS NITRO_UI_MODULES)
 endforeach()
 include("${NITRO_UI_NETWORKING}/android/CMakeLists.txt")
 target_link_libraries(NitroUINavigation NitroUIRenderer)
+target_link_libraries(NitroUINetworking NitroUICore)
 
 set(SIMDUTF_SWIFT "${NITRO_UI_CORE}/third-party/simdutf-swift")
 set(CSIMDUTF "${SIMDUTF_SWIFT}/Sources/CSimdUTF")
@@ -74,7 +81,9 @@ target_link_libraries(NitroUICore NitroUISimdUTF)
 set(ADA_URL "${NITRO_UI_CORE}/third-party/ada")
 target_compile_definitions(NitroUICore PRIVATE ADA_INCLUDE_URL_PATTERN=0)
 target_include_directories(NitroUICore PRIVATE "${ADA_URL}/include" "${NITRO_UI_CORE}/Sources/NitroUIURL/include")
+target_include_directories(NitroUICore PUBLIC "${NITRO_UI_CORE}/Sources/NitroUIErrors/include")
 target_sources(NitroUICore PRIVATE
+  "${NITRO_UI_CORE}/Sources/NitroUIErrors/UncaughtErrorReporter.cpp"
   "${ADA_URL}/src/ada.cpp"
   "${NITRO_UI_CORE}/Sources/NitroUIURL/HybridNativeURL.cpp"
   "${NITRO_UI_CORE}/Sources/NitroUIURL/HybridNativeURLSearchParams.cpp"
@@ -83,15 +92,20 @@ target_sources(NitroUICore PRIVATE
 )
 target_include_directories(NitroUICore PUBLIC "${NITRO_UI_CORE}/android/src/main/cpp/include")
 
+set(BUNDLE_STORAGE "${NITRO_UI_RUNTIME}/Sources/NitroBundleStorage")
+add_library(NitroBundleStorage STATIC "${BUNDLE_STORAGE}/BundleStorage.cpp")
+target_include_directories(NitroBundleStorage PUBLIC "${BUNDLE_STORAGE}/include")
+
 add_library(NitroUIRuntime SHARED
   src/main/cpp/OnLoad.cpp
   src/main/cpp/AndroidRuntime.cpp
   src/main/cpp/AssetBuffer.cpp
   src/main/cpp/AndroidDispatcher.cpp
   src/main/cpp/LayoutNode.cpp
-  "${NITRO_UI_RUNTIME}/Sources/NitroUIRuntimeCxx/MappedFileBuffer.cpp"
+  "${NITRO_UI_CORE}/Sources/NitroUICallbacks/CallbackBatch.cpp"
+  "${NITRO_UI_RUNTIME}/Sources/NitroUIRuntimeCoreCxx/MappedFileBuffer.cpp"
 )
-target_include_directories(NitroUIRuntime PRIVATE "${NITRO_UI_RUNTIME}/Sources/NitroUIRuntimeCxx" "${NITRO_UI_RUNTIME}/Sources/NitroUIRuntimeCxx/include")
+target_include_directories(NitroUIRuntime PRIVATE "${NITRO_UI_RUNTIME}/Sources/NitroUIRuntimeCoreCxx" "${NITRO_UI_CORE}/Sources/NitroUICallbacks/include")
 target_link_libraries(NitroUIRuntime PRIVATE NitroUILayout NitroLayoutProvider NitroUICore NitroUINetworking NitroUIRenderer NitroUINavigation NitroModules)
 if(NITRO_UI_FRAMEWORK_SOURCE)
   set_source_files_properties("${NITRO_UI_FRAMEWORK_SOURCE}" PROPERTIES
@@ -104,6 +118,9 @@ if(NITRO_UI_FRAMEWORK_SOURCE)
   target_compile_definitions(NitroUIRuntime PRIVATE NITRO_UI_STATIC_FRAMEWORK)
 endif()
 if(NITRO_UI_DEV_TOOLS)
+  target_sources(NitroBundleStorage PRIVATE "${BUNDLE_STORAGE}/DirectoryStore.cpp")
+  target_sources(NitroUIRuntime PRIVATE src/main/cpp/BundleFiles.cpp)
+  target_link_libraries(NitroUIRuntime PRIVATE NitroBundleStorage)
   target_link_libraries(NitroUIRuntime PRIVATE NitroUIDev)
   target_compile_definitions(NitroUIRuntime PRIVATE NITRO_UI_DEV_TOOLS)
 endif()
@@ -111,6 +128,9 @@ endif()
 target_sources(NitroUIRuntime PRIVATE "${NITRO_UI_RENDERER}/android/src/main/cpp/ImagePixels.cpp")
 target_include_directories(NitroUIRuntime PRIVATE "${NITRO_UI_RENDERER}/android/src/main/cpp")
 target_link_libraries(NitroUIRuntime PRIVATE jnigraphics android)
+# The relocations the dynamic linker applies at every start take about 1 MB as plain entries and 175 KB packed.
+# Android reads packed relocations since API 23.
+target_link_options(NitroUIRuntime PRIVATE "-Wl,--pack-dyn-relocs=android")
 
 include("${NITRO_UI_CONFIG_DIRECTORY}/modules.cmake")
 target_sources(NitroUIRuntime PRIVATE "${NITRO_UI_CONFIG_DIRECTORY}/NitroUIAppOnLoad.cpp")

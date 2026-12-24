@@ -8,7 +8,7 @@
 #include <NitroUIDev/private/NitroUIDevOnLoad.hpp>
 #include <NitroModules/HybridClassRegistry.hpp>
 #include <NitroUIDev/private/JHybridDevBundlesSpec.hpp>
-#include <NitroUIDev/private/JCallback_void_std__string_bool.hpp>
+#include <NitroUIDev/private/JCallback_void_std__string.hpp>
 #include <NitroUIDev/private/JCallback_void.hpp>
 #include <NitroUIDev/private/JHybridDevErrorsSpec.hpp>
 #include <NitroUIDev/private/JHybridDevLoadingViewSpec.hpp>
@@ -18,7 +18,7 @@
 namespace margelo::nitro::dev {
   void registerAllNatives() {
     margelo::nitro::dev::JHybridDevBundlesSpec::CxxPart::registerNatives();
-    margelo::nitro::dev::JCallback_void_std__string_bool::registerNatives();
+    margelo::nitro::dev::JCallback_void_std__string::registerNatives();
     margelo::nitro::dev::JCallback_void::registerNatives();
     margelo::nitro::dev::JHybridDevErrorsSpec::CxxPart::registerNatives();
     margelo::nitro::dev::JHybridDevLoadingViewSpec::CxxPart::registerNatives();

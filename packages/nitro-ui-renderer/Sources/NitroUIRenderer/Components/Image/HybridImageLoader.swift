@@ -6,6 +6,7 @@
 //
 
 import Foundation
+internal import NitroUIErrorReporting
 import UIKit
 internal import NitroModules
 
@@ -197,7 +198,7 @@ final class HybridImageLoader: HybridImageLoaderSpec {
         guard isCurrent() else { return }
         // A view that keeps its bitmap on a hidden screen asks again when it returns.
         (imageView as? CustomImageView)?.invalidateKeptContent()
-        UIErrorHandler.report(error)
+        UncaughtErrorReporter.reportAssetFailure(error)
       }
     }
   }

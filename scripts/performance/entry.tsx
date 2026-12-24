@@ -1,7 +1,7 @@
 import 'nitro-ui-runtime'
 import { PerformanceAnalytics } from '@callstack/nitro-performance-analytics'
 import { useEffect, useState } from 'react'
-import { Appearance, Application, renderRoot, ViewController, Window } from 'nitro-ui-renderer'
+import { Appearance, Application, renderRoot, ViewController, Window, type WindowScene } from 'nitro-ui-renderer'
 import { finishCollection, resetCollection } from '../../../../packages/nitro-ui-harness/src/collect'
 import { execute, serializeError } from '../../../../packages/nitro-ui-harness/src/execute'
 import { restoreAllMocks } from '../../../../packages/nitro-ui-harness/src/mock'
@@ -13,10 +13,10 @@ import { PaintContent } from './scenarios/paint'
 import { fixtureSha256, suiteSha256 } from './provenance'
 import { post, registerWorkloads, resultHost } from './workloads'
 
-async function run(showHarness: () => void) {
+async function run(scene: WindowScene, showHarness: () => void) {
   const config = await fetch(`${resultHost}/config`)
   const text = await config.text()
-  const [nonce, count, mode] = text.split(' ')
+  const [nonce, count, mode, sceneURLs, viewSize] = text.split(' ')
   if (nonce === undefined || count === undefined) throw new Error('Missing benchmark configuration')
 
   try {
@@ -49,7 +49,7 @@ async function run(showHarness: () => void) {
     const root = resetCollection()
     const register: (nonce: string, passes: number, counters: boolean) => void = registerWorkloads
     register(nonce, readPasses, mode === 'counters' || mode === 'suite')
-    if (mode === 'suite') registerSuite(nonce)
+    if (mode === 'suite') registerSuite(nonce, sceneURLs === 'true' ? scene : undefined, viewSize === 'true')
     finishCollection()
     const tests: TestResultMessage[] = []
     const fileErrors = await execute(root, {
@@ -72,11 +72,11 @@ async function run(showHarness: () => void) {
   }
 }
 
-function BenchmarkRoot() {
+function BenchmarkRoot({ scene }: { scene: WindowScene }) {
   const [harness, setHarness] = useState(false)
   useEffect(() => {
-    run(() => setHarness(true)).catch((error: unknown) => console.error(error))
-  }, [])
+    run(scene, () => setHarness(true)).catch((error: unknown) => console.error(error))
+  }, [scene])
   return harness ? <HarnessRoot /> : <PaintContent />
 }
 
@@ -90,6 +90,6 @@ Application.registerRoot((scene) => {
   })
   const controller = new ViewController()
   controller.view.setBackgroundColor(0xffffffff)
-  renderRoot(<BenchmarkRoot />, controller)
+  renderRoot(<BenchmarkRoot scene={scene} />, controller)
   return new Window(scene, controller)
 })
