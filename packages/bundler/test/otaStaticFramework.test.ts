@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import type { NativeAsset } from '../src/NativeAsset'
 import { buildEmbeddedManifest, readHermesBytecodeVersion, validateOTAAssetsAgainstEmbedded } from '../src/otaManifest'
-import { buildFullSurfaceFramework, bundleAppForStaticFramework, splitStaticFramework } from '../src/staticFramework'
+import { buildFullSurfaceFramework, bundleAppForStaticFramework, defaultFrameworkSpecifiers, splitStaticFramework } from '../src/staticFramework'
 
 const fixtureDir = resolve(import.meta.dir, 'fixtures/staticFramework')
 const fixtureEntry = resolve(fixtureDir, 'app.ts')
@@ -183,6 +183,34 @@ test('two framework entry points re-exporting a CommonJS getter both resolve its
     const result = await splitStaticFramework(entry, { mode: 'production', platform: 'ios' }, false, true, specifiers)
     const actual = run(`${result.framework}\n${result.app}\nJSON.stringify(NitroExample.run())`)
     expect(actual).toEqual([42, 42, true])
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
+test('full-surface static framework shares @react-navigation/core with app code that imports it directly', async () => {
+  const prefix = join(fixtureDir, '.ota-navigation-')
+  const root = await mkdtemp(prefix)
+  try {
+    const files = {
+      'node_modules/@react-navigation/core/package.json': JSON.stringify({ name: '@react-navigation/core', exports: './index.js' }),
+      'node_modules/@react-navigation/core/index.js': 'export const NavigationContext = {}',
+      'node_modules/nitro-ui-navigation/package.json': JSON.stringify({ name: 'nitro-ui-navigation', exports: './index.js' }),
+      'node_modules/nitro-ui-navigation/index.js': "export { NavigationContext as ContainerContext } from '@react-navigation/core'",
+      'app.js': `import { NavigationContext } from '@react-navigation/core'
+        import { ContainerContext } from 'nitro-ui-navigation'
+        export function run() { return NavigationContext === ContainerContext }`,
+    }
+    for (const [file, contents] of Object.entries(files)) {
+      const path = join(root, file)
+      await mkdir(dirname(path), { recursive: true })
+      await writeFile(path, contents)
+    }
+    const entry = join(root, 'app.js')
+    const specifiers = defaultFrameworkSpecifiers.filter((specifier) => specifier === '@react-navigation/core' || specifier === 'nitro-ui-navigation')
+    expect(specifiers).toEqual(['@react-navigation/core', 'nitro-ui-navigation'])
+    const result = await splitStaticFramework(entry, { mode: 'production', platform: 'ios' }, false, true, specifiers)
+    expect(run(`${result.framework}\n${result.app}\nJSON.stringify(NitroExample.run())`)).toBe(true)
   } finally {
     await rm(root, { recursive: true, force: true })
   }

@@ -7,10 +7,14 @@ import { buildOptions, type BuildOptions } from './buildOptions'
 import type { BundleOptions } from './bundle'
 import { plainExports } from './plainExports'
 
-const frameworkPackages = /^(?:react|nitro-ui-(?:core|navigation|renderer|runtime))(?:\/|$)/
+// nitro-ui-navigation builds on @react-navigation/core, whose navigator contexts must be the same
+// instances in the framework and in app code that imports core directly.
+const frameworkPackages = /^(?:react|nitro-ui-(?:core|navigation|renderer|runtime)|@react-navigation\/(?:core|routers))(?:\/|$)/
 
 /** Public framework specifiers compiled into an app-independent static framework for OTA builds. */
 export const defaultFrameworkSpecifiers = [
+  '@react-navigation/core',
+  '@react-navigation/routers',
   'nitro-ui-core',
   'nitro-ui-core/url',
   'nitro-ui-navigation',
